@@ -18,6 +18,7 @@
             --danger-hover: #dc2626;
             --success: #10b981;
             --warning: #f59e0b;
+            --warning-hover: #d97706;
             --bg: #fafafa;
             --card: #ffffff;
             --text: #1f2937;
@@ -39,7 +40,7 @@
         }
 
         .container {
-            max-width: 640px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -159,6 +160,22 @@
             background: var(--danger-hover);
         }
 
+        button.success {
+            background: var(--success);
+        }
+
+        button.success:hover {
+            background: #059669;
+        }
+
+        button.warning {
+            background: var(--warning);
+        }
+
+        button.warning:hover {
+            background: var(--warning-hover);
+        }
+
         button.secondary {
             background: var(--border);
             color: var(--text);
@@ -175,6 +192,12 @@
 
         button.full-width {
             width: 100%;
+        }
+
+        button.large {
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 600;
         }
 
         h2 {
@@ -228,43 +251,98 @@
             color: var(--text);
         }
 
-        .flavor-list {
-            list-style: none;
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
-        .flavor-item {
+        .action-buttons button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-buttons .btn-add {
+            background: var(--success);
+        }
+
+        .action-buttons .btn-add:hover {
+            background: #059669;
+        }
+
+        .action-buttons .btn-open {
+            background: var(--warning);
+        }
+
+        .action-buttons .btn-open:hover {
+            background: var(--warning-hover);
+        }
+
+        .action-buttons .btn-remove {
+            background: var(--danger);
+        }
+
+        .action-buttons .btn-remove:hover {
+            background: var(--danger-hover);
+        }
+
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .flavor-tile {
             background: var(--card);
             border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 12px;
+            padding: 20px;
             box-shadow: var(--shadow);
-            cursor: pointer;
             transition: all 0.2s;
             border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
         }
 
-        .flavor-item:hover {
+        .flavor-tile:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
             border-color: var(--primary);
         }
 
-        .flavor-header {
+        .flavor-tile-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .flavor-tile-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .stat-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            font-size: 14px;
         }
 
-        .flavor-name {
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-value {
             font-weight: 600;
-            font-size: 16px;
-        }
-
-        .flavor-stats {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
+            color: var(--text);
         }
 
         .badge {
@@ -272,6 +350,7 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 500;
+            display: inline-block;
         }
 
         .badge.opened {
@@ -289,39 +368,275 @@
             color: #3730a3;
         }
 
-        .badge.weight {
-            background: #fce7f3;
-            color: #9d174d;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
             font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+            width: 100%;
+            letter-spacing: 0.5px;
         }
 
-        th {
-            font-weight: 600;
+        .status-badge.available {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .status-badge.cafe-only {
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
+        }
+
+        .status-badge.unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        .ingredients-preview {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .ingredients-preview-label {
             color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        tr:last-child td {
+        .ingredients-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .ingredient-tag {
+            background: #f3f4f6;
+            color: var(--text);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+        }
+
+        .empty-tile {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        .empty-tile-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 8px;
+            font-size: 20px;
+        }
+
+        .modal-close:hover {
+            background: var(--bg);
+            color: var(--text);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .weight-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .weight-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .weight-btn:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .weight-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .custom-select-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .custom-select-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--card);
+            color: var(--text);
+        }
+
+        .custom-select-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .custom-select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+        }
+
+        .custom-select-dropdown.active {
+            display: block;
+        }
+
+        .custom-select-option {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .custom-select-option:last-child {
             border-bottom: none;
         }
 
-        .table-actions {
+        .custom-select-option:hover {
+            background: var(--bg);
+        }
+
+        .custom-select-option.add-new {
+            color: var(--primary);
+            font-weight: 600;
+            border-top: 2px solid var(--border);
+        }
+
+        .cans-list {
+            margin-top: 16px;
+        }
+
+        .can-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+        }
+
+        .can-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .can-actions {
             display: flex;
             gap: 8px;
+        }
+
+        .ingredients-list {
+            margin-top: 12px;
+        }
+
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            margin-bottom: 6px;
+        }
+
+        .ingredient-name {
+            font-weight: 500;
+        }
+
+        .add-ingredient-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .add-ingredient-row input {
+            flex: 1;
         }
 
         .hidden {
@@ -359,21 +674,16 @@
             border-left: 4px solid var(--danger);
         }
 
+        .flash.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid var(--warning);
+        }
+
         .loading {
             text-align: center;
             padding: 40px 20px;
             color: var(--text-secondary);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-secondary);
-        }
-
-        .empty-state-icon {
-            font-size: 48px;
-            margin-bottom: 12px;
         }
 
         .login-container {
@@ -402,37 +712,192 @@
             font-size: 14px;
         }
 
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 20px;
-            background: transparent;
-            color: var(--primary);
-            padding: 8px 0;
+        .admin-only {
+            display: none;
         }
 
-        .back-button:hover {
-            background: transparent;
-            color: var(--primary-hover);
-            transform: none;
-            box-shadow: none;
+        .admin-only.visible {
+            display: block;
         }
 
-        .weight-summary {
+        .admin-only-flex {
+            display: none;
+        }
+
+        .admin-only-flex.visible {
+            display: flex;
+        }
+
+        .view-only-notice {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .label-preview {
+            background: white;
+            border: 2px solid #000;
+            padding: 30px;
+            margin: 20px 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .label-header {
             display: flex;
             justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .label-title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .label-production-date {
+            text-align: right;
+        }
+
+        .label-production-date-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .label-production-date-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .label-ingredients {
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .label-ingredients-label {
+            font-weight: 700;
+        }
+
+        .label-storage {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .label-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #000;
+        }
+
+        .label-manufacturer {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .label-weights {
+            display: flex;
+            gap: 40px;
+        }
+
+        .label-weight-item {
+            text-align: center;
+        }
+
+        .label-weight-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .label-weight-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .label-eac {
+            font-size: 36px;
+            font-weight: 700;
+            border: 3px solid #000;
+            padding: 8px 16px;
+            display: inline-block;
+        }
+
+        .batch-header-row,
+        .batch-row {
+            display: grid;
+            grid-template-columns: 1.1fr 1.6fr 0.8fr 0.7fr 36px;
+            gap: 8px;
             align-items: center;
-            padding: 12px 16px;
-            background: #f3f4f6;
-            border-radius: var(--radius-sm);
-            margin-top: 12px;
+        }
+
+        .batch-header-row {
+            font-size: 12px;
+            color: var(--text-secondary);
             font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .batch-row {
+            margin-bottom: 8px;
+        }
+
+        .batch-create-input {
+            display: flex;
+            gap: 6px;
+        }
+
+        .batch-create-input input {
+            flex: 1;
+            padding: 8px;
+            font-size: 13px;
+        }
+
+        .batch-create-input button {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .label-preview, .label-preview * {
+                visibility: visible;
+            }
+            .label-preview {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+            }
+            .no-print {
+                display: none !important;
+            }
         }
 
         @media (max-width: 640px) {
             body {
                 padding: 10px;
+            }
+
+            .flavor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
             }
 
             .form-row {
@@ -443,19 +908,30 @@
                 min-width: 100%;
             }
 
-            .table-actions {
+            .weight-selector {
                 flex-direction: column;
             }
 
-            .table-actions button {
-                width: 100%;
+            .label-title {
+                font-size: 24px;
+            }
+
+            .label-manufacturer {
+                font-size: 36px;
+            }
+
+            .batch-header-row {
+                display: none;
+            }
+
+            .batch-row {
+                grid-template-columns: 1fr 1fr;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Экран входа -->
         <div id="loginScreen">
             <div class="login-container">
                 <div class="login-card">
@@ -475,7 +951,6 @@
             </div>
         </div>
 
-        <!-- Главный экран -->
         <div id="mainScreen" class="hidden">
             <nav>
                 <div class="logo">🍦 Учёт мороженого</div>
@@ -488,7 +963,6 @@
 
             <div id="mainFlash"></div>
 
-            <!-- Список вкусов -->
             <div id="flavorListView">
                 <h2>Склад</h2>
                 
@@ -501,71 +975,38 @@
                     </button>
                 </div>
 
-                <div class="form-row">
-                    <input type="text" id="searchInput" placeholder="🔍 Поиск..." oninput="renderFlavors()">
+                <div class="action-buttons">
+                    <button class="btn-add large" onclick="openActionModal('add')">
+                        ➕ Добавить
+                    </button>
+                    <button class="btn-open large" onclick="openActionModal('open')">
+                        🔓 Вскрыть
+                    </button>
+                    <button class="btn-remove large" onclick="openActionModal('remove')">
+                        ➖ Удалить
+                    </button>
+                    <button class="btn-add large" onclick="openBatchModal('add')">
+                        📦 Поставка
+                    </button>
+                    <button class="btn-remove large" onclick="openBatchModal('remove')">
+                        💰 Продажа
+                    </button>
                 </div>
 
                 <div class="card">
                     <div class="form-row">
-                        <input type="text" id="newFlavorName" placeholder="Название вкуса">
-                        <button onclick="addFlavor()">Добавить</button>
+                        <input type="text" id="searchInput" placeholder="🔍 Поиск..." oninput="renderFlavors()">
                     </div>
                 </div>
 
-                <ul class="flavor-list" id="flavorList">
-                    <li class="loading">Загрузка...</li>
-                </ul>
+                <div class="flavor-grid" id="flavorGrid">
+                    <div class="loading">Загрузка...</div>
+                </div>
             </div>
 
-            <!-- Детали вкуса -->
-            <div id="flavorDetailView" class="hidden">
-                <button class="back-button" onclick="showFlavorList()">← Назад к списку</button>
-                
-                <div class="card">
-                    <h2 id="flavorTitle"></h2>
-                    
-                    <div class="form-row">
-                        <select id="canVolume">
-                            <option value="250">250 г</option>
-                            <option value="500">500 г</option>
-                            <option value="1300">1300 г</option>
-                        </select>
-                        <input type="number" id="canQuantity" value="1" min="1" placeholder="Кол-во">
-                        <button onclick="addCan()">Добавить</button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>Банки (<span id="canCount">0</span>)</h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Вес</th>
-                                <th>Статус</th>
-                                <th>Действия</th>
-                            </tr>
-                        </thead>
-                        <tbody id="canTableBody">
-                            <tr><td colspan="3" class="loading">Загрузка...</td></tr>
-                        </tbody>
-                    </table>
-                    
-                    <div class="weight-summary">
-                        <span>Общий вес:</span>
-                        <span id="totalWeight">0 г</span>
-                    </div>
-                </div>
-
-                <button class="danger full-width" onclick="deleteFlavor()" style="margin-top: 20px;">
-                    Удалить вкус
-                </button>
-            </div>
-
-            <!-- Админка -->
             <div id="adminView" class="hidden">
-                <button class="back-button" onclick="showFlavorList()">← Назад к списку</button>
-                
                 <h2>Управление пользователями</h2>
+                <button onclick="showFlavorList()" style="margin-bottom: 20px;">← Назад</button>
                 
                 <div class="card">
                     <h3>Добавить пользователя</h3>
@@ -586,18 +1027,213 @@
 
                 <div class="card">
                     <h3>Список пользователей</h3>
-                    <table>
+                    <table style="width: 100%; border-collapse: collapse;">
                         <thead>
                             <tr>
-                                <th>Email</th>
-                                <th>Роль</th>
-                                <th>Действие</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--border);">Email</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--border);">Роль</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--border);">Действие</th>
                             </tr>
                         </thead>
                         <tbody id="userTableBody">
                             <tr><td colspan="3" class="loading">Загрузка...</td></tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="actionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title" id="actionModalTitle">Добавить</div>
+                    <button class="modal-close" onclick="closeActionModal()">✕</button>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Категория</label>
+                    <div class="tabs" style="margin-bottom: 0;">
+                        <button class="tab active" onclick="selectActionCategory('icecream')" id="actionTabIcecream">
+                            🍨 Мороженое
+                        </button>
+                        <button class="tab" onclick="selectActionCategory('sorbet')" id="actionTabSorbet">
+                            🍧 Сорбет
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Вкус</label>
+                    <div class="custom-select-wrapper">
+                        <input type="text" 
+                               class="custom-select-input" 
+                               id="flavorSearchInput" 
+                               placeholder="Начните вводить название..."
+                               oninput="filterFlavorOptions()"
+                               onfocus="showFlavorDropdown()">
+                        <div class="custom-select-dropdown" id="flavorDropdown"></div>
+                    </div>
+                    <input type="hidden" id="selectedFlavorId">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Грамовка</label>
+                    <div class="weight-selector">
+                        <div class="weight-btn active" onclick="selectWeight(250)" data-weight="250">250 г</div>
+                        <div class="weight-btn" onclick="selectWeight(500)" data-weight="500">500 г</div>
+                        <div class="weight-btn" onclick="selectWeight(1300)" data-weight="1300">1300 г</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Количество</label>
+                    <input type="number" id="actionQuantity" value="1" min="1" placeholder="Кол-во">
+                </div>
+
+                <button id="actionSubmitBtn" class="full-width large" onclick="submitAction()">
+                    Добавить
+                </button>
+            </div>
+        </div>
+
+        <div id="batchModal" class="modal">
+            <div class="modal-content" style="max-width: 780px;">
+                <div class="modal-header">
+                    <div class="modal-title" id="batchModalTitle">📦 Поставка</div>
+                    <button class="modal-close" onclick="closeBatchModal()">✕</button>
+                </div>
+
+                <div class="tabs" style="margin-bottom: 16px;">
+                    <button class="tab active" id="batchTabAdd" onclick="switchBatchMode('add')">📥 Поставка</button>
+                    <button class="tab" id="batchTabRemove" onclick="switchBatchMode('remove')">💰 Продажа</button>
+                </div>
+
+                <div class="batch-header-row">
+                    <span>Категория</span>
+                    <span>Вкус</span>
+                    <span>Банка</span>
+                    <span>Кол-во</span>
+                    <span></span>
+                </div>
+
+                <div id="batchRows"></div>
+
+                <button class="secondary" onclick="addBatchRow()" style="margin-bottom: 16px;">➕ Добавить строку</button>
+
+                <div class="can-info" style="justify-content: space-between; margin-bottom: 16px;">
+                    <span class="stat-label">Итого банок:</span>
+                    <span class="stat-value" id="batchTotal">0</span>
+                </div>
+
+                <button id="batchSubmitBtn" class="full-width large success" onclick="submitBatch()">
+                    Подтвердить поставку
+                </button>
+            </div>
+        </div>
+
+        <div id="flavorModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title" id="modalTitle">Управление вкусом</div>
+                    <button class="modal-close" onclick="closeModal()">✕</button>
+                </div>
+
+                <div id="viewOnlyNotice" class="view-only-notice hidden">
+                    👁 Режим просмотра. Редактирование доступно только администратору.
+                </div>
+
+                <div class="card">
+                    <h3>📋 Состав</h3>
+                    <div id="ingredientsList" class="ingredients-list">
+                        <div class="loading">Загрузка...</div>
+                    </div>
+                    <div class="add-ingredient-row admin-only-flex" id="addIngredientRow">
+                        <input type="text" id="newIngredientInput" placeholder="Новый ингредиент">
+                        <button onclick="addIngredient()">Добавить</button>
+                    </div>
+                </div>
+
+                <div class="card admin-only" id="adminCansSection">
+                    <h3>🥫 Управление банками</h3>
+                    <div class="form-row">
+                        <select id="canVolume">
+                            <option value="250">250 г</option>
+                            <option value="500">500 г</option>
+                            <option value="1300">1300 г</option>
+                        </select>
+                        <input type="number" id="canQuantity" value="1" min="1" placeholder="Кол-во">
+                        <button onclick="addCan()">Добавить</button>
+                    </div>
+                    <div class="cans-list" id="cansList">
+                        <div class="loading">Загрузка...</div>
+                    </div>
+                </div>
+
+                <div class="card admin-only" id="labelSection">
+                    <h3>🏷️ Этикетка</h3>
+                    <button class="full-width" onclick="openLabelModal()">Создать/Редактировать этикетку</button>
+                </div>
+
+                <button class="danger full-width admin-only" id="deleteFlavorBtn" onclick="deleteFlavor()" style="margin-top: 20px;">
+                    Удалить вкус
+                </button>
+            </div>
+        </div>
+
+        <div id="labelModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Редактирование этикетки</div>
+                    <button class="modal-close" onclick="closeLabelModal()">✕</button>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Дата производства</label>
+                    <input type="date" id="labelProductionDate">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Срок годности</label>
+                    <input type="text" id="labelShelfLife" placeholder="Например: 6 месяцев">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Условия хранения</label>
+                    <input type="text" id="labelStorageConditions" placeholder="Например: при температуре не выше -18°C">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Масса нетто (кг)</label>
+                    <input type="number" id="labelNetWeight" step="0.01" placeholder="0.25">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Масса тары (кг)</label>
+                    <input type="number" id="labelTareWeight" step="0.01" placeholder="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Инициалы производителя</label>
+                    <input type="text" id="labelManufacturer" placeholder="М.А.">
+                </div>
+
+                <button class="full-width large success" onclick="saveLabel()">Сохранить этикетку</button>
+            </div>
+        </div>
+
+        <div id="labelPreviewModal" class="modal">
+            <div class="modal-content" style="max-width: 800px;">
+                <div class="modal-header no-print">
+                    <div class="modal-title">Предпросмотр этикетки</div>
+                    <button class="modal-close" onclick="closeLabelPreview()">✕</button>
+                </div>
+
+                <div class="label-preview" id="labelPreviewContent">
+                </div>
+
+                <div class="no-print" style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button class="full-width large success" onclick="printLabel()">🖨️ Печать</button>
+                    <button class="full-width large secondary" onclick="closeLabelPreview()">Закрыть</button>
                 </div>
             </div>
         </div>
@@ -641,8 +1277,13 @@
         let currentUserData = null;
         let currentFlavorId = null;
         let currentTab = 'icecream';
-
-        // ==================== АУТЕНТИФИКАЦИЯ ====================
+        let actionMode = 'add';
+        let actionCategory = 'icecream';
+        let selectedWeight = 250;
+        let allFlavors = [];       // отфильтрован по currentTab (для сетки)
+		let allFlavorsAll = [];    // полный список всех вкусов (для поставки/продажи)
+		let allCans = [];
+        let currentFlavorData = null;
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
@@ -703,15 +1344,17 @@
             }
         };
 
+        function isAdmin() {
+            return currentUserData && currentUserData.role === 'admin';
+        }
+
         function showMainScreen() {
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('mainScreen').classList.remove('hidden');
             document.getElementById('userInfo').textContent = currentUser.email;
-            document.getElementById('adminLink').classList.toggle('hidden', currentUserData.role !== 'admin');
+            document.getElementById('adminLink').classList.toggle('hidden', !isAdmin());
             showFlavorList();
         }
-
-        // ==================== ТАБЫ ====================
 
         window.switchTab = function(tab) {
             currentTab = tab;
@@ -720,147 +1363,494 @@
             renderFlavors();
         };
 
-        // ==================== ВКУСЫ ====================
-
         window.renderFlavors = function() {
             const search = document.getElementById('searchInput').value.toLowerCase();
             
             onValue(ref(db, 'flavors'), (snapshot) => {
                 const flavorsData = snapshot.val() || {};
-                let flavors = Object.entries(flavorsData)
-                    .map(([id, data]) => ({ id, ...data }))
-                    .filter(f => f.type === currentTab);
+                const all = Object.entries(flavorsData)
+					.map(([id, data]) => ({ id, ...data }));
+				allFlavorsAll = all;
+				allFlavors = all.filter(f => f.type === currentTab);
                 
+                let filteredFlavors = allFlavors;
                 if (search) {
-                    flavors = flavors.filter(f => f.name.toLowerCase().includes(search));
+                    filteredFlavors = filteredFlavors.filter(f => f.name.toLowerCase().includes(search));
                 }
                 
-                const list = document.getElementById('flavorList');
-                if (flavors.length === 0) {
-                    list.innerHTML = `
-                        <li class="empty-state">
-                            <div class="empty-state-icon">${currentTab === 'icecream' ? '🍨' : '🍧'}</div>
+                const grid = document.getElementById('flavorGrid');
+                if (filteredFlavors.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-tile">
+                            <div class="empty-tile-icon">${currentTab === 'icecream' ? '🍨' : '🍧'}</div>
                             <div>Ничего не найдено</div>
-                        </li>
+                        </div>
                     `;
                     return;
                 }
                 
                 onValue(ref(db, 'cans'), (cansSnapshot) => {
-                    const allCans = cansSnapshot.val() || {};
+                    const allCansData = cansSnapshot.val() || {};
+                    allCans = Object.entries(allCansData).map(([id, c]) => ({ id, ...c }));
                     
-                    list.innerHTML = flavors.map(f => {
-                        const cans = Object.values(allCans).filter(c => c.flavorId === f.id);
-                        const opened = cans.filter(c => c.isOpened).length;
-                        const closed = cans.length - opened;
-                        const totalWeight = cans.reduce((sum, c) => sum + (c.volume || 0), 0);
+                    grid.innerHTML = filteredFlavors.map(f => {
+                        const cans = allCans.filter(c => c.flavorId === f.id);
+                        
+                        const openedByWeight = {};
+                        const closedByWeight = {};
+                        
+                        cans.forEach(can => {
+                            const weight = can.volume;
+                            if (can.isOpened) {
+                                openedByWeight[weight] = (openedByWeight[weight] || 0) + 1;
+                            } else {
+                                closedByWeight[weight] = (closedByWeight[weight] || 0) + 1;
+                            }
+                        });
+                        
+                        const openedStr = Object.entries(openedByWeight)
+                            .map(([w, c]) => `${w} г: ${c}`)
+                            .join(', ');
+                        const closedStr = Object.entries(closedByWeight)
+                            .map(([w, c]) => `${w} г-${c}`)
+                            .join(', ');
+                        
+                        const totalCans = cans.length;
+                        const closedCount = Object.values(closedByWeight).reduce((a, b) => a + b, 0);
+                        
+                        let statusBadge = '';
+                        if (totalCans === 0) {
+                            statusBadge = '<div class="status-badge unavailable">❌ Нет в наличии</div>';
+                        } else if (closedCount > 0) {
+                            statusBadge = '<div class="status-badge available">✅ Можно с собой</div>';
+                        } else {
+                            statusBadge = '<div class="status-badge cafe-only">☕ Только в кафе</div>';
+                        }
+                        
+                        const ingredients = f.ingredients || [];
+                        let ingredientsHtml = '';
+                        if (ingredients.length > 0) {
+                            const visible = ingredients.slice(0, 3);
+                            const extra = ingredients.length - 3;
+                            ingredientsHtml = `
+                                <div class="ingredients-preview">
+                                    <div class="ingredients-preview-label">Состав</div>
+                                    <div class="ingredients-tags">
+                                        ${visible.map(i => `<span class="ingredient-tag">${i}</span>`).join('')}
+                                        ${extra > 0 ? `<span class="ingredient-tag">+${extra}</span>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            ingredientsHtml = `
+                                <div class="ingredients-preview">
+                                    <div class="ingredients-preview-label">Состав</div>
+                                    <div style="color: var(--text-secondary); font-size: 12px;">Не указан</div>
+                                </div>
+                            `;
+                        }
                         
                         return `
-                            <li class="flavor-item" onclick="showFlavorDetail('${f.id}')">
-                                <div class="flavor-header">
-                                    <div class="flavor-name">${f.name}</div>
+                            <div class="flavor-tile" onclick="openFlavorModal('${f.id}')">
+                                ${statusBadge}
+                                <div class="flavor-tile-name">${f.name}</div>
+                                <div class="flavor-tile-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-label">Банок:</span>
+                                        <span class="stat-value">${totalCans}</span>
+                                    </div>
+                                    ${openedStr ? `
+                                        <div class="stat-row">
+                                            <span class="stat-label">Вскрыто:</span>
+                                            <span class="stat-value">${openedStr}</span>
+                                        </div>
+                                    ` : ''}
+                                    ${closedStr ? `
+                                        <div class="stat-row">
+                                            <span class="stat-label">Целые:</span>
+                                            <span class="stat-value">${closedStr}</span>
+                                        </div>
+                                    ` : ''}
                                 </div>
-                                <div class="flavor-stats">
-                                    <span class="badge total">Банок: ${cans.length}</span>
-                                    <span class="badge weight">Вес: ${totalWeight} г</span>
-                                    ${opened ? `<span class="badge opened">Вскрыто: ${opened}</span>` : ''}
-                                    ${closed ? `<span class="badge closed">Целых: ${closed}</span>` : ''}
-                                </div>
-                            </li>
+                                ${ingredientsHtml}
+                            </div>
                         `;
                     }).join('');
                 }, { onlyOnce: true });
             });
         };
 
-        window.addFlavor = async function() {
-            const name = document.getElementById('newFlavorName').value.trim();
-            if (!name) {
-                showFlash('mainFlash', 'Введите название', 'error');
-                return;
-            }
-            
-            try {
-                const newFlavorRef = push(ref(db, 'flavors'));
-                await set(newFlavorRef, {
-                    name: name,
-                    type: currentTab,
-                    createdBy: currentUser.uid,
-                    createdAt: new Date().toISOString()
-                });
-                
-                document.getElementById('newFlavorName').value = '';
-                showFlash('mainFlash', `Вкус "${name}" добавлен`, 'success');
-            } catch (error) {
-                console.error('Ошибка добавления вкуса:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
         window.showFlavorList = function() {
             document.getElementById('flavorListView').classList.remove('hidden');
-            document.getElementById('flavorDetailView').classList.add('hidden');
             document.getElementById('adminView').classList.add('hidden');
             renderFlavors();
         };
 
-        window.showFlavorDetail = function(id) {
-            currentFlavorId = id;
-            document.getElementById('flavorListView').classList.add('hidden');
-            document.getElementById('flavorDetailView').classList.remove('hidden');
-            document.getElementById('adminView').classList.add('hidden');
-            renderFlavorDetail();
+        window.openActionModal = function(mode) {
+            actionMode = mode;
+            actionCategory = currentTab;
+            selectedWeight = 250;
+            
+            const productWord = actionCategory === 'sorbet' ? 'сорбет' : 'мороженое';
+            const titles = {
+                'add': `➕ Добавить ${productWord}`,
+                'open': '🔓 Вскрыть банки',
+                'remove': `➖ Удалить ${productWord}`
+            };
+            const btnTexts = {
+                'add': 'Добавить',
+                'open': 'Вскрыть',
+                'remove': 'Удалить'
+            };
+            const btnClasses = {
+                'add': 'full-width large success',
+                'open': 'full-width large warning',
+                'remove': 'full-width large danger'
+            };
+            
+            document.getElementById('actionModalTitle').textContent = titles[mode];
+            
+            const submitBtn = document.getElementById('actionSubmitBtn');
+            submitBtn.textContent = btnTexts[mode];
+            submitBtn.className = btnClasses[mode];
+            
+            document.getElementById('flavorSearchInput').value = '';
+            document.getElementById('selectedFlavorId').value = '';
+            document.getElementById('actionQuantity').value = 1;
+            
+            document.getElementById('actionTabIcecream').classList.toggle('active', actionCategory === 'icecream');
+            document.getElementById('actionTabSorbet').classList.toggle('active', actionCategory === 'sorbet');
+            
+            document.querySelectorAll('.weight-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.weight) === 250);
+            });
+            
+            document.getElementById('actionModal').classList.add('active');
+            filterFlavorOptions();
         };
 
-        function renderFlavorDetail() {
-            onValue(ref(db, 'flavors/' + currentFlavorId), (snapshot) => {
-                const flavor = snapshot.val();
-                if (!flavor) {
-                    showFlash('mainFlash', 'Вкус не найден', 'error');
-                    showFlavorList();
-                    return;
-                }
+        window.closeActionModal = function() {
+            document.getElementById('actionModal').classList.remove('active');
+            document.getElementById('flavorDropdown').classList.remove('active');
+        };
+
+        window.selectActionCategory = function(category) {
+            actionCategory = category;
+            document.getElementById('actionTabIcecream').classList.toggle('active', category === 'icecream');
+            document.getElementById('actionTabSorbet').classList.toggle('active', category === 'sorbet');
+            document.getElementById('flavorSearchInput').value = '';
+            document.getElementById('selectedFlavorId').value = '';
+            filterFlavorOptions();
+        };
+
+        window.selectWeight = function(weight) {
+            selectedWeight = weight;
+            document.querySelectorAll('.weight-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.weight) === weight);
+            });
+        };
+
+        window.showFlavorDropdown = function() {
+            filterFlavorOptions();
+        };
+
+        function capitalize(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        window.filterFlavorOptions = function() {
+            const search = document.getElementById('flavorSearchInput').value.toLowerCase().trim();
+            const dropdown = document.getElementById('flavorDropdown');
+            
+            let filtered = allFlavors.filter(f => f.type === actionCategory);
+            if (search) {
+                filtered = filtered.filter(f => f.name.toLowerCase().includes(search));
+            }
+            
+            let html = '';
+            
+            if (filtered.length === 0 && search) {
+                const capitalizedName = capitalize(search);
+                html += `<div class="custom-select-option add-new" onclick="createNewFlavor('${capitalizedName.replace(/'/g, "\\'")}')">
+                    ➕ Добавить "${capitalizedName}"
+                </div>`;
+            }
+            
+            filtered.forEach(f => {
+                html += `<div class="custom-select-option" onclick="selectFlavor('${f.id}', '${f.name.replace(/'/g, "\\'")}')">
+                    ${f.name}
+                </div>`;
+            });
+            
+            if (filtered.length === 0 && !search) {
+                html = '<div class="custom-select-option" style="color: var(--text-secondary);">Нет вкусов в этой категории</div>';
+            }
+            
+            dropdown.innerHTML = html;
+            dropdown.classList.add('active');
+        };
+
+        window.selectFlavor = function(id, name) {
+            document.getElementById('flavorSearchInput').value = name;
+            document.getElementById('selectedFlavorId').value = id;
+            document.getElementById('flavorDropdown').classList.remove('active');
+        };
+
+        window.createNewFlavor = async function(name) {
+            const capitalizedName = capitalize(name);
+            
+            try {
+                const newFlavorRef = push(ref(db, 'flavors'));
+                await set(newFlavorRef, {
+                    name: capitalizedName,
+                    type: actionCategory,
+                    ingredients: [],
+                    createdBy: currentUser.uid,
+                    createdAt: new Date().toISOString()
+                });
                 
-                document.getElementById('flavorTitle').textContent = flavor.name;
+                document.getElementById('flavorSearchInput').value = capitalizedName;
+                document.getElementById('selectedFlavorId').value = newFlavorRef.key;
+                document.getElementById('flavorDropdown').classList.remove('active');
                 
-                onValue(ref(db, 'cans'), (cansSnapshot) => {
-                    const allCans = cansSnapshot.val() || {};
-                    const cans = Object.entries(allCans)
-                        .filter(([_, c]) => c.flavorId === currentFlavorId)
-                        .map(([id, c]) => ({ id, ...c }));
+                showFlash('mainFlash', `Вкус "${capitalizedName}" создан`, 'success');
+            } catch (error) {
+                console.error('Ошибка создания вкуса:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.submitAction = async function() {
+            const flavorId = document.getElementById('selectedFlavorId').value;
+            const quantity = parseInt(document.getElementById('actionQuantity').value) || 1;
+            
+            if (!flavorId) {
+                showFlash('mainFlash', 'Выберите вкус', 'error');
+                return;
+            }
+            
+            if (quantity < 1) {
+                showFlash('mainFlash', 'Количество должно быть больше 0', 'error');
+                return;
+            }
+            
+            try {
+                if (actionMode === 'add') {
+                    for (let i = 0; i < quantity; i++) {
+                        const newCanRef = push(ref(db, 'cans'));
+                        await set(newCanRef, {
+                            flavorId: flavorId,
+                            volume: selectedWeight,
+                            isOpened: false,
+                            createdBy: currentUser.uid,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
+                    showFlash('mainFlash', `Добавлено ${quantity} шт. по ${selectedWeight} г`, 'success');
                     
-                    document.getElementById('canCount').textContent = cans.length;
+                } else if (actionMode === 'open') {
+                    const closedCans = allCans
+                        .filter(c => c.flavorId === flavorId && c.volume === selectedWeight && !c.isOpened)
+                        .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
                     
-                    const totalWeight = cans.reduce((sum, c) => sum + (c.volume || 0), 0);
-                    document.getElementById('totalWeight').textContent = `${totalWeight} г`;
+                    const toOpen = closedCans.slice(0, quantity);
                     
-                    const tbody = document.getElementById('canTableBody');
-                    if (cans.length === 0) {
-                        tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Пока нет банок</td></tr>';
+                    if (toOpen.length === 0) {
+                        showFlash('mainFlash', `Нет целых банок ${selectedWeight} г для вскрытия`, 'error');
                         return;
                     }
                     
-                    tbody.innerHTML = cans.map(can => `
-                        <tr>
-                            <td>${can.volume} г</td>
-                            <td>
-                                ${can.isOpened 
-                                    ? '<span class="badge opened">Вскрыта</span>' 
-                                    : '<span class="badge closed">Целая</span>'}
-                            </td>
-                            <td>
-                                <div class="table-actions">
+                    if (toOpen.length < quantity) {
+                        showFlash('mainFlash', `Вскрыто ${toOpen.length} из ${quantity} (больше целых нет)`, 'warning');
+                    } else {
+                        showFlash('mainFlash', `Вскрыто ${toOpen.length} шт. по ${selectedWeight} г`, 'success');
+                    }
+                    
+                    for (const can of toOpen) {
+                        await update(ref(db, 'cans/' + can.id), { isOpened: true });
+                    }
+                    
+                } else if (actionMode === 'remove') {
+                    const flavorCans = allCans
+                        .filter(c => c.flavorId === flavorId && c.volume === selectedWeight)
+                        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                    
+                    const toRemove = flavorCans.slice(0, quantity);
+                    
+                    if (toRemove.length === 0) {
+                        showFlash('mainFlash', `Нет банок ${selectedWeight} г для удаления`, 'error');
+                        return;
+                    }
+                    
+                    if (toRemove.length < quantity) {
+                        showFlash('mainFlash', `Удалено только ${toRemove.length} из ${quantity} (больше нет)`, 'warning');
+                    } else {
+                        showFlash('mainFlash', `Удалено ${toRemove.length} шт. по ${selectedWeight} г`, 'success');
+                    }
+                    
+                    for (const can of toRemove) {
+                        await remove(ref(db, 'cans/' + can.id));
+                    }
+                }
+                
+                closeActionModal();
+                renderFlavors();
+            } catch (error) {
+                console.error('Ошибка действия:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.querySelector('.custom-select-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('flavorDropdown').classList.remove('active');
+            }
+        });
+
+        window.openFlavorModal = function(id) {
+            currentFlavorId = id;
+            document.getElementById('flavorModal').classList.add('active');
+            
+            const adminElements = document.querySelectorAll('.admin-only');
+            const adminFlexElements = document.querySelectorAll('.admin-only-flex');
+            const viewOnlyNotice = document.getElementById('viewOnlyNotice');
+            
+            if (isAdmin()) {
+                adminElements.forEach(el => el.classList.add('visible'));
+                adminFlexElements.forEach(el => el.classList.add('visible'));
+                viewOnlyNotice.classList.add('hidden');
+            } else {
+                adminElements.forEach(el => el.classList.remove('visible'));
+                adminFlexElements.forEach(el => el.classList.remove('visible'));
+                viewOnlyNotice.classList.remove('hidden');
+            }
+            
+            renderModalContent();
+        };
+
+        window.closeModal = function() {
+            document.getElementById('flavorModal').classList.remove('active');
+            currentFlavorId = null;
+            currentFlavorData = null;
+            renderFlavors();
+        };
+
+        function renderModalContent() {
+            onValue(ref(db, 'flavors/' + currentFlavorId), (snapshot) => {
+                const flavor = snapshot.val();
+                if (!flavor) {
+                    closeModal();
+                    return;
+                }
+                
+                currentFlavorData = flavor;
+                document.getElementById('modalTitle').textContent = flavor.name;
+                
+                renderIngredients(flavor.ingredients || []);
+                
+                if (isAdmin()) {
+                    onValue(ref(db, 'cans'), (cansSnapshot) => {
+                        const allCansData = cansSnapshot.val() || {};
+                        const cans = Object.entries(allCansData)
+                            .filter(([_, c]) => c.flavorId === currentFlavorId)
+                            .map(([id, c]) => ({ id, ...c }));
+                        
+                        const cansList = document.getElementById('cansList');
+                        if (cans.length === 0) {
+                            cansList.innerHTML = '<div class="loading">Пока нет банок</div>';
+                            return;
+                        }
+                        
+                        cansList.innerHTML = cans.map(can => `
+                            <div class="can-item">
+                                <div class="can-info">
+                                    <span class="badge ${can.isOpened ? 'opened' : 'closed'}">
+                                        ${can.isOpened ? 'Вскрыта' : 'Целая'}
+                                    </span>
+                                    <span>${can.volume} г</span>
+                                </div>
+                                <div class="can-actions">
                                     <button class="small" onclick="toggleCan('${can.id}')">
                                         ${can.isOpened ? 'Закрыть' : 'Вскрыть'}
                                     </button>
                                     <button class="small danger" onclick="deleteCan('${can.id}')">Удалить</button>
                                 </div>
-                            </td>
-                        </tr>
-                    `).join('');
-                });
+                            </div>
+                        `).join('');
+                    });
+                }
             });
         }
+
+        function renderIngredients(ingredients) {
+            const list = document.getElementById('ingredientsList');
+            if (ingredients.length === 0) {
+                list.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 12px;">Состав не указан</div>';
+                return;
+            }
+            
+            list.innerHTML = ingredients.map((ing, index) => `
+                <div class="ingredient-item">
+                    <span class="ingredient-name">${ing}</span>
+                    ${isAdmin() ? `<button class="small danger" onclick="removeIngredient(${index})">✕</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        window.addIngredient = async function() {
+            const input = document.getElementById('newIngredientInput');
+            const name = input.value.trim();
+            
+            if (!name) {
+                showFlash('mainFlash', 'Введите название ингредиента', 'error');
+                return;
+            }
+            
+            if (!isAdmin()) {
+                showFlash('mainFlash', 'Только администратор может редактировать состав', 'error');
+                return;
+            }
+            
+            try {
+                const currentIngredients = currentFlavorData.ingredients || [];
+                
+                if (currentIngredients.some(i => i.toLowerCase() === name.toLowerCase())) {
+                    showFlash('mainFlash', 'Такой ингредиент уже есть', 'error');
+                    return;
+                }
+                
+                const newIngredients = [...currentIngredients, name];
+                await update(ref(db, 'flavors/' + currentFlavorId), { ingredients: newIngredients });
+                
+                input.value = '';
+                showFlash('mainFlash', `Ингредиент "${name}" добавлен`, 'success');
+            } catch (error) {
+                console.error('Ошибка добавления ингредиента:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.removeIngredient = async function(index) {
+            if (!isAdmin()) {
+                showFlash('mainFlash', 'Только администратор может редактировать состав', 'error');
+                return;
+            }
+            
+            if (!confirm('Удалить ингредиент?')) return;
+            
+            try {
+                const currentIngredients = currentFlavorData.ingredients || [];
+                const newIngredients = currentIngredients.filter((_, i) => i !== index);
+                await update(ref(db, 'flavors/' + currentFlavorId), { ingredients: newIngredients });
+                
+                showFlash('mainFlash', 'Ингредиент удалён', 'success');
+            } catch (error) {
+                console.error('Ошибка удаления ингредиента:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
 
         window.addCan = async function() {
             const volume = parseInt(document.getElementById('canVolume').value);
@@ -879,6 +1869,7 @@
                 }
                 
                 document.getElementById('canQuantity').value = 1;
+                renderModalContent();
             } catch (error) {
                 console.error('Ошибка добавления банок:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -908,19 +1899,25 @@
         };
 
         window.deleteFlavor = async function() {
+            if (!isAdmin()) {
+                showFlash('mainFlash', 'Только администратор может удалять вкусы', 'error');
+                return;
+            }
+            
             if (!confirm('Удалить вкус со всеми банками?')) return;
             
             try {
                 const cansSnapshot = await get(ref(db, 'cans'));
-                const allCans = cansSnapshot.val() || {};
+                const allCansData = cansSnapshot.val() || {};
                 
-                for (const [canId, can] of Object.entries(allCans)) {
+                for (const [canId, can] of Object.entries(allCansData)) {
                     if (can.flavorId === currentFlavorId) {
                         await remove(ref(db, 'cans/' + canId));
                     }
                 }
                 
                 await remove(ref(db, 'flavors/' + currentFlavorId));
+                closeModal();
                 showFlavorList();
             } catch (error) {
                 console.error('Ошибка удаления вкуса:', error);
@@ -928,11 +1925,373 @@
             }
         };
 
-        // ==================== АДМИНКА ====================
+        // ==================== МАССОВАЯ ПОСТАВКА / ПРОДАЖА ====================
+
+        let batchMode = 'add';
+        let batchItems = [];
+        let batchCreatingFlavorIndex = -1;
+        let batchNewFlavorName = '';
+        const BATCH_VOLUMES = [250, 500, 1300];
+
+        window.openBatchModal = function(mode) {
+            batchMode = mode || 'add';
+            batchItems = [];
+            batchCreatingFlavorIndex = -1;
+            batchNewFlavorName = '';
+            addBatchRow();
+            renderBatchModal();
+            document.getElementById('batchModal').classList.add('active');
+        };
+
+        window.closeBatchModal = function() {
+            document.getElementById('batchModal').classList.remove('active');
+        };
+
+        window.switchBatchMode = function(mode) {
+            batchMode = mode;
+            renderBatchModal();
+        };
+
+        function renderBatchModal() {
+            document.getElementById('batchTabAdd').classList.toggle('active', batchMode === 'add');
+            document.getElementById('batchTabRemove').classList.toggle('active', batchMode === 'remove');
+            document.getElementById('batchModalTitle').textContent =
+                batchMode === 'add' ? '📦 Поставка' : '💰 Продажа';
+
+            const btn = document.getElementById('batchSubmitBtn');
+            if (batchMode === 'add') {
+                btn.textContent = 'Подтвердить поставку';
+                btn.className = 'full-width large success';
+            } else {
+                btn.textContent = 'Подтвердить продажу';
+                btn.className = 'full-width large danger';
+            }
+
+            renderBatchRows();
+        }
+
+        window.addBatchRow = function() {
+            batchItems.push({
+                category: currentTab,
+                flavorId: '',
+                volume: 250,
+                quantity: 1
+            });
+            renderBatchRows();
+        };
+
+        window.removeBatchRow = function(index) {
+            batchItems.splice(index, 1);
+            renderBatchRows();
+        };
+
+        window.batchSetCategory = function(index, value) {
+            batchItems[index].category = value;
+            batchItems[index].flavorId = '';
+            renderBatchRows();
+        };
+
+        window.batchSetFlavor = function(index, value) {
+            batchItems[index].flavorId = value;
+            updateBatchTotal();
+        };
+
+        window.batchSetVolume = function(index, value) {
+            batchItems[index].volume = parseInt(value);
+        };
+
+        window.batchSetQuantity = function(index, value) {
+            batchItems[index].quantity = Math.max(1, parseInt(value) || 1);
+            updateBatchTotal();
+        };
+
+        window.startBatchCreateFlavor = function(index) {
+            batchCreatingFlavorIndex = index;
+            batchNewFlavorName = '';
+            renderBatchRows();
+        };
+
+        window.cancelBatchCreateFlavor = function() {
+            batchCreatingFlavorIndex = -1;
+            batchNewFlavorName = '';
+            renderBatchRows();
+        };
+
+        window.batchSetNewFlavorName = function(value) {
+            batchNewFlavorName = value;
+        };
+
+        window.submitBatchCreateFlavor = async function() {
+            const name = batchNewFlavorName.trim();
+            if (!name) {
+                showFlash('mainFlash', 'Введите название вкуса', 'error');
+                return;
+            }
+
+            const capitalizedName = capitalize(name);
+            const category = batchItems[batchCreatingFlavorIndex].category;
+
+            try {
+                const newFlavorRef = push(ref(db, 'flavors'));
+                await set(newFlavorRef, {
+                    name: capitalizedName,
+                    type: category,
+                    ingredients: [],
+                    createdBy: currentUser.uid,
+                    createdAt: new Date().toISOString()
+                });
+
+                batchItems[batchCreatingFlavorIndex].flavorId = newFlavorRef.key;
+                batchCreatingFlavorIndex = -1;
+                batchNewFlavorName = '';
+                
+                showFlash('mainFlash', `Вкус "${capitalizedName}" создан`, 'success');
+                renderBatchRows();
+            } catch (error) {
+                console.error('Ошибка создания вкуса:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        function renderBatchRows() {
+            const container = document.getElementById('batchRows');
+
+            if (batchItems.length === 0) {
+                container.innerHTML = '<div class="loading">Добавьте хотя бы одну строку</div>';
+                updateBatchTotal();
+                return;
+            }
+
+            container.innerHTML = batchItems.map((item, i) => {
+                const flavors = allFlavorsAll.filter(f => f.type === item.category);
+                
+                let flavorCell = '';
+                if (batchCreatingFlavorIndex === i) {
+                    flavorCell = `
+                        <div class="batch-create-input">
+                            <input type="text" 
+                                   value="${batchNewFlavorName}" 
+                                   oninput="batchSetNewFlavorName(this.value)"
+                                   placeholder="Название вкуса"
+                                   onkeypress="if(event.key==='Enter') submitBatchCreateFlavor()">
+                            <button class="success small" onclick="submitBatchCreateFlavor()">✓</button>
+                            <button class="secondary small" onclick="cancelBatchCreateFlavor()">✕</button>
+                        </div>
+                    `;
+                } else {
+                    flavorCell = `
+                        <select onchange="batchSetFlavor(${i}, this.value)">
+                            <option value="">— выберите вкус —</option>
+                            ${flavors.map(f => `
+                                <option value="${f.id}" ${item.flavorId === f.id ? 'selected' : ''}>${f.name}</option>
+                            `).join('')}
+                        </select>
+                        <button class="secondary small" onclick="startBatchCreateFlavor(${i})" title="Создать новый вкус">+</button>
+                    `;
+                }
+
+                return `
+                    <div class="batch-row">
+                        <select onchange="batchSetCategory(${i}, this.value)">
+                            <option value="icecream" ${item.category === 'icecream' ? 'selected' : ''}>🍨 Мороженое</option>
+                            <option value="sorbet" ${item.category === 'sorbet' ? 'selected' : ''}>🍧 Сорбет</option>
+                        </select>
+                        <div style="display: flex; gap: 6px;">
+                            ${flavorCell}
+                        </div>
+                        <select onchange="batchSetVolume(${i}, this.value)">
+                            ${BATCH_VOLUMES.map(v => `
+                                <option value="${v}" ${item.volume === v ? 'selected' : ''}>${v} г</option>
+                            `).join('')}
+                        </select>
+                        <input type="number" min="1" value="${item.quantity}"
+                               oninput="batchSetQuantity(${i}, this.value)">
+                        <button class="small danger" onclick="removeBatchRow(${i})">✕</button>
+                    </div>
+                `;
+            }).join('');
+
+            updateBatchTotal();
+        }
+
+        function updateBatchTotal() {
+            const total = batchItems.reduce((sum, item) => sum + (item.quantity || 0), 0);
+            document.getElementById('batchTotal').textContent = total;
+        }
+
+        window.submitBatch = async function() {
+            if (batchItems.length === 0) {
+                showFlash('mainFlash', 'Добавьте хотя бы одну строку', 'error');
+                return;
+            }
+
+            const invalid = batchItems.some(item => !item.flavorId);
+            if (invalid) {
+                showFlash('mainFlash', 'В каждой строке нужно выбрать вкус', 'error');
+                return;
+            }
+
+            try {
+                if (batchMode === 'add') {
+                    let created = 0;
+                    for (const item of batchItems) {
+                        for (let q = 0; q < item.quantity; q++) {
+                            const newCanRef = push(ref(db, 'cans'));
+                            await set(newCanRef, {
+                                flavorId: item.flavorId,
+                                volume: item.volume,
+                                isOpened: false,
+                                createdBy: currentUser.uid,
+                                createdAt: new Date().toISOString()
+                            });
+                            created++;
+                        }
+                    }
+                    showFlash('mainFlash', `Поставка принята: добавлено ${created} банок`, 'success');
+
+                } else {
+                    const cansSnapshot = await get(ref(db, 'cans'));
+                    const allCansData = cansSnapshot.val() || {};
+                    const cans = Object.entries(allCansData).map(([id, c]) => ({ id, ...c }));
+
+                    let removedTotal = 0;
+                    let missingTotal = 0;
+
+                    for (const item of batchItems) {
+                        const flavorCans = cans
+                            .filter(c => c.flavorId === item.flavorId && c.volume === item.volume)
+                            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                        const toRemove = flavorCans.slice(0, item.quantity);
+                        missingTotal += item.quantity - toRemove.length;
+
+                        for (const can of toRemove) {
+                            await remove(ref(db, 'cans/' + can.id));
+                            removedTotal++;
+                        }
+                    }
+
+                    if (missingTotal > 0) {
+                        showFlash('mainFlash',
+                            `Продано ${removedTotal} банок. Не хватило на складе: ${missingTotal} шт.`, 'warning');
+                    } else {
+                        showFlash('mainFlash', `Продажа проведена: ${removedTotal} банок`, 'success');
+                    }
+                }
+
+                closeBatchModal();
+                renderFlavors();
+            } catch (error) {
+                console.error('Ошибка batch-действия:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        // ==================== ЭТИКЕТКИ ====================
+
+        window.openLabelModal = function() {
+            if (!isAdmin()) return;
+            
+            const label = currentFlavorData.label || {};
+            
+            document.getElementById('labelProductionDate').value = label.productionDate || '';
+            document.getElementById('labelShelfLife').value = label.shelfLife || '';
+            document.getElementById('labelStorageConditions').value = label.storageConditions || '';
+            document.getElementById('labelNetWeight').value = label.netWeight || '';
+            document.getElementById('labelTareWeight').value = label.tareWeight || '';
+            document.getElementById('labelManufacturer').value = label.manufacturer || '';
+            
+            document.getElementById('labelModal').classList.add('active');
+        };
+
+        window.closeLabelModal = function() {
+            document.getElementById('labelModal').classList.remove('active');
+        };
+
+        window.saveLabel = async function() {
+            if (!isAdmin()) return;
+            
+            const labelData = {
+                productionDate: document.getElementById('labelProductionDate').value,
+                shelfLife: document.getElementById('labelShelfLife').value,
+                storageConditions: document.getElementById('labelStorageConditions').value,
+                netWeight: document.getElementById('labelNetWeight').value,
+                tareWeight: document.getElementById('labelTareWeight').value,
+                manufacturer: document.getElementById('labelManufacturer').value
+            };
+            
+            try {
+                await update(ref(db, 'flavors/' + currentFlavorId), { label: labelData });
+                showFlash('mainFlash', 'Этикетка сохранена', 'success');
+                closeLabelModal();
+                showLabelPreview();
+            } catch (error) {
+                console.error('Ошибка сохранения этикетки:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.showLabelPreview = function() {
+            const label = currentFlavorData.label || {};
+            const ingredients = currentFlavorData.ingredients || [];
+            const typeName = currentFlavorData.type === 'sorbet' ? 'Сорбет' : 'Мороженое';
+
+            const productionDate = label.productionDate 
+                ? new Date(label.productionDate).toLocaleDateString('ru-RU') 
+                : 'Не указана';
+            
+            const html = `
+                <div class="label-header">
+                    <div class="label-title">${typeName}<br>${currentFlavorData.name}</div>
+                    <div class="label-production-date">
+                        <div class="label-production-date-label">Дата пр-ва:</div>
+                        <div class="label-production-date-value">${productionDate}</div>
+                    </div>
+                </div>
+                
+                <div class="label-ingredients">
+                    <span class="label-ingredients-label">Состав:</span> ${ingredients.join(', ')}.
+                </div>
+                
+                <div class="label-storage">
+                    Срок годности ${label.shelfLife || 'не указан'} при соблюдении условий хранения.
+                </div>
+                <div class="label-storage">
+                    Хранить ${label.storageConditions || 'в соответствии с требованиями'}.
+                </div>
+                
+                <div class="label-bottom">
+                    <div class="label-manufacturer">${label.manufacturer || ''}</div>
+                    <div style="text-align: right;">
+                        <div class="label-eac">EAC</div>
+                    </div>
+                    <div class="label-weights">
+                        <div class="label-weight-item">
+                            <div class="label-weight-label">Масса нетто:</div>
+                            <div class="label-weight-value">${label.netWeight || '0'} кг.</div>
+                        </div>
+                        <div class="label-weight-item">
+                            <div class="label-weight-label">Масса тары:</div>
+                            <div class="label-weight-value">${label.tareWeight || '0'} кг.</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('labelPreviewContent').innerHTML = html;
+            document.getElementById('labelPreviewModal').classList.add('active');
+        };
+
+        window.closeLabelPreview = function() {
+            document.getElementById('labelPreviewModal').classList.remove('active');
+        };
+
+        window.printLabel = function() {
+            window.print();
+        };
 
         window.showAdmin = function() {
             document.getElementById('flavorListView').classList.add('hidden');
-            document.getElementById('flavorDetailView').classList.add('hidden');
             document.getElementById('adminView').classList.remove('hidden');
             renderUsers();
         };
@@ -945,9 +2304,9 @@
                 const tbody = document.getElementById('userTableBody');
                 tbody.innerHTML = users.map(u => `
                     <tr>
-                        <td>${u.email}</td>
-                        <td>${u.role}</td>
-                        <td>
+                        <td style="padding: 12px; border-bottom: 1px solid var(--border);">${u.email}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid var(--border);">${u.role}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid var(--border);">
                             ${u.uid !== currentUser.uid 
                                 ? `<button class="small danger" onclick="deleteUser('${u.uid}')">Удалить</button>`
                                 : '<em style="color: var(--text-secondary);">это вы</em>'}
@@ -967,7 +2326,7 @@
                 return;
             }
             
-            if (currentUserData.role !== 'admin') {
+            if (!isAdmin()) {
                 alert('Только администратор может добавлять пользователей');
                 return;
             }
@@ -1007,13 +2366,41 @@
             }
         };
 
-        // ==================== УТИЛИТЫ ====================
-
         function showFlash(elementId, message, type) {
             const el = document.getElementById(elementId);
             el.innerHTML = `<div class="flash ${type}">${message}</div>`;
             setTimeout(() => { el.innerHTML = ''; }, 3000);
         }
+
+        document.getElementById('flavorModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('actionModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeActionModal();
+            }
+        });
+
+        document.getElementById('batchModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBatchModal();
+            }
+        });
+
+        document.getElementById('labelModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLabelModal();
+            }
+        });
+
+        document.getElementById('labelPreviewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLabelPreview();
+            }
+        });
     </script>
 </body>
 </html>

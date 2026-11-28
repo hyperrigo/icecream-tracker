@@ -5,64 +5,478 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Учёт мороженого</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-               background: #f5f5f7; padding: 10px; }
-        .container { max-width: 600px; margin: 0 auto; background: white;
-                     border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        nav { display: flex; justify-content: space-between; align-items: center;
-              padding: 10px; background: #4a90e2; color: white; border-radius: 8px; margin-bottom: 15px; }
-        nav a { color: white; text-decoration: none; margin-left: 15px; cursor: pointer; }
-        h2 { margin: 15px 0 10px; color: #333; }
-        h3 { margin: 15px 0 10px; color: #555; }
-        .form-box { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
-        .form-box input, .form-box select { flex: 1; min-width: 100px; padding: 8px;
-                                             border: 1px solid #ddd; border-radius: 6px; }
-        button { padding: 8px 16px; background: #4a90e2; color: white; border: none;
-                 border-radius: 6px; cursor: pointer; font-size: 14px; }
-        button:hover { background: #357abd; }
-        button.danger { background: #e24a4a; }
-        button.danger:hover { background: #bd3535; }
-        button.small { padding: 4px 10px; font-size: 12px; }
-        .flash { padding: 10px; border-radius: 6px; margin: 10px 0; }
-        .flash.success { background: #d4edda; color: #155724; }
-        .flash.error { background: #f8d7da; color: #721c24; }
-        .flavor-list { list-style: none; }
-        .flavor-list li { padding: 12px; border-bottom: 1px solid #eee; }
-        .flavor-list li:last-child { border-bottom: none; }
-        .badge { padding: 3px 8px; border-radius: 10px; font-size: 11px; margin-left: 5px; }
-        .badge.opened { background: #fff3cd; color: #856404; }
-        .badge.closed { background: #d4edda; color: #155724; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
-        .hidden { display: none; }
-        .user-info { font-size: 13px; }
-        .search-form { display: flex; gap: 8px; margin-bottom: 15px; }
-        .search-form input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 6px; }
-        .loading { text-align: center; padding: 20px; color: #666; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* Навигация */
+        nav {
+            background: var(--card);
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        nav .logo {
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        .user-email {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: var(--card);
+            color: var(--text);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-row input, .form-row select {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Кнопки */
+        button {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.danger {
+            background: var(--danger);
+        }
+
+        button.danger:hover {
+            background: var(--danger-hover);
+        }
+
+        button.secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        button.secondary:hover {
+            background: #d1d5db;
+        }
+
+        button.small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        button.full-width {
+            width: 100%;
+        }
+
+        /* Заголовки */
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0 12px;
+            color: var(--text);
+        }
+
+        /* Табы */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: var(--card);
+            padding: 6px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px 16px;
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Список вкусов */
+        .flavor-list {
+            list-style: none;
+        }
+
+        .flavor-item {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .flavor-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .flavor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .flavor-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .flavor-stats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge.opened {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.closed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge.total {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        /* Таблица */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Утилиты */
+        .hidden {
+            display: none !important;
+        }
+
+        .flash {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            font-size: 14px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flash.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .flash.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--danger);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        /* Экран входа */
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+        }
+
+        .login-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-title h2 {
+            margin-bottom: 8px;
+        }
+
+        .login-title p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Кнопка назад */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+            background: transparent;
+            color: var(--primary);
+            padding: 8px 0;
+        }
+
+        .back-button:hover {
+            background: transparent;
+            color: var(--primary-hover);
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-row input, .form-row select {
+                min-width: 100%;
+            }
+
+            .table-actions {
+                flex-direction: column;
+            }
+
+            .table-actions button {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Экран входа -->
         <div id="loginScreen">
-            <h2>Вход в систему</h2>
-            <div id="loginFlash"></div>
-            <div class="form-box">
-                <input type="email" id="loginEmail" placeholder="Email" required>
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-title">
+                        <h2>🍦 Учёт мороженого</h2>
+                        <p>Войдите для продолжения</p>
+                    </div>
+                    <div id="loginFlash"></div>
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    </div>
+                    <button onclick="login()" class="full-width">Войти</button>
+                </div>
             </div>
-            <div class="form-box">
-                <input type="password" id="loginPassword" placeholder="Пароль" required>
-            </div>
-            <button onclick="login()">Войти</button>
         </div>
 
         <!-- Главный экран -->
         <div id="mainScreen" class="hidden">
             <nav>
-                <span>Учёт мороженого</span>
-                <div>
-                    <span class="user-info" id="userInfo"></span>
+                <div class="logo">🍦 Учёт мороженого</div>
+                <div class="nav-right">
+                    <span class="user-email" id="userInfo"></span>
                     <a id="adminLink" class="hidden" onclick="showAdmin()">Админка</a>
                     <a onclick="logout()">Выйти</a>
                 </div>
@@ -72,14 +486,32 @@
 
             <!-- Список вкусов -->
             <div id="flavorListView">
-                <h2>Список вкусов</h2>
-                <div class="search-form">
-                    <input type="text" id="searchInput" placeholder="Поиск..." oninput="renderFlavors()">
+                <h2>Склад</h2>
+                
+                <!-- Табы -->
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('icecream')" id="tabIcecream">
+                        🍨 Мороженое
+                    </button>
+                    <button class="tab" onclick="switchTab('sorbet')" id="tabSorbet">
+                        🍧 Сорбет
+                    </button>
                 </div>
-                <div class="form-box">
-                    <input type="text" id="newFlavorName" placeholder="Новый вкус">
-                    <button onclick="addFlavor()">Добавить</button>
+
+                <!-- Поиск -->
+                <div class="form-row">
+                    <input type="text" id="searchInput" placeholder="🔍 Поиск..." oninput="renderFlavors()">
                 </div>
+
+                <!-- Добавление вкуса -->
+                <div class="card">
+                    <div class="form-row">
+                        <input type="text" id="newFlavorName" placeholder="Название вкуса">
+                        <button onclick="addFlavor()">Добавить</button>
+                    </div>
+                </div>
+
+                <!-- Список -->
                 <ul class="flavor-list" id="flavorList">
                     <li class="loading">Загрузка...</li>
                 </ul>
@@ -87,46 +519,81 @@
 
             <!-- Детали вкуса -->
             <div id="flavorDetailView" class="hidden">
-                <h2 id="flavorTitle"></h2>
-                <button onclick="showFlavorList()" style="margin-bottom: 15px;">← Назад</button>
-                <div class="form-box">
-                    <select id="canVolume">
-                        <option value="250">250 мл</option>
-                        <option value="500">500 мл</option>
-                        <option value="1300">1300 мл</option>
-                    </select>
-                    <input type="number" id="canQuantity" value="1" min="1" placeholder="Кол-во">
-                    <button onclick="addCan()">Добавить</button>
+                <button class="back-button" onclick="showFlavorList()">← Назад к списку</button>
+                
+                <div class="card">
+                    <h2 id="flavorTitle"></h2>
+                    
+                    <div class="form-row">
+                        <select id="canVolume">
+                            <option value="250">250 мл</option>
+                            <option value="500">500 мл</option>
+                            <option value="1300">1300 мл</option>
+                        </select>
+                        <input type="number" id="canQuantity" value="1" min="1" placeholder="Кол-во">
+                        <button onclick="addCan()">Добавить</button>
+                    </div>
                 </div>
-                <h3>Банки (<span id="canCount">0</span>)</h3>
-                <table>
-                    <thead><tr><th>Объём</th><th>Статус</th><th>Действия</th></tr></thead>
-                    <tbody id="canTableBody">
-                        <tr><td colspan="3" class="loading">Загрузка...</td></tr>
-                    </tbody>
-                </table>
-                <button class="danger" onclick="deleteFlavor()" style="margin-top: 20px;">Удалить вкус</button>
+
+                <div class="card">
+                    <h3>Банки (<span id="canCount">0</span>)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Объём</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="canTableBody">
+                            <tr><td colspan="3" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="danger full-width" onclick="deleteFlavor()" style="margin-top: 20px;">
+                    Удалить вкус
+                </button>
             </div>
 
             <!-- Админка -->
             <div id="adminView" class="hidden">
+                <button class="back-button" onclick="showFlavorList()">← Назад к списку</button>
+                
                 <h2>Управление пользователями</h2>
-                <button onclick="showFlavorList()" style="margin-bottom: 15px;">← Назад</button>
-                <div class="form-box">
-                    <input type="email" id="newEmail" placeholder="Email">
-                    <input type="password" id="newPassword" placeholder="Пароль">
-                    <select id="newRole">
-                        <option value="user">Пользователь</option>
-                        <option value="admin">Админ</option>
-                    </select>
-                    <button onclick="addUser()">Добавить</button>
+                
+                <div class="card">
+                    <h3>Добавить пользователя</h3>
+                    <div class="form-group">
+                        <input type="email" id="newEmail" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="newPassword" placeholder="Пароль (мин. 6 символов)">
+                    </div>
+                    <div class="form-group">
+                        <select id="newRole">
+                            <option value="user">Пользователь</option>
+                            <option value="admin">Администратор</option>
+                        </select>
+                    </div>
+                    <button onclick="addUser()" class="full-width">Добавить пользователя</button>
                 </div>
-                <table>
-                    <thead><tr><th>Email</th><th>Роль</th><th>Действие</th></tr></thead>
-                    <tbody id="userTableBody">
-                        <tr><td colspan="3" class="loading">Загрузка...</td></tr>
-                    </tbody>
-                </table>
+
+                <div class="card">
+                    <h3>Список пользователей</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <tr><td colspan="3" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -151,28 +618,15 @@
             onValue
         } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
 
-        // ============================================
-        // ВСТАВЬ СЮДА СВОЮ КОНФИГУРАЦИЮ FIREBASE
-        // (из Settings → General → Your apps → Web app)
-        // ============================================
         const firebaseConfig = {
-
-  apiKey: "AIzaSyCEDrJKIkzJlV1_Cegt2e-2gqnK4pnKzdc",
-
-  authDomain: "icecream-tracker-7541f.firebaseapp.com",
-
-  databaseURL: "https://icecream-tracker-7541f-default-rtdb.europe-west1.firebasedatabase.app",
-
-  projectId: "icecream-tracker-7541f",
-
-  storageBucket: "icecream-tracker-7541f.firebasestorage.app",
-
-  messagingSenderId: "695131085973",
-
-  appId: "1:695131085973:web:8033e468291bacd0730f9c"
-
-};
-
+            apiKey: "AIzaSyCEDrJKIkzJlV1_Cegt2e-2gqnK4pnKzdc",
+            authDomain: "icecream-tracker-7541f.firebaseapp.com",
+            databaseURL: "https://icecream-tracker-7541f-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "icecream-tracker-7541f",
+            storageBucket: "icecream-tracker-7541f.firebasestorage.app",
+            messagingSenderId: "695131085973",
+            appId: "1:695131085973:web:8033e468291bacd0730f9c"
+        };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -181,6 +635,7 @@
         let currentUser = null;
         let currentUserData = null;
         let currentFlavorId = null;
+        let currentTab = 'icecream';
 
         // ==================== АУТЕНТИФИКАЦИЯ ====================
 
@@ -251,6 +706,15 @@
             showFlavorList();
         }
 
+        // ==================== ТАБЫ ====================
+
+        window.switchTab = function(tab) {
+            currentTab = tab;
+            document.getElementById('tabIcecream').classList.toggle('active', tab === 'icecream');
+            document.getElementById('tabSorbet').classList.toggle('active', tab === 'sorbet');
+            renderFlavors();
+        };
+
         // ==================== ВКУСЫ ====================
 
         window.renderFlavors = function() {
@@ -258,7 +722,9 @@
             
             onValue(ref(db, 'flavors'), (snapshot) => {
                 const flavorsData = snapshot.val() || {};
-                let flavors = Object.entries(flavorsData).map(([id, data]) => ({ id, ...data }));
+                let flavors = Object.entries(flavorsData)
+                    .map(([id, data]) => ({ id, ...data }))
+                    .filter(f => f.type === currentTab);
                 
                 if (search) {
                     flavors = flavors.filter(f => f.name.toLowerCase().includes(search));
@@ -266,7 +732,12 @@
                 
                 const list = document.getElementById('flavorList');
                 if (flavors.length === 0) {
-                    list.innerHTML = '<li>Ничего не найдено</li>';
+                    list.innerHTML = `
+                        <li class="empty-state">
+                            <div class="empty-state-icon">${currentTab === 'icecream' ? '🍨' : '🍧'}</div>
+                            <div>Ничего не найдено</div>
+                        </li>
+                    `;
                     return;
                 }
                 
@@ -278,13 +749,15 @@
                         const opened = cans.filter(c => c.isOpened).length;
                         const closed = cans.length - opened;
                         return `
-                            <li>
-                                <a onclick="showFlavorDetail('${f.id}')" style="color:#4a90e2;text-decoration:none;cursor:pointer;">
-                                    <strong>${f.name}</strong>
-                                </a>
-                                — всего: ${cans.length} шт.
-                                ${opened ? `<span class="badge opened">вскрыто: ${opened}</span>` : ''}
-                                ${closed ? `<span class="badge closed">целых: ${closed}</span>` : ''}
+                            <li class="flavor-item" onclick="showFlavorDetail('${f.id}')">
+                                <div class="flavor-header">
+                                    <div class="flavor-name">${f.name}</div>
+                                </div>
+                                <div class="flavor-stats">
+                                    <span class="badge total">Всего: ${cans.length}</span>
+                                    ${opened ? `<span class="badge opened">Вскрыто: ${opened}</span>` : ''}
+                                    ${closed ? `<span class="badge closed">Целых: ${closed}</span>` : ''}
+                                </div>
                             </li>
                         `;
                     }).join('');
@@ -303,6 +776,7 @@
                 const newFlavorRef = push(ref(db, 'flavors'));
                 await set(newFlavorRef, {
                     name: name,
+                    type: currentTab,
                     createdBy: currentUser.uid,
                     createdAt: new Date().toISOString()
                 });
@@ -351,7 +825,7 @@
                     
                     const tbody = document.getElementById('canTableBody');
                     if (cans.length === 0) {
-                        tbody.innerHTML = '<tr><td colspan="3">Пока нет банок</td></tr>';
+                        tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Пока нет банок</td></tr>';
                         return;
                     }
                     
@@ -364,10 +838,12 @@
                                     : '<span class="badge closed">Целая</span>'}
                             </td>
                             <td>
-                                <button class="small" onclick="toggleCan('${can.id}')">
-                                    ${can.isOpened ? 'Закрыть' : 'Вскрыть'}
-                                </button>
-                                <button class="small danger" onclick="deleteCan('${can.id}')">Удалить</button>
+                                <div class="table-actions">
+                                    <button class="small" onclick="toggleCan('${can.id}')">
+                                        ${can.isOpened ? 'Закрыть' : 'Вскрыть'}
+                                    </button>
+                                    <button class="small danger" onclick="deleteCan('${can.id}')">Удалить</button>
+                                </div>
                             </td>
                         </tr>
                     `).join('');
@@ -463,7 +939,7 @@
                         <td>
                             ${u.uid !== currentUser.uid 
                                 ? `<button class="small danger" onclick="deleteUser('${u.uid}')">Удалить</button>`
-                                : '<em>это вы</em>'}
+                                : '<em style="color: var(--text-secondary);">это вы</em>'}
                         </td>
                     </tr>
                 `).join('');

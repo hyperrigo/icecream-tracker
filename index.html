@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт мороженого</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+               background: #f5f5f7; padding: 10px; }
+        .container { max-width: 600px; margin: 0 auto; background: white;
+                     border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center;
+              padding: 10px; background: #4a90e2; color: white; border-radius: 8px; margin-bottom: 15px; }
+        nav a { color: white; text-decoration: none; margin-left: 15px; cursor: pointer; }
+        h2 { margin: 15px 0 10px; color: #333; }
+        h3 { margin: 15px 0 10px; color: #555; }
+        .form-box { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+        .form-box input, .form-box select { flex: 1; min-width: 100px; padding: 8px;
+                                             border: 1px solid #ddd; border-radius: 6px; }
+        button { padding: 8px 16px; background: #4a90e2; color: white; border: none;
+                 border-radius: 6px; cursor: pointer; font-size: 14px; }
+        button:hover { background: #357abd; }
+        button.danger { background: #e24a4a; }
+        button.danger:hover { background: #bd3535; }
+        button.small { padding: 4px 10px; font-size: 12px; }
+        .flash { padding: 10px; border-radius: 6px; margin: 10px 0; }
+        .flash.success { background: #d4edda; color: #155724; }
+        .flash.error { background: #f8d7da; color: #721c24; }
+        .flavor-list { list-style: none; }
+        .flavor-list li { padding: 12px; border-bottom: 1px solid #eee; }
+        .flavor-list li:last-child { border-bottom: none; }
+        .badge { padding: 3px 8px; border-radius: 10px; font-size: 11px; margin-left: 5px; }
+        .badge.opened { background: #fff3cd; color: #856404; }
+        .badge.closed { background: #d4edda; color: #155724; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        .hidden { display: none; }
+        .user-info { font-size: 13px; }
+        .search-form { display: flex; gap: 8px; margin-bottom: 15px; }
+        .search-form input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 6px; }
+        .loading { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Экран входа -->
+        <div id="loginScreen">
+            <h2>Вход в систему</h2>
+            <div id="loginFlash"></div>
+            <div class="form-box">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+            </div>
+            <div class="form-box">
+                <input type="password" id="loginPassword" placeholder="Пароль" required>
+            </div>
+            <button onclick="login()">Войти</button>
+        </div>
+
+        <!-- Главный экран -->
+        <div id="mainScreen" class="hidden">
+            <nav>
+                <span>Учёт мороженого</span>
+                <div>
+                    <span class="user-info" id="userInfo"></span>
+                    <a id="adminLink" class="hidden" onclick="showAdmin()">Админка</a>
+                    <a onclick="logout()">Выйти</a>
+                </div>
+            </nav>
+
+            <div id="mainFlash"></div>
+
+            <!-- Список вкусов -->
+            <div id="flavorListView">
+                <h2>Список вкусов</h2>
+                <div class="search-form">
+                    <input type="text" id="searchInput" placeholder="Поиск..." oninput="renderFlavors()">
+                </div>
+                <div class="form-box">
+                    <input type="text" id="newFlavorName" placeholder="Новый вкус">
+                    <button onclick="addFlavor()">Добавить</button>
+                </div>
+                <ul class="flavor-list" id="flavorList">
+                    <li class="loading">Загрузка...</li>
+                </ul>
+            </div>
+
+            <!-- Детали вкуса -->
+            <div id="flavorDetailView" class="hidden">
+                <h2 id="flavorTitle"></h2>
+                <button onclick="showFlavorList()" style="margin-bottom: 15px;">← Назад</button>
+                <div class="form-box">
+                    <select id="canVolume">
+                        <option value="250">250 мл</option>
+                        <option value="500">500 мл</option>
+                        <option value="1300">1300 мл</option>
+                    </select>
+                    <input type="number" id="canQuantity" value="1" min="1" placeholder="Кол-во">
+                    <button onclick="addCan()">Добавить</button>
+                </div>
+                <h3>Банки (<span id="canCount">0</span>)</h3>
+                <table>
+                    <thead><tr><th>Объём</th><th>Статус</th><th>Действия</th></tr></thead>
+                    <tbody id="canTableBody">
+                        <tr><td colspan="3" class="loading">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+                <button class="danger" onclick="deleteFlavor()" style="margin-top: 20px;">Удалить вкус</button>
+            </div>
+
+            <!-- Админка -->
+            <div id="adminView" class="hidden">
+                <h2>Управление пользователями</h2>
+                <button onclick="showFlavorList()" style="margin-bottom: 15px;">← Назад</button>
+                <div class="form-box">
+                    <input type="email" id="newEmail" placeholder="Email">
+                    <input type="password" id="newPassword" placeholder="Пароль">
+                    <select id="newRole">
+                        <option value="user">Пользователь</option>
+                        <option value="admin">Админ</option>
+                    </select>
+                    <button onclick="addUser()">Добавить</button>
+                </div>
+                <table>
+                    <thead><tr><th>Email</th><th>Роль</th><th>Действие</th></tr></thead>
+                    <tbody id="userTableBody">
+                        <tr><td colspan="3" class="loading">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            signOut,
+            createUserWithEmailAndPassword,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { 
+            getDatabase, 
+            ref, 
+            set, 
+            get, 
+            push, 
+            remove, 
+            update,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+        // ============================================
+        // ВСТАВЬ СЮДА СВОЮ КОНФИГУРАЦИЮ FIREBASE
+        // (из Settings → General → Your apps → Web app)
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        let currentUser = null;
+        let currentUserData = null;
+        let currentFlavorId = null;
+
+        // ==================== АУТЕНТИФИКАЦИЯ ====================
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                try {
+                    const userRef = ref(db, 'users/' + user.uid);
+                    const snapshot = await get(userRef);
+                    if (snapshot.exists()) {
+                        currentUserData = snapshot.val();
+                        showMainScreen();
+                    } else {
+                        alert('Пользователь не найден в базе данных. Обратитесь к администратору.');
+                        logout();
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки данных пользователя:', error);
+                    alert('Ошибка загрузки данных: ' + error.message);
+                    logout();
+                }
+            } else {
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('mainScreen').classList.add('hidden');
+            }
+        });
+
+        window.login = async function() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showFlash('loginFlash', 'Заполните все поля', 'error');
+                return;
+            }
+            
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (error) {
+                console.error('Ошибка входа:', error);
+                let message = 'Неверный email или пароль';
+                if (error.code === 'auth/user-not-found') {
+                    message = 'Пользователь не найден';
+                } else if (error.code === 'auth/wrong-password') {
+                    message = 'Неверный пароль';
+                } else if (error.code === 'auth/invalid-email') {
+                    message = 'Неверный формат email';
+                }
+                showFlash('loginFlash', message, 'error');
+            }
+        };
+
+        window.logout = async function() {
+            try {
+                await signOut(auth);
+                currentUser = null;
+                currentUserData = null;
+            } catch (error) {
+                console.error('Ошибка выхода:', error);
+            }
+        };
+
+        function showMainScreen() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainScreen').classList.remove('hidden');
+            document.getElementById('userInfo').textContent = currentUser.email;
+            document.getElementById('adminLink').classList.toggle('hidden', currentUserData.role !== 'admin');
+            showFlavorList();
+        }
+
+        // ==================== ВКУСЫ ====================
+
+        window.renderFlavors = function() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            
+            onValue(ref(db, 'flavors'), (snapshot) => {
+                const flavorsData = snapshot.val() || {};
+                let flavors = Object.entries(flavorsData).map(([id, data]) => ({ id, ...data }));
+                
+                if (search) {
+                    flavors = flavors.filter(f => f.name.toLowerCase().includes(search));
+                }
+                
+                const list = document.getElementById('flavorList');
+                if (flavors.length === 0) {
+                    list.innerHTML = '<li>Ничего не найдено</li>';
+                    return;
+                }
+                
+                onValue(ref(db, 'cans'), (cansSnapshot) => {
+                    const allCans = cansSnapshot.val() || {};
+                    
+                    list.innerHTML = flavors.map(f => {
+                        const cans = Object.values(allCans).filter(c => c.flavorId === f.id);
+                        const opened = cans.filter(c => c.isOpened).length;
+                        const closed = cans.length - opened;
+                        return `
+                            <li>
+                                <a onclick="showFlavorDetail('${f.id}')" style="color:#4a90e2;text-decoration:none;cursor:pointer;">
+                                    <strong>${f.name}</strong>
+                                </a>
+                                — всего: ${cans.length} шт.
+                                ${opened ? `<span class="badge opened">вскрыто: ${opened}</span>` : ''}
+                                ${closed ? `<span class="badge closed">целых: ${closed}</span>` : ''}
+                            </li>
+                        `;
+                    }).join('');
+                }, { onlyOnce: true });
+            });
+        };
+
+        window.addFlavor = async function() {
+            const name = document.getElementById('newFlavorName').value.trim();
+            if (!name) {
+                showFlash('mainFlash', 'Введите название', 'error');
+                return;
+            }
+            
+            try {
+                const newFlavorRef = push(ref(db, 'flavors'));
+                await set(newFlavorRef, {
+                    name: name,
+                    createdBy: currentUser.uid,
+                    createdAt: new Date().toISOString()
+                });
+                
+                document.getElementById('newFlavorName').value = '';
+                showFlash('mainFlash', `Вкус "${name}" добавлен`, 'success');
+            } catch (error) {
+                console.error('Ошибка добавления вкуса:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.showFlavorList = function() {
+            document.getElementById('flavorListView').classList.remove('hidden');
+            document.getElementById('flavorDetailView').classList.add('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            renderFlavors();
+        };
+
+        window.showFlavorDetail = function(id) {
+            currentFlavorId = id;
+            document.getElementById('flavorListView').classList.add('hidden');
+            document.getElementById('flavorDetailView').classList.remove('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            renderFlavorDetail();
+        };
+
+        function renderFlavorDetail() {
+            onValue(ref(db, 'flavors/' + currentFlavorId), (snapshot) => {
+                const flavor = snapshot.val();
+                if (!flavor) {
+                    showFlash('mainFlash', 'Вкус не найден', 'error');
+                    showFlavorList();
+                    return;
+                }
+                
+                document.getElementById('flavorTitle').textContent = flavor.name;
+                
+                onValue(ref(db, 'cans'), (cansSnapshot) => {
+                    const allCans = cansSnapshot.val() || {};
+                    const cans = Object.entries(allCans)
+                        .filter(([_, c]) => c.flavorId === currentFlavorId)
+                        .map(([id, c]) => ({ id, ...c }));
+                    
+                    document.getElementById('canCount').textContent = cans.length;
+                    
+                    const tbody = document.getElementById('canTableBody');
+                    if (cans.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="3">Пока нет банок</td></tr>';
+                        return;
+                    }
+                    
+                    tbody.innerHTML = cans.map(can => `
+                        <tr>
+                            <td>${can.volume} мл</td>
+                            <td>
+                                ${can.isOpened 
+                                    ? '<span class="badge opened">Вскрыта</span>' 
+                                    : '<span class="badge closed">Целая</span>'}
+                            </td>
+                            <td>
+                                <button class="small" onclick="toggleCan('${can.id}')">
+                                    ${can.isOpened ? 'Закрыть' : 'Вскрыть'}
+                                </button>
+                                <button class="small danger" onclick="deleteCan('${can.id}')">Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                });
+            });
+        }
+
+        window.addCan = async function() {
+            const volume = parseInt(document.getElementById('canVolume').value);
+            const quantity = parseInt(document.getElementById('canQuantity').value) || 1;
+            
+            try {
+                for (let i = 0; i < quantity; i++) {
+                    const newCanRef = push(ref(db, 'cans'));
+                    await set(newCanRef, {
+                        flavorId: currentFlavorId,
+                        volume: volume,
+                        isOpened: false,
+                        createdBy: currentUser.uid,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+                
+                document.getElementById('canQuantity').value = 1;
+            } catch (error) {
+                console.error('Ошибка добавления банок:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.toggleCan = async function(canId) {
+            try {
+                const canRef = ref(db, 'cans/' + canId);
+                const snapshot = await get(canRef);
+                const can = snapshot.val();
+                await update(canRef, { isOpened: !can.isOpened });
+            } catch (error) {
+                console.error('Ошибка изменения статуса:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.deleteCan = async function(canId) {
+            if (!confirm('Удалить банку?')) return;
+            try {
+                await remove(ref(db, 'cans/' + canId));
+            } catch (error) {
+                console.error('Ошибка удаления банки:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        window.deleteFlavor = async function() {
+            if (!confirm('Удалить вкус со всеми банками?')) return;
+            
+            try {
+                const cansSnapshot = await get(ref(db, 'cans'));
+                const allCans = cansSnapshot.val() || {};
+                
+                for (const [canId, can] of Object.entries(allCans)) {
+                    if (can.flavorId === currentFlavorId) {
+                        await remove(ref(db, 'cans/' + canId));
+                    }
+                }
+                
+                await remove(ref(db, 'flavors/' + currentFlavorId));
+                showFlavorList();
+            } catch (error) {
+                console.error('Ошибка удаления вкуса:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        // ==================== АДМИНКА ====================
+
+        window.showAdmin = function() {
+            document.getElementById('flavorListView').classList.add('hidden');
+            document.getElementById('flavorDetailView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden');
+            renderUsers();
+        };
+
+        function renderUsers() {
+            onValue(ref(db, 'users'), (snapshot) => {
+                const usersData = snapshot.val() || {};
+                const users = Object.entries(usersData).map(([uid, data]) => ({ uid, ...data }));
+                
+                const tbody = document.getElementById('userTableBody');
+                tbody.innerHTML = users.map(u => `
+                    <tr>
+                        <td>${u.email}</td>
+                        <td>${u.role}</td>
+                        <td>
+                            ${u.uid !== currentUser.uid 
+                                ? `<button class="small danger" onclick="deleteUser('${u.uid}')">Удалить</button>`
+                                : '<em>это вы</em>'}
+                        </td>
+                    </tr>
+                `).join('');
+            });
+        }
+
+        window.addUser = async function() {
+            const email = document.getElementById('newEmail').value.trim();
+            const password = document.getElementById('newPassword').value;
+            const role = document.getElementById('newRole').value;
+            
+            if (!email || !password) {
+                alert('Заполните все поля');
+                return;
+            }
+            
+            if (currentUserData.role !== 'admin') {
+                alert('Только администратор может добавлять пользователей');
+                return;
+            }
+            
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const uid = userCredential.user.uid;
+                
+                await set(ref(db, 'users/' + uid), {
+                    email: email,
+                    role: role,
+                    createdAt: new Date().toISOString()
+                });
+                
+                document.getElementById('newEmail').value = '';
+                document.getElementById('newPassword').value = '';
+                alert('Пользователь создан');
+            } catch (error) {
+                console.error('Ошибка создания пользователя:', error);
+                let message = 'Ошибка: ' + error.message;
+                if (error.code === 'auth/email-already-in-use') {
+                    message = 'Этот email уже используется';
+                } else if (error.code === 'auth/weak-password') {
+                    message = 'Пароль слишком слабый (минимум 6 символов)';
+                }
+                alert(message);
+            }
+        };
+
+        window.deleteUser = async function(uid) {
+            if (!confirm('Удалить пользователя?')) return;
+            try {
+                await remove(ref(db, 'users/' + uid));
+            } catch (error) {
+                console.error('Ошибка удаления пользователя:', error);
+                alert('Ошибка: ' + error.message);
+            }
+        };
+
+        // ==================== УТИЛИТЫ ====================
+
+        function showFlash(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="flash ${type}">${message}</div>`;
+            setTimeout(() => { el.innerHTML = ''; }, 3000);
+        }
+    </script>
+</body>
+</html>

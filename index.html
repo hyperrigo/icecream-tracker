@@ -728,102 +728,6 @@
             margin-top: 4px;
         }
 
-        /* ===== ЭТИКЕТКА ===== */
-        .label-preview {
-            background: white;
-            border: 2px solid #000;
-            padding: 30px;
-            margin: 20px 0;
-            font-family: 'Arial', sans-serif;
-            color: #000;
-        }
-
-        .label-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
-
-        .label-title {
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .label-production-date {
-            text-align: right;
-        }
-
-        .label-production-date-label {
-            font-size: 14px;
-            color: #666;
-        }
-
-        .label-production-date-value {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .label-ingredients {
-            font-size: 12px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-
-        .label-ingredients-label {
-            font-weight: 700;
-        }
-
-        .label-storage {
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-
-        .label-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #000;
-        }
-
-        .label-manufacturer {
-            font-size: 48px;
-            font-weight: 700;
-            letter-spacing: 4px;
-        }
-
-        .label-weights {
-            display: flex;
-            gap: 40px;
-        }
-
-        .label-weight-item {
-            text-align: center;
-        }
-
-        .label-weight-label {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 4px;
-        }
-
-        .label-weight-value {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .label-eac {
-            font-size: 36px;
-            font-weight: 700;
-            border: 3px solid #000;
-            padding: 8px 16px;
-            display: inline-block;
-        }
-
         /* ===== FLASH ===== */
         .flash {
             padding: 12px 16px;
@@ -883,19 +787,6 @@
             background: transparent;
             transform: none;
             box-shadow: none;
-        }
-
-        /* ===== PRINT ===== */
-        @media print {
-            body * { visibility: hidden; }
-            .label-preview, .label-preview * { visibility: visible; }
-            .label-preview {
-                position: absolute;
-                left: 0; top: 0;
-                width: 100%;
-                border: none;
-            }
-            .no-print { display: none !important; }
         }
 
         @media (max-width: 640px) {
@@ -1015,7 +906,7 @@
                 </div>
             </div>
 
-            <!-- VIEW: ОТЧЁТЫ / ЛОГИ -->
+            <!-- VIEW: ЛОГИ -->
             <div id="reportsView" class="hidden">
                 <h2 style="margin: 24px 0 16px;">📋 Логи действий</h2>
                 <div class="admin-card">
@@ -1032,11 +923,9 @@
                             <option value="batch_sale">Продажа</option>
                             <option value="batch_writeoff">Списание</option>
                             <option value="open_can">Открытие банки</option>
+                            <option value="close_can">Закрытие банки</option>
                             <option value="create_flavor">Создание вкуса</option>
                             <option value="delete_flavor">Удаление вкуса</option>
-                            <option value="add_ingredient">Добавление ингредиента</option>
-                            <option value="remove_ingredient">Удаление ингредиента</option>
-                            <option value="save_label">Сохранение этикетки</option>
                             <option value="create_user">Создание пользователя</option>
                             <option value="delete_user">Удаление пользователя</option>
                         </select>
@@ -1049,7 +938,7 @@
             <div id="printView" class="hidden">
                 <h2 style="margin: 24px 0 16px;">🖨️ Печать меню</h2>
                 <div class="admin-card">
-                    <p style="color: var(--text-secondary); margin-bottom: 16px;">Меню для печати формируется на основе текущих вкусов в наличии.</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 16px;">Меню формируется на основе вкусов в наличии. У каждого вкуса показаны доступные (не вскрытые) фасовки; вскрытые помечены отдельно.</p>
                     <button onclick="printMenu()" class="action-btn primary">🖨️ Распечатать меню</button>
                 </div>
                 <div id="menuPreview" class="admin-card" style="background: white; color: black;"></div>
@@ -1122,10 +1011,10 @@
             <button class="action-btn" onclick="openBatchForFlavor('remove')">💰 Продать</button>
             <button class="action-btn danger" onclick="openBatchForFlavor('writeoff')">🗑️ Вывести из оборота</button>
             <button class="action-btn warning" onclick="openCanFromFlavor()">🔓 Открыть банку</button>
+            <button class="action-btn secondary" onclick="closeCanFromFlavor()">🔒 Закрыть банку</button>
 
             <div class="admin-only" id="detailAdminSection" style="margin-top: 16px;">
-                <button class="action-btn secondary" onclick="openLabelModal()">🏷️ Редактировать этикетку</button>
-                <button class="action-btn danger" onclick="deleteFlavor()" style="margin-top: 0;">Удалить вкус</button>
+                <button class="action-btn danger" onclick="deleteFlavor()">Удалить вкус</button>
             </div>
         </div>
     </div>
@@ -1190,35 +1079,27 @@
         </div>
     </div>
 
-    <!-- ===== МОДАЛ ЭТИКЕТКИ ===== -->
-    <div id="labelModal" class="modal">
-        <div class="modal-content">
+    <!-- ===== МОДАЛ ЗАКРЫТИЯ БАНКИ ===== -->
+    <div id="closeCanModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
             <div class="modal-header">
-                <div class="modal-title">Редактирование этикетки</div>
-                <button class="modal-close" onclick="closeLabelModal()">✕</button>
+                <div class="modal-title">🔒 Закрыть банку</div>
+                <button class="modal-close" onclick="closeCloseCanModal()">✕</button>
             </div>
-            <div class="form-group"><label>Дата производства</label><input type="date" id="labelProductionDate"></div>
-            <div class="form-group"><label>Срок годности</label><input type="text" id="labelShelfLife" placeholder="Например: 6 месяцев"></div>
-            <div class="form-group"><label>Условия хранения</label><input type="text" id="labelStorageConditions" placeholder="Например: при температуре не выше -18°C"></div>
-            <div class="form-group"><label>Масса нетто (кг)</label><input type="number" id="labelNetWeight" step="0.01" placeholder="0.25"></div>
-            <div class="form-group"><label>Масса тары (кг)</label><input type="number" id="labelTareWeight" step="0.01" placeholder="0.01"></div>
-            <div class="form-group"><label>Инициалы производителя</label><input type="text" id="labelManufacturer" placeholder="М.А."></div>
-            <button class="action-btn primary" onclick="saveLabel()">Сохранить этикетку</button>
-        </div>
-    </div>
-
-    <!-- ===== МОДАЛ ПРЕДПРОСМОТРА ЭТИКЕТКИ ===== -->
-    <div id="labelPreviewModal" class="modal">
-        <div class="modal-content" style="max-width: 800px;">
-            <div class="modal-header no-print">
-                <div class="modal-title">Предпросмотр этикетки</div>
-                <button class="modal-close" onclick="closeLabelPreview()">✕</button>
+            <div id="closeCanFlavorInfo" style="margin-bottom: 20px;"></div>
+            <div class="form-group">
+                <label>Фасовка</label>
+                <select id="closeCanVolume">
+                    <option value="1300">1300 г</option>
+                    <option value="500">500 г</option>
+                    <option value="250">250 г</option>
+                </select>
             </div>
-            <div class="label-preview" id="labelPreviewContent"></div>
-            <div class="no-print" style="display: flex; gap: 12px; margin-top: 20px;">
-                <button class="action-btn primary" onclick="printLabel()">🖨️ Печать</button>
-                <button class="action-btn secondary" onclick="closeLabelPreview()">Закрыть</button>
+            <div class="form-group">
+                <label>Количество</label>
+                <input type="number" id="closeCanQuantity" value="1" min="1">
             </div>
+            <button class="action-btn primary" onclick="submitCloseCan()">Закрыть</button>
         </div>
     </div>
 
@@ -1503,7 +1384,6 @@
             const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
             const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
 
-            // Сортировка по количеству (убывание)
             const sortByStock = (arr) => arr.slice().sort((a, b) => {
                 const statsA = getFlavorStats(a.id);
                 const statsB = getFlavorStats(b.id);
@@ -1516,7 +1396,6 @@
             icecreamGrid.innerHTML = sortedIcecream.length ? sortedIcecream.map(f => renderFlavorTile(f)).join('') : '<div class="empty-section">Нет вкусов</div>';
             sorbetGrid.innerHTML = sortedSorbet.length ? sortedSorbet.map(f => renderFlavorTile(f)).join('') : '<div class="empty-section">Нет вкусов</div>';
 
-            // Статистика
             let totalCans = 0, totalOpened = 0, flavorsInStock = 0;
             allFlavorsAll.forEach(f => {
                 const stats = getFlavorStats(f.id);
@@ -1532,22 +1411,19 @@
         function renderFlavorTile(f) {
             const stats = getFlavorStats(f.id);
             const icon = f.icon || DEFAULT_ICONS[f.type] || '🍨';
-            const closed = stats.total - stats.opened; // незакрытые (запечатанные) банки
+            const closed = stats.total - stats.opened;
 
             let countHtml, badgeHtml;
 
             if (stats.total === 0) {
-                // Банок нет вообще
                 countHtml = '<div class="flavor-tile-count">—</div>';
                 badgeHtml = '<div class="flavor-tile-badge out">Нет в наличии</div>';
             } else {
-                // Всего банок + сколько вскрыто
                 countHtml = `
                     <div class="flavor-tile-counts">
                         <span class="flavor-tile-count has-stock">Всего: ${stats.total}</span>
                         <span class="flavor-tile-opened">Вскрыто: ${stats.opened}</span>
                     </div>`;
-                // Метка способа продажи
                 if (closed >= 1) {
                     badgeHtml = '<div class="flavor-tile-badge togo">🛍 С собой</div>';
                 } else {
@@ -1598,11 +1474,9 @@
                 </div>
             `;
 
-            // Админ-кнопки
             const adminSection = document.getElementById('detailAdminSection');
             if (isAdmin()) {
                 adminSection.classList.remove('hidden');
-                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
             } else {
                 adminSection.classList.add('hidden');
             }
@@ -1666,6 +1540,57 @@
             await refreshData();
         };
 
+        // ==================== ЗАКРЫТИЕ БАНКИ ====================
+
+        window.closeCanFromFlavor = function() {
+            if (!currentFlavorId) return;
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+            const stats = getFlavorStats(currentFlavorId);
+            const icon = flavor.icon || DEFAULT_ICONS[flavor.type];
+
+            document.getElementById('closeCanFlavorInfo').innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <span style="font-size: 32px;">${icon}</span>
+                    <div>
+                        <div style="font-size: 18px; font-weight: 600;">${flavor.name}</div>
+                        <div style="font-size: 13px; color: var(--text-secondary);">Всего вскрытых: ${stats.opened}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('closeCanModal').classList.add('active');
+        };
+
+        window.closeCloseCanModal = function() {
+            document.getElementById('closeCanModal').classList.remove('active');
+        };
+
+        window.submitCloseCan = async function() {
+            const volume = parseInt(document.getElementById('closeCanVolume').value);
+            const quantity = parseInt(document.getElementById('closeCanQuantity').value) || 1;
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+
+            const openedCans = allCans
+                .filter(c => c.flavorId === currentFlavorId && c.volume === volume && c.isOpened)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            const toClose = openedCans.slice(0, quantity);
+            if (toClose.length === 0) {
+                showFlash('mainFlash', `Нет вскрытых банок ${volume} г`, 'error');
+                return;
+            }
+
+            for (const can of toClose) {
+                await update(ref(db, 'cans/' + can.id), { isOpened: false });
+            }
+
+            logAction('close_can', `Закрыто ${toClose.length} банок ${volume} г, вкус "${flavor.name}"`);
+            showFlash('mainFlash', `Закрыто ${toClose.length} банок`, 'success');
+            closeCloseCanModal();
+            closeFlavorDetail();
+            await refreshData();
+        };
+
         // ==================== ПОСТАВКА / ПРОДАЖА / СПИСАНИЕ ====================
 
         window.openBatchModal = function(mode) {
@@ -1701,7 +1626,6 @@
         window.openBatchForFlavor = function(mode) {
             closeFlavorDetail();
             openBatchModal(mode);
-            // Сразу переходим ко второму шагу с выбранным вкусом
             setTimeout(() => {
                 batchSelectedFlavorId = currentFlavorId;
                 batchCounters = { 1300: 0, 500: 0, 250: 0 };
@@ -1901,7 +1825,6 @@
             renderMainGrid();
         }
 
-        // Подписка на изменения
         onValue(ref(db, 'flavors'), (snapshot) => {
             const flavorsData = snapshot.val() || {};
             allFlavorsAll = Object.entries(flavorsData).map(([id, data]) => ({ id, ...data }));
@@ -1941,116 +1864,55 @@
             }
         };
 
-        // ==================== ЭТИКЕТКИ ====================
-
-        window.openLabelModal = function() {
-            if (!isAdmin() || !currentFlavorId) return;
-            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
-            const label = flavor?.label || {};
-            document.getElementById('labelProductionDate').value = label.productionDate || '';
-            document.getElementById('labelShelfLife').value = label.shelfLife || '';
-            document.getElementById('labelStorageConditions').value = label.storageConditions || '';
-            document.getElementById('labelNetWeight').value = label.netWeight || '';
-            document.getElementById('labelTareWeight').value = label.tareWeight || '';
-            document.getElementById('labelManufacturer').value = label.manufacturer || '';
-            document.getElementById('labelModal').classList.add('active');
-        };
-
-        window.closeLabelModal = function() {
-            document.getElementById('labelModal').classList.remove('active');
-        };
-
-        window.saveLabel = async function() {
-            if (!isAdmin() || !currentFlavorId) return;
-            const labelData = {
-                productionDate: document.getElementById('labelProductionDate').value,
-                shelfLife: document.getElementById('labelShelfLife').value,
-                storageConditions: document.getElementById('labelStorageConditions').value,
-                netWeight: document.getElementById('labelNetWeight').value,
-                tareWeight: document.getElementById('labelTareWeight').value,
-                manufacturer: document.getElementById('labelManufacturer').value
-            };
-            try {
-                await update(ref(db, 'flavors/' + currentFlavorId), { label: labelData });
-                logAction('save_label', `Сохранена этикетка для вкуса`);
-                showFlash('mainFlash', 'Этикетка сохранена', 'success');
-                closeLabelModal();
-                showLabelPreview();
-            } catch (error) {
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        window.showLabelPreview = function() {
-            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
-            if (!flavor) return;
-            const label = flavor.label || {};
-            const ingredients = flavor.ingredients || [];
-            const typeName = flavor.type === 'sorbet' ? 'Сорбет' : 'Мороженое';
-            const productionDate = label.productionDate ? new Date(label.productionDate).toLocaleDateString('ru-RU') : 'Не указана';
-
-            document.getElementById('labelPreviewContent').innerHTML = `
-                <div class="label-header">
-                    <div class="label-title">${typeName}<br>${flavor.name}</div>
-                    <div class="label-production-date">
-                        <div class="label-production-date-label">Дата пр-ва:</div>
-                        <div class="label-production-date-value">${productionDate}</div>
-                    </div>
-                </div>
-                <div class="label-ingredients"><span class="label-ingredients-label">Состав:</span> ${ingredients.join(', ') || 'не указан'}.</div>
-                <div class="label-storage">Срок годности ${label.shelfLife || 'не указан'} при соблюдении условий хранения.</div>
-                <div class="label-storage">Хранить ${label.storageConditions || 'в соответствии с требованиями'}.</div>
-                <div class="label-bottom">
-                    <div class="label-manufacturer">${label.manufacturer || ''}</div>
-                    <div style="text-align: right;"><div class="label-eac">EAC</div></div>
-                    <div class="label-weights">
-                        <div class="label-weight-item"><div class="label-weight-label">Масса нетто:</div><div class="label-weight-value">${label.netWeight || '0'} кг.</div></div>
-                        <div class="label-weight-item"><div class="label-weight-label">Масса тары:</div><div class="label-weight-value">${label.tareWeight || '0'} кг.</div></div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('labelPreviewModal').classList.add('active');
-        };
-
-        window.closeLabelPreview = function() {
-            document.getElementById('labelPreviewModal').classList.remove('active');
-        };
-
-        window.printLabel = function() { window.print(); };
-
         // ==================== ПЕЧАТЬ МЕНЮ ====================
 
-        function renderMenuPreview() {
-            const container = document.getElementById('menuPreview');
-            const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
-            const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
+		function renderMenuPreview() {
+			const container = document.getElementById('menuPreview');
+			const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
+			const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
 
-            const renderSection = (title, items) => {
-                if (items.length === 0) return '';
-                return `
-                    <h3 style="margin: 16px 0 12px; font-size: 18px;">${title}</h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;">
-                        ${items.map(f => {
-                            const icon = f.icon || DEFAULT_ICONS[f.type];
-                            const stats = getFlavorStats(f.id);
-                            return `
-                                <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; text-align: center;">
-                                    <div style="font-size: 28px;">${icon}</div>
-                                    <div style="font-size: 13px; font-weight: 500; margin-top: 4px;">${f.name}</div>
-                                    ${stats.total > 0 ? `<div style="font-size: 11px; color: #666;">В наличии</div>` : `<div style="font-size: 11px; color: #999;">Нет в наличии</div>`}
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                `;
-            };
+			const renderSection = (title, items) => {
+				const inStock = items.filter(f => getFlavorStats(f.id).total > 0);
+				if (inStock.length === 0) return '';
 
-            container.innerHTML = `
-                <h2 style="text-align: center; margin-bottom: 20px;">Меню мороженого</h2>
-                ${renderSection('🍦 Мороженое', icecream)}
-                ${renderSection('🍧 Сорбетты', sorbet)}
-            `;
-        }
+				return `
+					<h3 style="margin: 16px 0 12px; font-size: 18px;">${title}</h3>
+					<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;">
+						${inStock.map(f => {
+							const icon = f.icon || DEFAULT_ICONS[f.type];
+							const stats = getFlavorStats(f.id);
+							const vols = [1300, 500, 250];
+
+							// Фасовки, где есть не вскрытые (запечатанные) банки
+							const sealed = vols.filter(v => (stats.byVolume[v].total - stats.byVolume[v].opened) > 0);
+							
+							let volHtml = '';
+							if (sealed.length) {
+								// Есть целые банки — показываем их граммовки
+								volHtml = `<div style="font-size: 12px; color: #2e7d32; font-weight: 600; margin-top: 4px;">${sealed.map(v => v + 'г').join(' · ')}</div>`;
+							} else {
+								// Нет целых банок — только в кафе
+								volHtml = `<div style="font-size: 11px; color: #f57c00; font-weight: 600; margin-top: 4px;">Только в кафе</div>`;
+							}
+
+							return `
+								<div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; text-align: center;">
+									<div style="font-size: 28px;">${icon}</div>
+									<div style="font-size: 13px; font-weight: 500; margin-top: 4px;">${f.name}</div>
+									${volHtml}
+								</div>
+							`;
+						}).join('')}
+					</div>
+				`;
+			};
+
+			container.innerHTML = `
+				<h2 style="text-align: center; margin-bottom: 20px;">Меню мороженого</h2>
+				${renderSection('🍦 Мороженое', icecream)}
+				${renderSection('🍧 Сорбетты', sorbet)}
+			`;
+		}
 
         window.printMenu = function() {
             const content = document.getElementById('menuPreview').innerHTML;
@@ -2089,10 +1951,8 @@
                 const actionLabels = {
                     'login': '🔑 Вход', 'logout': '🚪 Выход',
                     'batch_supply': '📦 Поставка', 'batch_sale': '💰 Продажа', 'batch_writeoff': '🗑️ Списание',
-                    'open_can': '🔓 Открытие банки',
+                    'open_can': '🔓 Открытие банки', 'close_can': '🔒 Закрытие банки',
                     'create_flavor': '✨ Создание вкуса', 'delete_flavor': '🗑️ Удаление вкуса',
-                    'add_ingredient': '📝 Ингредиент добавлен', 'remove_ingredient': '❌ Ингредиент удалён',
-                    'save_label': '🏷️ Этикетка сохранена',
                     'create_user': '👤 Пользователь создан', 'delete_user': '🗑️ Пользователь удалён'
                 };
 
@@ -2226,7 +2086,6 @@
                 showFlash('mainFlash', `Вкус "${name}" создан`, 'success');
                 closeAddFlavorModal();
                 
-                // Если модалка поставки открыта - обновить список
                 if (document.getElementById('batchModal').classList.contains('active')) {
                     renderBatchStep1();
                 }
@@ -2245,14 +2104,13 @@
         }
 
         // Закрытие модалок по клику на фон
-        ['flavorDetailModal', 'batchModal', 'openCanModal', 'labelModal', 'labelPreviewModal', 'passwordModal', 'addFlavorModal'].forEach(id => {
+        ['flavorDetailModal', 'batchModal', 'openCanModal', 'closeCanModal', 'passwordModal', 'addFlavorModal'].forEach(id => {
             document.getElementById(id).addEventListener('click', function(e) {
                 if (e.target === this) {
                     if (id === 'flavorDetailModal') closeFlavorDetail();
                     else if (id === 'batchModal') closeBatchModal();
                     else if (id === 'openCanModal') closeOpenCanModal();
-                    else if (id === 'labelModal') closeLabelModal();
-                    else if (id === 'labelPreviewModal') closeLabelPreview();
+                    else if (id === 'closeCanModal') closeCloseCanModal();
                     else if (id === 'passwordModal') closePasswordModal();
                     else if (id === 'addFlavorModal') closeAddFlavorModal();
                 }

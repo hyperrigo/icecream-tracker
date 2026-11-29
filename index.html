@@ -868,6 +868,42 @@
             font-size: 12px;
         }
 
+        .log-item {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+        }
+
+        .log-item:hover {
+            background: #f3f4f6;
+        }
+
+        .log-action {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .log-details {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .log-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .log-error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--danger);
+        }
+
         @media print {
             body * {
                 visibility: hidden;
@@ -1039,6 +1075,39 @@
                             <tr><td colspan="3" class="loading">Загрузка...</td></tr>
                         </tbody>
                     </table>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Логи действий</h3>
+                    <div class="form-row">
+                        <select id="logFilterUser" onchange="renderLogs()">
+                            <option value="">Все пользователи</option>
+                        </select>
+                        <select id="logFilterAction" onchange="renderLogs()">
+                            <option value="">Все действия</option>
+                            <option value="login">Вход в систему</option>
+                            <option value="logout">Выход из системы</option>
+                            <option value="add_cans">Добавление банок</option>
+                            <option value="open_cans">Вскрытие банок</option>
+                            <option value="remove_cans">Удаление банок</option>
+                            <option value="create_flavor">Создание вкуса</option>
+                            <option value="delete_flavor">Удаление вкуса</option>
+                            <option value="add_ingredient">Добавление ингредиента</option>
+                            <option value="remove_ingredient">Удаление ингредиента</option>
+                            <option value="save_label">Сохранение этикетки</option>
+                            <option value="batch_supply">Поставка</option>
+                            <option value="batch_sale">Продажа</option>
+                            <option value="toggle_can">Вскрытие/закрытие банки</option>
+                            <option value="delete_can">Удаление банки</option>
+                            <option value="add_can">Добавление банки</option>
+                            <option value="create_user">Создание пользователя</option>
+                            <option value="delete_user">Удаление пользователя</option>
+                        </select>
+                        <button onclick="renderLogs()">Применить</button>
+                    </div>
+                    <div id="logsList" style="max-height: 400px; overflow-y: auto;">
+                        <div class="loading">Загрузка логов...</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1280,10 +1349,50 @@
         let actionMode = 'add';
         let actionCategory = 'icecream';
         let selectedWeight = 250;
-        let allFlavors = [];       // отфильтрован по currentTab (для сетки)
-		let allFlavorsAll = [];    // полный список всех вкусов (для поставки/продажи)
-		let allCans = [];
+        let allFlavors = [];
+        let allFlavorsAll = [];
+        let allCans = [];
         let currentFlavorData = null;
+
+        // ==================== ЛОГИРОВАНИЕ ====================
+
+        function logAction(action, details) {
+            if (!currentUser) return;
+            
+            const logRef = push(ref(db, 'logs'));
+            set(logRef, {
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                action: action,
+                details: details,
+                timestamp: new Date().toISOString(),
+                createdAt: Date.now()
+            }).catch(err => console.error('Ошибка записи лога:', err));
+        }
+
+        function cleanupOldLogs() {
+            const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
+            
+            get(ref(db, 'logs')).then((snapshot) => {
+                const logs = snapshot.val() || {};
+                const toDelete = [];
+                
+                Object.entries(logs).forEach(([id, log]) => {
+                    if (log.createdAt && log.createdAt < thirtyDaysAgo) {
+                        toDelete.push(id);
+                    }
+                });
+                
+                if (toDelete.length > 0) {
+                    const updates = {};
+                    toDelete.forEach(id => {
+                        updates['logs/' + id] = null;
+                    });
+                    update(ref(db), updates).catch(err => console.error('Ошибка очистки логов:', err));
+                    console.log(`Очищено старых логов: ${toDelete.length}`);
+                }
+            }).catch(err => console.error('Ошибка чтения логов для очистки:', err));
+        }
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
@@ -1320,6 +1429,7 @@
             
             try {
                 await signInWithEmailAndPassword(auth, email, password);
+                logAction('login', `Вход в систему: ${email}`);
             } catch (error) {
                 console.error('Ошибка входа:', error);
                 let message = 'Неверный email или пароль';
@@ -1336,6 +1446,9 @@
 
         window.logout = async function() {
             try {
+                if (currentUser) {
+                    logAction('logout', `Выход из системы: ${currentUser.email}`);
+                }
                 await signOut(auth);
                 currentUser = null;
                 currentUserData = null;
@@ -1369,9 +1482,9 @@
             onValue(ref(db, 'flavors'), (snapshot) => {
                 const flavorsData = snapshot.val() || {};
                 const all = Object.entries(flavorsData)
-					.map(([id, data]) => ({ id, ...data }));
-				allFlavorsAll = all;
-				allFlavors = all.filter(f => f.type === currentTab);
+                    .map(([id, data]) => ({ id, ...data }));
+                allFlavorsAll = all;
+                allFlavors = all.filter(f => f.type === currentTab);
                 
                 let filteredFlavors = allFlavors;
                 if (search) {
@@ -1615,6 +1728,7 @@
                 document.getElementById('flavorDropdown').classList.remove('active');
                 
                 showFlash('mainFlash', `Вкус "${capitalizedName}" создан`, 'success');
+                logAction('create_flavor', `Создан вкус "${capitalizedName}" (${actionCategory})`);
             } catch (error) {
                 console.error('Ошибка создания вкуса:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -1648,6 +1762,7 @@
                         });
                     }
                     showFlash('mainFlash', `Добавлено ${quantity} шт. по ${selectedWeight} г`, 'success');
+                    logAction('add_cans', `Добавлено ${quantity} банок по ${selectedWeight} г`);
                     
                 } else if (actionMode === 'open') {
                     const closedCans = allCans
@@ -1670,6 +1785,7 @@
                     for (const can of toOpen) {
                         await update(ref(db, 'cans/' + can.id), { isOpened: true });
                     }
+                    logAction('open_cans', `Вскрыто ${toOpen.length} банок по ${selectedWeight} г`);
                     
                 } else if (actionMode === 'remove') {
                     const flavorCans = allCans
@@ -1692,6 +1808,7 @@
                     for (const can of toRemove) {
                         await remove(ref(db, 'cans/' + can.id));
                     }
+                    logAction('remove_cans', `Удалено ${toRemove.length} банок по ${selectedWeight} г`);
                 }
                 
                 closeActionModal();
@@ -1826,6 +1943,7 @@
                 
                 input.value = '';
                 showFlash('mainFlash', `Ингредиент "${name}" добавлен`, 'success');
+                logAction('add_ingredient', `Добавлен ингредиент "${name}" к вкусу "${currentFlavorData.name}"`);
             } catch (error) {
                 console.error('Ошибка добавления ингредиента:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -1846,6 +1964,7 @@
                 await update(ref(db, 'flavors/' + currentFlavorId), { ingredients: newIngredients });
                 
                 showFlash('mainFlash', 'Ингредиент удалён', 'success');
+                logAction('remove_ingredient', `Удален ингредиент из вкуса "${currentFlavorData.name}"`);
             } catch (error) {
                 console.error('Ошибка удаления ингредиента:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -1870,6 +1989,7 @@
                 
                 document.getElementById('canQuantity').value = 1;
                 renderModalContent();
+                logAction('add_can', `Добавлено ${quantity} банок по ${volume} г к вкусу "${currentFlavorData.name}"`);
             } catch (error) {
                 console.error('Ошибка добавления банок:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -1881,7 +2001,9 @@
                 const canRef = ref(db, 'cans/' + canId);
                 const snapshot = await get(canRef);
                 const can = snapshot.val();
-                await update(canRef, { isOpened: !can.isOpened });
+                const newStatus = !can.isOpened;
+                await update(canRef, { isOpened: newStatus });
+                logAction('toggle_can', `${newStatus ? 'Вскрыта' : 'Закрыта'} банка ${can.volume} г, вкус "${currentFlavorData.name}"`);
             } catch (error) {
                 console.error('Ошибка изменения статуса:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -1891,7 +2013,11 @@
         window.deleteCan = async function(canId) {
             if (!confirm('Удалить банку?')) return;
             try {
-                await remove(ref(db, 'cans/' + canId));
+                const canRef = ref(db, 'cans/' + canId);
+                const snapshot = await get(canRef);
+                const can = snapshot.val();
+                await remove(canRef);
+                logAction('delete_can', `Удалена банка ${can.volume} г, вкус "${currentFlavorData.name}"`);
             } catch (error) {
                 console.error('Ошибка удаления банки:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
@@ -1917,6 +2043,7 @@
                 }
                 
                 await remove(ref(db, 'flavors/' + currentFlavorId));
+                logAction('delete_flavor', `Удален вкус "${currentFlavorData.name}" со всеми банками`);
                 closeModal();
                 showFlavorList();
             } catch (error) {
@@ -2046,6 +2173,7 @@
                 batchNewFlavorName = '';
                 
                 showFlash('mainFlash', `Вкус "${capitalizedName}" создан`, 'success');
+                logAction('create_flavor', `Создан вкус "${capitalizedName}" (${category}) через поставку/продажу`);
                 renderBatchRows();
             } catch (error) {
                 console.error('Ошибка создания вкуса:', error);
@@ -2134,6 +2262,7 @@
             try {
                 if (batchMode === 'add') {
                     let created = 0;
+                    const details = [];
                     for (const item of batchItems) {
                         for (let q = 0; q < item.quantity; q++) {
                             const newCanRef = push(ref(db, 'cans'));
@@ -2146,8 +2275,11 @@
                             });
                             created++;
                         }
+                        const flavor = allFlavorsAll.find(f => f.id === item.flavorId);
+                        details.push(`${flavor ? flavor.name : '?'} ${item.volume}г × ${item.quantity}`);
                     }
                     showFlash('mainFlash', `Поставка принята: добавлено ${created} банок`, 'success');
+                    logAction('batch_supply', `Поставка: добавлено ${created} банок (${details.join(', ')})`);
 
                 } else {
                     const cansSnapshot = await get(ref(db, 'cans'));
@@ -2156,6 +2288,7 @@
 
                     let removedTotal = 0;
                     let missingTotal = 0;
+                    const details = [];
 
                     for (const item of batchItems) {
                         const flavorCans = cans
@@ -2169,6 +2302,8 @@
                             await remove(ref(db, 'cans/' + can.id));
                             removedTotal++;
                         }
+                        const flavor = allFlavorsAll.find(f => f.id === item.flavorId);
+                        details.push(`${flavor ? flavor.name : '?'} ${item.volume}г × ${item.quantity}`);
                     }
 
                     if (missingTotal > 0) {
@@ -2177,6 +2312,7 @@
                     } else {
                         showFlash('mainFlash', `Продажа проведена: ${removedTotal} банок`, 'success');
                     }
+                    logAction('batch_sale', `Продажа: ${removedTotal} банок (${details.join(', ')})${missingTotal > 0 ? `. Не хватило: ${missingTotal}` : ''}`);
                 }
 
                 closeBatchModal();
@@ -2223,6 +2359,7 @@
             try {
                 await update(ref(db, 'flavors/' + currentFlavorId), { label: labelData });
                 showFlash('mainFlash', 'Этикетка сохранена', 'success');
+                logAction('save_label', `Сохранена этикетка для вкуса "${currentFlavorData.name}"`);
                 closeLabelModal();
                 showLabelPreview();
             } catch (error) {
@@ -2290,10 +2427,112 @@
             window.print();
         };
 
+        // ==================== ЛОГИ ====================
+
+        window.renderLogs = async function() {
+            const container = document.getElementById('logsList');
+            
+            if (!isAdmin()) {
+                container.innerHTML = '<div class="log-error">⛔ Доступ запрещён. Только для администраторов.</div>';
+                return;
+            }
+
+            const filterUser = document.getElementById('logFilterUser').value;
+            const filterAction = document.getElementById('logFilterAction').value;
+
+            console.log('renderLogs вызван, isAdmin:', isAdmin());
+            console.log('filterUser:', filterUser, 'filterAction:', filterAction);
+
+            try {
+                const snapshot = await get(ref(db, 'logs'));
+                console.log('snapshot получен, exists:', snapshot.exists());
+                
+                const logsData = snapshot.val() || {};
+                console.log('logsData:', logsData);
+                
+                let logs = Object.entries(logsData)
+                    .map(([id, data]) => ({ id, ...data }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                
+                console.log('Всего логов:', logs.length);
+                
+                if (filterUser) {
+                    logs = logs.filter(l => l.userId === filterUser);
+                }
+                
+                if (filterAction) {
+                    logs = logs.filter(l => l.action === filterAction);
+                }
+                
+                console.log('После фильтрации:', logs.length);
+                
+                if (logs.length === 0) {
+                    container.innerHTML = '<div class="loading">Логи не найдены</div>';
+                    return;
+                }
+                
+                const actionLabels = {
+                    'login': '🔑 Вход в систему',
+                    'logout': '🚪 Выход из системы',
+                    'add_cans': '➕ Добавление банок',
+                    'open_cans': '🔓 Вскрытие банок',
+                    'remove_cans': '➖ Удаление банок',
+                    'create_flavor': '✨ Создание вкуса',
+                    'delete_flavor': '🗑️ Удаление вкуса',
+                    'add_ingredient': '📝 Добавление ингредиента',
+                    'remove_ingredient': '❌ Удаление ингредиента',
+                    'save_label': '🏷️ Сохранение этикетки',
+                    'batch_supply': '📦 Поставка',
+                    'batch_sale': '💰 Продажа',
+                    'toggle_can': '🔄 Вскрытие/закрытие банки',
+                    'delete_can': '🗑️ Удаление банки',
+                    'add_can': '➕ Добавление банки',
+                    'create_user': '👤 Создание пользователя',
+                    'delete_user': '🗑️ Удаление пользователя'
+                };
+                
+                container.innerHTML = logs.map(log => {
+                    const date = log.timestamp ? new Date(log.timestamp).toLocaleString('ru-RU') : '—';
+                    return `
+                        <div class="log-item">
+                            <div class="log-action">${actionLabels[log.action] || log.action}</div>
+                            <div class="log-details">${log.details || ''}</div>
+                            <div class="log-meta">
+                                ${log.userEmail || '—'} • ${date}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Ошибка загрузки логов:', error);
+                container.innerHTML = `<div class="log-error">❌ Ошибка загрузки логов: ${error.message}<br><br>Проверьте правила безопасности Firebase Realtime Database.</div>`;
+            }
+        };
+
+        window.loadLogUsers = async function() {
+            try {
+                const snapshot = await get(ref(db, 'users'));
+                const usersData = snapshot.val() || {};
+                const users = Object.entries(usersData).map(([uid, data]) => ({ uid, ...data }));
+                
+                const select = document.getElementById('logFilterUser');
+                select.innerHTML = '<option value="">Все пользователи</option>';
+                
+                users.forEach(u => {
+                    select.innerHTML += `<option value="${u.uid}">${u.email}</option>`;
+                });
+            } catch (error) {
+                console.error('Ошибка загрузки пользователей для фильтра:', error);
+            }
+        };
+
         window.showAdmin = function() {
             document.getElementById('flavorListView').classList.add('hidden');
             document.getElementById('adminView').classList.remove('hidden');
             renderUsers();
+            loadLogUsers();
+            renderLogs();
+            cleanupOldLogs();
         };
 
         function renderUsers() {
@@ -2344,6 +2583,7 @@
                 document.getElementById('newEmail').value = '';
                 document.getElementById('newPassword').value = '';
                 alert('Пользователь создан');
+                logAction('create_user', `Создан пользователь ${email} с ролью ${role}`);
             } catch (error) {
                 console.error('Ошибка создания пользователя:', error);
                 let message = 'Ошибка: ' + error.message;
@@ -2359,7 +2599,11 @@
         window.deleteUser = async function(uid) {
             if (!confirm('Удалить пользователя?')) return;
             try {
-                await remove(ref(db, 'users/' + uid));
+                const userRef = ref(db, 'users/' + uid);
+                const snapshot = await get(userRef);
+                const userData = snapshot.val();
+                await remove(userRef);
+                logAction('delete_user', `Удален пользователь ${userData.email} (роль: ${userData.role})`);
             } catch (error) {
                 console.error('Ошибка удаления пользователя:', error);
                 alert('Ошибка: ' + error.message);

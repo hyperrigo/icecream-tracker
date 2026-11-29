@@ -900,7 +900,7 @@
                 <div class="category-section" id="sorbetSection">
                     <div class="category-header">
                         <span class="category-icon">🍧</span>
-                        <h2 class="category-title">Сорбетты</h2>
+                        <h2 class="category-title">Сорбеты</h2>
                     </div>
                     <div class="flavor-grid" id="sorbetGrid"></div>
                 </div>
@@ -1034,7 +1034,7 @@
             <div id="batchStep1">
                 <div class="tile-picker-section-title">🍦 Мороженое</div>
                 <div class="tile-picker-grid" id="batchIcecreamGrid"></div>
-                <div class="tile-picker-section-title">🍧 Сорбетты</div>
+                <div class="tile-picker-section-title">🍧 Сорбеты</div>
                 <div class="tile-picker-grid" id="batchSorbetGrid"></div>
 
                 <button class="action-btn primary" onclick="openAddFlavorModal()" style="margin-top: 20px;">
@@ -1450,7 +1450,7 @@
 
             const stats = getFlavorStats(id);
             const icon = flavor.icon || DEFAULT_ICONS[flavor.type] || '🍨';
-            const categoryName = flavor.type === 'sorbet' ? 'Сорбетты' : 'Мороженое';
+            const categoryName = flavor.type === 'sorbet' ? 'Сорбеты' : 'Мороженое';
 
             document.getElementById('detailIcon').textContent = icon;
             document.getElementById('detailName').textContent = flavor.name;
@@ -1910,7 +1910,7 @@
 			container.innerHTML = `
 				<h2 style="text-align: center; margin-bottom: 20px;">Меню мороженого</h2>
 				${renderSection('🍦 Мороженое', icecream)}
-				${renderSection('🍧 Сорбетты', sorbet)}
+				${renderSection('🍧 Сорбеты', sorbet)}
 			`;
 		}
 

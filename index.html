@@ -12,434 +12,268 @@
         }
 
         :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
+            --bg: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #222;
+            --bg-modal: #141414;
+            --border: #2a2a2a;
+            --border-light: #3a3a3a;
+            --accent: #d4849a;
+            --accent-hover: #e094a8;
+            --accent-dark: #b8707f;
+            --text: #f0f0f0;
+            --text-secondary: #888;
+            --text-muted: #666;
+            --success: #4ade80;
+            --warning: #fbbf24;
             --danger: #ef4444;
-            --danger-hover: #dc2626;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --warning-hover: #d97706;
-            --bg: #fafafa;
-            --card: #ffffff;
-            --text: #1f2937;
-            --text-secondary: #6b7280;
-            --border: #e5e7eb;
-            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             --radius: 12px;
             --radius-sm: 8px;
+            --radius-lg: 16px;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.5;
             min-height: 100vh;
-            padding: 20px 10px;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
+            padding: 0 20px;
         }
 
-        nav {
-            background: var(--card);
-            padding: 16px 20px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
+        /* ===== НАВИГАЦИЯ ===== */
+        .top-nav {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        nav .logo {
-            font-weight: 600;
-            font-size: 16px;
+        .top-nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
             gap: 8px;
+            overflow-x: auto;
         }
 
-        nav .nav-right {
+        .nav-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            color: var(--text);
+            background: transparent;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .nav-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .nav-right {
+            margin-left: auto;
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        nav a {
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        nav a:hover {
-            opacity: 0.7;
-        }
-
-        .user-email {
+        .nav-user {
             font-size: 13px;
             color: var(--text-secondary);
         }
 
-        .card {
-            background: var(--card);
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: var(--shadow);
-            margin-bottom: 16px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            background: var(--card);
-            color: var(--text);
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-        }
-
-        .form-row input, .form-row select {
-            flex: 1;
-            min-width: 120px;
-        }
-
-        button {
-            padding: 12px 20px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-
-        button:hover {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        button.danger {
-            background: var(--danger);
-        }
-
-        button.danger:hover {
-            background: var(--danger-hover);
-        }
-
-        button.success {
-            background: var(--success);
-        }
-
-        button.success:hover {
-            background: #059669;
-        }
-
-        button.warning {
-            background: var(--warning);
-        }
-
-        button.warning:hover {
-            background: var(--warning-hover);
-        }
-
-        button.secondary {
-            background: var(--border);
-            color: var(--text);
-        }
-
-        button.secondary:hover {
-            background: #d1d5db;
-        }
-
-        button.small {
-            padding: 6px 12px;
-            font-size: 12px;
-        }
-
-        button.full-width {
-            width: 100%;
-        }
-
-        button.large {
-            padding: 14px 16px;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        h2 {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--text);
-        }
-
-        h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin: 20px 0 12px;
-            color: var(--text);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-            background: var(--card);
-            padding: 6px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .tab {
-            flex: 1;
-            padding: 10px 16px;
-            background: transparent;
+        .nav-link {
             color: var(--text-secondary);
-            border: none;
-            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-size: 13px;
             cursor: pointer;
-            font-weight: 500;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            transition: color 0.2s;
         }
 
-        .tab.active {
-            background: var(--primary);
-            color: white;
-            box-shadow: var(--shadow);
-        }
-
-        .tab:hover:not(.active) {
-            background: var(--bg);
+        .nav-link:hover {
             color: var(--text);
         }
 
-        .action-buttons {
+        /* ===== СТАТИСТИКА ===== */
+        .stats-bar {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 20px 0;
+            margin-bottom: 8px;
         }
 
-        .action-buttons button {
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* ===== СЕКЦИИ КАТЕГОРИЙ ===== */
+        .category-section {
+            margin-bottom: 32px;
+        }
+
+        .category-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .action-buttons .btn-add {
-            background: var(--success);
+        .category-icon {
+            font-size: 24px;
         }
 
-        .action-buttons .btn-add:hover {
-            background: #059669;
-        }
-
-        .action-buttons .btn-open {
-            background: var(--warning);
-        }
-
-        .action-buttons .btn-open:hover {
-            background: var(--warning-hover);
-        }
-
-        .action-buttons .btn-remove {
-            background: var(--danger);
-        }
-
-        .action-buttons .btn-remove:hover {
-            background: var(--danger-hover);
+        .category-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
         }
 
         .flavor-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
         }
 
         .flavor-tile {
-            background: var(--card);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: var(--shadow);
+            padding: 20px 12px 16px;
+            text-align: center;
+            cursor: pointer;
             transition: all 0.2s;
-            border: 2px solid transparent;
             display: flex;
             flex-direction: column;
-            cursor: pointer;
+            align-items: center;
+            gap: 8px;
         }
 
         .flavor-tile:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary);
+        }
+
+        .flavor-tile.selected {
+            border-color: var(--accent);
+            background: rgba(212, 132, 154, 0.08);
+        }
+
+        .flavor-tile-icon {
+            font-size: 32px;
+            line-height: 1;
         }
 
         .flavor-tile-name {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 500;
             color: var(--text);
+            line-height: 1.3;
         }
 
-        .flavor-tile-stats {
+        .flavor-tile-count {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .flavor-tile-count.has-stock {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .flavor-tile-counts {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            flex-grow: 1;
-        }
-
-        .stat-row {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            font-size: 14px;
+            gap: 2px;
         }
 
-        .stat-label {
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        .stat-value {
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .badge {
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-            display: inline-block;
-        }
-
-        .badge.opened {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .badge.closed {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .badge.total {
-            background: #e0e7ff;
-            color: #3730a3;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 12px;
-            width: 100%;
-            letter-spacing: 0.5px;
-        }
-
-        .status-badge.available {
-            background: #d1fae5;
-            color: #065f46;
-            border: 2px solid #10b981;
-        }
-
-        .status-badge.cafe-only {
-            background: #fef3c7;
-            color: #92400e;
-            border: 2px solid #f59e0b;
-        }
-
-        .status-badge.unavailable {
-            background: #fee2e2;
-            color: #991b1b;
-            border: 2px solid #ef4444;
-        }
-
-        .ingredients-preview {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        .ingredients-preview-label {
-            color: var(--text-secondary);
-            font-weight: 500;
-            margin-bottom: 6px;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .ingredients-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-
-        .ingredient-tag {
-            background: #f3f4f6;
-            color: var(--text);
-            padding: 3px 8px;
-            border-radius: 12px;
+        .flavor-tile-opened {
             font-size: 11px;
+            color: var(--text-secondary);
         }
 
-        .empty-tile {
+        .flavor-tile-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 10px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+
+        .flavor-tile-badge.togo {
+            background: rgba(74, 222, 128, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+        }
+
+        .flavor-tile-badge.cafe {
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--warning);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+
+        .flavor-tile-badge.out {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .empty-section {
             text-align: center;
             padding: 40px 20px;
-            color: var(--text-secondary);
-            grid-column: 1 / -1;
+            color: var(--text-muted);
         }
 
-        .empty-tile-icon {
-            font-size: 48px;
-            margin-bottom: 12px;
-        }
-
+        /* ===== МОДАЛКИ ===== */
         .modal {
             display: none;
             position: fixed;
@@ -447,7 +281,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.7);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -459,251 +293,310 @@
         }
 
         .modal-content {
-            background: var(--card);
-            border-radius: var(--radius);
-            padding: 24px;
-            max-width: 600px;
+            background: var(--bg-modal);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            max-width: 560px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .modal-content.wide {
+            max-width: 700px;
         }
 
         .modal-header {
             display: flex;
             justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .modal-title-group {
+            display: flex;
             align-items: center;
-            margin-bottom: 20px;
+            gap: 16px;
+        }
+
+        .modal-title-icon {
+            font-size: 40px;
         }
 
         .modal-title {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 700;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
         }
 
         .modal-close {
             background: transparent;
             color: var(--text-secondary);
-            padding: 8px;
-            font-size: 20px;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 4px 8px;
+            line-height: 1;
         }
 
         .modal-close:hover {
-            background: var(--bg);
             color: var(--text);
+            background: transparent;
             transform: none;
             box-shadow: none;
         }
 
-        .weight-selector {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
+        /* ===== КАРТОЧКИ ФАСОВОК ===== */
+        .volume-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
-        .weight-btn {
-            flex: 1;
-            padding: 12px;
-            background: var(--bg);
-            border: 2px solid var(--border);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.2s;
+        .volume-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 16px;
             text-align: center;
         }
 
-        .weight-btn:hover {
-            border-color: var(--primary);
-            background: #eef2ff;
+        .volume-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
-        .weight-btn.active {
-            background: var(--primary);
+        .volume-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+
+        .volume-stat-label {
+            color: var(--text-secondary);
+        }
+
+        .volume-stat-value {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ===== СЧЁТЧИК ===== */
+        .volume-row {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .volume-row-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .volume-row-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .counter {
+            display: flex;
+            align-items: center;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .counter-btn {
+            background: transparent;
+            color: var(--text);
+            border: none;
+            width: 44px;
+            height: 44px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .counter-btn:hover {
+            background: var(--bg-card-hover);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .counter-value {
+            width: 60px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 0;
+        }
+
+        .counter-value:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: var(--accent);
+        }
+
+        /* ===== КНОПКИ ДЕЙСТВИЙ ===== */
+        .action-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-card-hover);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .action-btn.primary {
+            background: var(--accent);
             color: white;
-            border-color: var(--primary);
+            border-color: var(--accent);
         }
 
-        .custom-select-wrapper {
-            position: relative;
+        .action-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .action-btn.danger {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .action-btn.danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .action-btn.warning {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .action-btn.warning:hover {
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+        }
+
+        /* ===== СПИСОК ПЛИТОК В МОДАЛЕ ===== */
+        .tile-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .tile-picker-section-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 16px 0 12px;
+            font-weight: 600;
+        }
+
+        .tile-picker-section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* ===== ФОРМЫ ===== */
+        .form-group {
             margin-bottom: 16px;
         }
 
-        .custom-select-input {
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
             width: 100%;
             padding: 12px 16px;
+            background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
+            color: var(--text);
             font-size: 14px;
             font-family: inherit;
-            background: var(--card);
-            color: var(--text);
         }
 
-        .custom-select-input:focus {
+        input:focus, select:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-        }
-
-        .custom-select-dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-lg);
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 100;
-            display: none;
-        }
-
-        .custom-select-dropdown.active {
-            display: block;
-        }
-
-        .custom-select-option {
-            padding: 10px 16px;
-            cursor: pointer;
-            transition: background 0.15s;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .custom-select-option:last-child {
-            border-bottom: none;
-        }
-
-        .custom-select-option:hover {
-            background: var(--bg);
-        }
-
-        .custom-select-option.add-new {
-            color: var(--primary);
-            font-weight: 600;
-            border-top: 2px solid var(--border);
-        }
-
-        .cans-list {
-            margin-top: 16px;
-        }
-
-        .can-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px;
-            background: var(--bg);
-            border-radius: var(--radius-sm);
-            margin-bottom: 8px;
-        }
-
-        .can-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .can-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .ingredients-list {
-            margin-top: 12px;
-        }
-
-        .ingredient-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 12px;
-            background: var(--bg);
-            border-radius: var(--radius-sm);
-            margin-bottom: 6px;
-        }
-
-        .ingredient-name {
-            font-weight: 500;
-        }
-
-        .add-ingredient-row {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .add-ingredient-row input {
-            flex: 1;
+            border-color: var(--accent);
         }
 
         .hidden {
             display: none !important;
         }
 
-        .flash {
-            padding: 12px 16px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 16px;
-            font-size: 14px;
-            animation: slideIn 0.3s ease-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .flash.success {
-            background: #d1fae5;
-            color: #065f46;
-            border-left: 4px solid var(--success);
-        }
-
-        .flash.error {
-            background: #fee2e2;
-            color: #991b1b;
-            border-left: 4px solid var(--danger);
-        }
-
-        .flash.warning {
-            background: #fef3c7;
-            color: #92400e;
-            border-left: 4px solid var(--warning);
-        }
-
-        .loading {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-secondary);
-        }
-
+        /* ===== ЛОГИНЫ ===== */
         .login-container {
-            max-width: 400px;
-            margin: 100px auto;
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 20px;
         }
 
         .login-card {
-            background: var(--card);
-            border-radius: var(--radius);
-            padding: 32px;
-            box-shadow: var(--shadow-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
         }
 
         .login-title {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
         }
 
         .login-title h2 {
+            font-size: 28px;
             margin-bottom: 8px;
         }
 
@@ -712,38 +605,137 @@
             font-size: 14px;
         }
 
-        .admin-only {
-            display: none;
+        .user-tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
         }
 
-        .admin-only.visible {
-            display: block;
-        }
-
-        .admin-only-flex {
-            display: none;
-        }
-
-        .admin-only-flex.visible {
-            display: flex;
-        }
-
-        .view-only-notice {
-            background: #e0e7ff;
-            color: #3730a3;
-            padding: 10px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 13px;
-            margin-bottom: 16px;
+        .user-tile {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 16px;
             text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
+        .user-tile:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .user-tile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 auto 12px;
+        }
+
+        .user-tile-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .user-tile-email {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .user-tile-role {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: 8px;
+            background: rgba(212, 132, 154, 0.15);
+            color: var(--accent);
+        }
+
+        /* ===== АДМИНКА ===== */
+        .admin-section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .admin-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .admin-card h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        /* ===== ЛОГИ ===== */
+        .log-item {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .log-action {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .log-details {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .log-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== ЭТИКЕТКА ===== */
         .label-preview {
             background: white;
             border: 2px solid #000;
             padding: 30px;
             margin: 20px 0;
             font-family: 'Arial', sans-serif;
+            color: #000;
         }
 
         .label-header {
@@ -832,500 +824,443 @@
             display: inline-block;
         }
 
-        .batch-header-row,
-        .batch-row {
-            display: grid;
-            grid-template-columns: 1.1fr 1.6fr 0.8fr 0.7fr 36px;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .batch-header-row {
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-weight: 600;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .batch-row {
-            margin-bottom: 8px;
-        }
-
-        .batch-create-input {
-            display: flex;
-            gap: 6px;
-        }
-
-        .batch-create-input input {
-            flex: 1;
-            padding: 8px;
-            font-size: 13px;
-        }
-
-        .batch-create-input button {
-            padding: 8px 12px;
-            font-size: 12px;
-        }
-
-        .log-item {
-            background: var(--bg);
+        /* ===== FLASH ===== */
+        .flash {
+            padding: 12px 16px;
             border-radius: var(--radius-sm);
-            padding: 12px;
-            margin-bottom: 8px;
-            transition: background 0.2s;
+            margin-bottom: 16px;
+            font-size: 14px;
+            animation: slideIn 0.3s ease-out;
         }
 
-        .log-item:hover {
-            background: #f3f4f6;
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .log-action {
-            font-weight: 600;
-            margin-bottom: 4px;
+        .flash.success {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--success);
+            border-left: 4px solid var(--success);
         }
 
-        .log-details {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .log-meta {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-top: 4px;
-        }
-
-        .log-error {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 12px;
-            border-radius: var(--radius-sm);
+        .flash.error {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
             border-left: 4px solid var(--danger);
         }
 
+        .flash.warning {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--warning);
+            border-left: 4px solid var(--warning);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            color: var(--text);
+            border-color: var(--border-light);
+            background: transparent;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ===== PRINT ===== */
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            .label-preview, .label-preview * {
-                visibility: visible;
-            }
+            body * { visibility: hidden; }
+            .label-preview, .label-preview * { visibility: visible; }
             .label-preview {
                 position: absolute;
-                left: 0;
-                top: 0;
+                left: 0; top: 0;
                 width: 100%;
                 border: none;
             }
-            .no-print {
-                display: none !important;
-            }
+            .no-print { display: none !important; }
         }
 
         @media (max-width: 640px) {
-            body {
-                padding: 10px;
-            }
-
             .flavor-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+                gap: 8px;
+            }
+            .volume-cards {
                 grid-template-columns: 1fr;
             }
-
-            .action-buttons {
+            .stats-bar {
                 grid-template-columns: 1fr;
             }
-
-            .form-row {
-                flex-direction: column;
+            .nav-btn {
+                padding: 12px 14px;
+                font-size: 13px;
             }
-
-            .form-row input, .form-row select {
-                min-width: 100%;
-            }
-
-            .weight-selector {
-                flex-direction: column;
-            }
-
-            .label-title {
-                font-size: 24px;
-            }
-
-            .label-manufacturer {
-                font-size: 36px;
-            }
-
-            .batch-header-row {
-                display: none;
-            }
-
-            .batch-row {
-                grid-template-columns: 1fr 1fr;
+            .modal-content {
+                padding: 24px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div id="loginScreen">
-            <div class="login-container">
-                <div class="login-card">
-                    <div class="login-title">
-                        <h2>🍦 Учёт мороженого</h2>
-                        <p>Войдите для продолжения</p>
-                    </div>
-                    <div id="loginFlash"></div>
-                    <div class="form-group">
-                        <input type="email" id="loginEmail" placeholder="Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="password" id="loginPassword" placeholder="Пароль" required>
-                    </div>
-                    <button onclick="login()" class="full-width">Войти</button>
+
+    <!-- ===== ЭКРАН ВХОДА ===== -->
+    <div id="loginScreen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-title">
+                    <h2>🍦 Учёт мороженого</h2>
+                    <p>Выберите пользователя для входа</p>
+                </div>
+                <div id="loginFlash"></div>
+                <div class="user-tiles" id="userTiles">
+                    <div class="loading">Загрузка пользователей...</div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div id="mainScreen" class="hidden">
-            <nav>
-                <div class="logo">🍦 Учёт мороженого</div>
+    <!-- ===== МОДАЛ ПАРОЛЯ ===== -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <div class="modal-title">Введите пароль</div>
+                <button class="modal-close" onclick="closePasswordModal()">✕</button>
+            </div>
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div class="user-tile-avatar" id="selectedUserAvatar" style="margin: 0 auto 12px;"></div>
+                <div class="user-tile-name" id="selectedUserName" style="font-size: 18px;"></div>
+                <div class="user-tile-email" id="selectedUserEmail"></div>
+            </div>
+            <div class="form-group">
+                <input type="password" id="loginPassword" placeholder="Пароль" required>
+            </div>
+            <button onclick="submitLogin()" class="action-btn primary" style="margin-top: 8px;">Войти</button>
+        </div>
+    </div>
+
+    <!-- ===== ОСНОВНОЙ ЭКРАН ===== -->
+    <div id="mainScreen" class="hidden">
+        <nav class="top-nav">
+            <div class="top-nav-inner">
+                <button class="nav-btn active" id="navAvailability" onclick="showView('availability')">🏪 Наличие</button>
+                <button class="nav-btn" id="navSupply" onclick="openBatchModal('add')">📦 Поставка</button>
+                <button class="nav-btn" id="navSale" onclick="openBatchModal('remove')">💰 Продажа</button>
+                <button class="nav-btn" id="navWriteoff" onclick="openBatchModal('writeoff')">🗑️ Списание</button>
+                <button class="nav-btn hidden" id="navReports" onclick="showView('reports')">📋 Логи</button>
+                <button class="nav-btn" id="navPrint" onclick="showView('print')">🖨️ Печать меню</button>
                 <div class="nav-right">
-                    <span class="user-email" id="userInfo"></span>
-                    <a id="adminLink" class="hidden" onclick="showAdmin()">Админка</a>
-                    <a onclick="logout()">Выйти</a>
+                    <span class="nav-user" id="userInfo"></span>
+                    <a id="adminLink" class="hidden nav-link" onclick="showView('admin')">Админка</a>
+                    <a class="nav-link" onclick="logout()">Выйти</a>
                 </div>
-            </nav>
+            </div>
+        </nav>
 
+        <div class="container">
             <div id="mainFlash"></div>
 
-            <div id="flavorListView">
-                <h2>Склад</h2>
-                
-                <div class="tabs">
-                    <button class="tab active" onclick="switchTab('icecream')" id="tabIcecream">
-                        🍨 Мороженое
-                    </button>
-                    <button class="tab" onclick="switchTab('sorbet')" id="tabSorbet">
-                        🍧 Сорбет
-                    </button>
-                </div>
-
-                <div class="action-buttons">
-                    <button class="btn-add large" onclick="openActionModal('add')">
-                        ➕ Добавить
-                    </button>
-                    <button class="btn-open large" onclick="openActionModal('open')">
-                        🔓 Вскрыть
-                    </button>
-                    <button class="btn-remove large" onclick="openActionModal('remove')">
-                        ➖ Удалить
-                    </button>
-                    <button class="btn-add large" onclick="openBatchModal('add')">
-                        📦 Поставка
-                    </button>
-                    <button class="btn-remove large" onclick="openBatchModal('remove')">
-                        💰 Продажа
-                    </button>
-                </div>
-
-                <div class="card">
-                    <div class="form-row">
-                        <input type="text" id="searchInput" placeholder="🔍 Поиск..." oninput="renderFlavors()">
+            <!-- VIEW: НАЛИЧИЕ -->
+            <div id="availabilityView">
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statTotalCans">0</div>
+                        <div class="stat-label">Всего банок</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statOpenedCans">0</div>
+                        <div class="stat-label">Вскрыто</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statFlavorsInStock">0</div>
+                        <div class="stat-label">Вкусов в наличии</div>
                     </div>
                 </div>
 
-                <div class="flavor-grid" id="flavorGrid">
-                    <div class="loading">Загрузка...</div>
+                <button class="action-btn primary" onclick="openAddFlavorModal()" style="max-width: 300px; margin-bottom: 24px;">
+                    ➕ Добавить вкус
+                </button>
+
+                <div class="category-section" id="icecreamSection">
+                    <div class="category-header">
+                        <span class="category-icon">🍦</span>
+                        <h2 class="category-title">Мороженое</h2>
+                    </div>
+                    <div class="flavor-grid" id="icecreamGrid"></div>
+                </div>
+
+                <div class="category-section" id="sorbetSection">
+                    <div class="category-header">
+                        <span class="category-icon">🍧</span>
+                        <h2 class="category-title">Сорбетты</h2>
+                    </div>
+                    <div class="flavor-grid" id="sorbetGrid"></div>
                 </div>
             </div>
 
-            <div id="adminView" class="hidden">
-                <h2>Управление пользователями</h2>
-                <button onclick="showFlavorList()" style="margin-bottom: 20px;">← Назад</button>
-                
-                <div class="card">
-                    <h3>Добавить пользователя</h3>
-                    <div class="form-group">
-                        <input type="email" id="newEmail" placeholder="Email">
-                    </div>
-                    <div class="form-group">
-                        <input type="password" id="newPassword" placeholder="Пароль (мин. 6 символов)">
-                    </div>
-                    <div class="form-group">
-                        <select id="newRole">
-                            <option value="user">Пользователь</option>
-                            <option value="admin">Администратор</option>
-                        </select>
-                    </div>
-                    <button onclick="addUser()" class="full-width">Добавить пользователя</button>
-                </div>
-
-                <div class="card">
-                    <h3>Список пользователей</h3>
-                    <table style="width: 100%; border-collapse: collapse;">
-                        <thead>
-                            <tr>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--border);">Email</th>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--border);">Роль</th>
-                                <th style="padding: 12px; text-align: left; border-bottom: 1px solid var(--border);">Действие</th>
-                            </tr>
-                        </thead>
-                        <tbody id="userTableBody">
-                            <tr><td colspan="3" class="loading">Загрузка...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="card">
-                    <h3>📊 Логи действий</h3>
-                    <div class="form-row">
-                        <select id="logFilterUser" onchange="renderLogs()">
+            <!-- VIEW: ОТЧЁТЫ / ЛОГИ -->
+            <div id="reportsView" class="hidden">
+                <h2 style="margin: 24px 0 16px;">📋 Логи действий</h2>
+                <div class="admin-card">
+                    <h3>Фильтр логов</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <select id="logFilterUser" onchange="renderLogs()" style="flex: 1; min-width: 200px;">
                             <option value="">Все пользователи</option>
                         </select>
-                        <select id="logFilterAction" onchange="renderLogs()">
+                        <select id="logFilterAction" onchange="renderLogs()" style="flex: 1; min-width: 200px;">
                             <option value="">Все действия</option>
-                            <option value="login">Вход в систему</option>
-                            <option value="logout">Выход из системы</option>
-                            <option value="add_cans">Добавление банок</option>
-                            <option value="open_cans">Вскрытие банок</option>
-                            <option value="remove_cans">Удаление банок</option>
+                            <option value="login">Вход</option>
+                            <option value="logout">Выход</option>
+                            <option value="batch_supply">Поставка</option>
+                            <option value="batch_sale">Продажа</option>
+                            <option value="batch_writeoff">Списание</option>
+                            <option value="open_can">Открытие банки</option>
                             <option value="create_flavor">Создание вкуса</option>
                             <option value="delete_flavor">Удаление вкуса</option>
                             <option value="add_ingredient">Добавление ингредиента</option>
                             <option value="remove_ingredient">Удаление ингредиента</option>
                             <option value="save_label">Сохранение этикетки</option>
-                            <option value="batch_supply">Поставка</option>
-                            <option value="batch_sale">Продажа</option>
-                            <option value="toggle_can">Вскрытие/закрытие банки</option>
-                            <option value="delete_can">Удаление банки</option>
-                            <option value="add_can">Добавление банки</option>
                             <option value="create_user">Создание пользователя</option>
                             <option value="delete_user">Удаление пользователя</option>
                         </select>
-                        <button onclick="renderLogs()">Применить</button>
-                    </div>
-                    <div id="logsList" style="max-height: 400px; overflow-y: auto;">
-                        <div class="loading">Загрузка логов...</div>
                     </div>
                 </div>
+                <div id="logsList" style="max-height: 600px; overflow-y: auto;"></div>
             </div>
-        </div>
 
-        <div id="actionModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-title" id="actionModalTitle">Добавить</div>
-                    <button class="modal-close" onclick="closeActionModal()">✕</button>
+            <!-- VIEW: ПЕЧАТЬ МЕНЮ -->
+            <div id="printView" class="hidden">
+                <h2 style="margin: 24px 0 16px;">🖨️ Печать меню</h2>
+                <div class="admin-card">
+                    <p style="color: var(--text-secondary); margin-bottom: 16px;">Меню для печати формируется на основе текущих вкусов в наличии.</p>
+                    <button onclick="printMenu()" class="action-btn primary">🖨️ Распечатать меню</button>
                 </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Категория</label>
-                    <div class="tabs" style="margin-bottom: 0;">
-                        <button class="tab active" onclick="selectActionCategory('icecream')" id="actionTabIcecream">
-                            🍨 Мороженое
-                        </button>
-                        <button class="tab" onclick="selectActionCategory('sorbet')" id="actionTabSorbet">
-                            🍧 Сорбет
-                        </button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Вкус</label>
-                    <div class="custom-select-wrapper">
-                        <input type="text" 
-                               class="custom-select-input" 
-                               id="flavorSearchInput" 
-                               placeholder="Начните вводить название..."
-                               oninput="filterFlavorOptions()"
-                               onfocus="showFlavorDropdown()">
-                        <div class="custom-select-dropdown" id="flavorDropdown"></div>
-                    </div>
-                    <input type="hidden" id="selectedFlavorId">
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Грамовка</label>
-                    <div class="weight-selector">
-                        <div class="weight-btn active" onclick="selectWeight(250)" data-weight="250">250 г</div>
-                        <div class="weight-btn" onclick="selectWeight(500)" data-weight="500">500 г</div>
-                        <div class="weight-btn" onclick="selectWeight(1300)" data-weight="1300">1300 г</div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Количество</label>
-                    <input type="number" id="actionQuantity" value="1" min="1" placeholder="Кол-во">
-                </div>
-
-                <button id="actionSubmitBtn" class="full-width large" onclick="submitAction()">
-                    Добавить
-                </button>
+                <div id="menuPreview" class="admin-card" style="background: white; color: black;"></div>
             </div>
-        </div>
 
-        <div id="batchModal" class="modal">
-            <div class="modal-content" style="max-width: 780px;">
-                <div class="modal-header">
-                    <div class="modal-title" id="batchModalTitle">📦 Поставка</div>
-                    <button class="modal-close" onclick="closeBatchModal()">✕</button>
-                </div>
+            <!-- VIEW: АДМИНКА -->
+            <div id="adminView" class="hidden admin-section">
+                <button class="back-btn" onclick="showView('availability')">← Назад</button>
+                <h2 style="margin-bottom: 20px;">Управление</h2>
 
-                <div class="tabs" style="margin-bottom: 16px;">
-                    <button class="tab active" id="batchTabAdd" onclick="switchBatchMode('add')">📥 Поставка</button>
-                    <button class="tab" id="batchTabRemove" onclick="switchBatchMode('remove')">💰 Продажа</button>
-                </div>
-
-                <div class="batch-header-row">
-                    <span>Категория</span>
-                    <span>Вкус</span>
-                    <span>Банка</span>
-                    <span>Кол-во</span>
-                    <span></span>
-                </div>
-
-                <div id="batchRows"></div>
-
-                <button class="secondary" onclick="addBatchRow()" style="margin-bottom: 16px;">➕ Добавить строку</button>
-
-                <div class="can-info" style="justify-content: space-between; margin-bottom: 16px;">
-                    <span class="stat-label">Итого банок:</span>
-                    <span class="stat-value" id="batchTotal">0</span>
-                </div>
-
-                <button id="batchSubmitBtn" class="full-width large success" onclick="submitBatch()">
-                    Подтвердить поставку
-                </button>
-            </div>
-        </div>
-
-        <div id="flavorModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-title" id="modalTitle">Управление вкусом</div>
-                    <button class="modal-close" onclick="closeModal()">✕</button>
-                </div>
-
-                <div id="viewOnlyNotice" class="view-only-notice hidden">
-                    👁 Режим просмотра. Редактирование доступно только администратору.
-                </div>
-
-                <div class="card">
-                    <h3>📋 Состав</h3>
-                    <div id="ingredientsList" class="ingredients-list">
-                        <div class="loading">Загрузка...</div>
+                <div class="admin-card">
+                    <h3>Добавить пользователя</h3>
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" id="newName" placeholder="Имя">
                     </div>
-                    <div class="add-ingredient-row admin-only-flex" id="addIngredientRow">
-                        <input type="text" id="newIngredientInput" placeholder="Новый ингредиент">
-                        <button onclick="addIngredient()">Добавить</button>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="newEmail" placeholder="Email">
                     </div>
-                </div>
-
-                <div class="card admin-only" id="adminCansSection">
-                    <h3>🥫 Управление банками</h3>
-                    <div class="form-row">
-                        <select id="canVolume">
-                            <option value="250">250 г</option>
-                            <option value="500">500 г</option>
-                            <option value="1300">1300 г</option>
+                    <div class="form-group">
+                        <label>Пароль (мин. 6 символов)</label>
+                        <input type="password" id="newPassword" placeholder="Пароль">
+                    </div>
+                    <div class="form-group">
+                        <label>Роль</label>
+                        <select id="newRole">
+                            <option value="user">Пользователь</option>
+                            <option value="admin">Администратор</option>
                         </select>
-                        <input type="number" id="canQuantity" value="1" min="1" placeholder="Кол-во">
-                        <button onclick="addCan()">Добавить</button>
                     </div>
-                    <div class="cans-list" id="cansList">
-                        <div class="loading">Загрузка...</div>
-                    </div>
+                    <button onclick="addUser()" class="action-btn primary">Добавить пользователя</button>
                 </div>
 
-                <div class="card admin-only" id="labelSection">
-                    <h3>🏷️ Этикетка</h3>
-                    <button class="full-width" onclick="openLabelModal()">Создать/Редактировать этикетку</button>
+                <div class="admin-card">
+                    <h3>Список пользователей</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <button class="danger full-width admin-only" id="deleteFlavorBtn" onclick="deleteFlavor()" style="margin-top: 20px;">
-                    Удалить вкус
+    <!-- ===== МОДАЛ ПЛИТКИ (детали + действия) ===== -->
+    <div id="flavorDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-title-icon" id="detailIcon">🍨</div>
+                    <div>
+                        <div class="modal-title" id="detailName">Название</div>
+                        <div class="modal-subtitle" id="detailCategory">Категория</div>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeFlavorDetail()">✕</button>
+            </div>
+
+            <div class="volume-cards" id="detailVolumeCards"></div>
+
+            <button class="action-btn primary" onclick="openBatchForFlavor('add')">📦 Принять поставку</button>
+            <button class="action-btn" onclick="openBatchForFlavor('remove')">💰 Продать</button>
+            <button class="action-btn danger" onclick="openBatchForFlavor('writeoff')">🗑️ Вывести из оборота</button>
+            <button class="action-btn warning" onclick="openCanFromFlavor()">🔓 Открыть банку</button>
+
+            <div class="admin-only" id="detailAdminSection" style="margin-top: 16px;">
+                <button class="action-btn secondary" onclick="openLabelModal()">🏷️ Редактировать этикетку</button>
+                <button class="action-btn danger" onclick="deleteFlavor()" style="margin-top: 0;">Удалить вкус</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛ ПОСТАВКИ/ПРОДАЖИ/СПИСАНИЯ ===== -->
+    <div id="batchModal" class="modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="batchModalTitle">📦 Поставка</div>
+                    <div class="modal-subtitle" id="batchModalSubtitle">Выберите вкус</div>
+                </div>
+                <button class="modal-close" onclick="closeBatchModal()">✕</button>
+            </div>
+
+            <!-- Шаг 1: выбор вкуса -->
+            <div id="batchStep1">
+                <div class="tile-picker-section-title">🍦 Мороженое</div>
+                <div class="tile-picker-grid" id="batchIcecreamGrid"></div>
+                <div class="tile-picker-section-title">🍧 Сорбетты</div>
+                <div class="tile-picker-grid" id="batchSorbetGrid"></div>
+
+                <button class="action-btn primary" onclick="openAddFlavorModal()" style="margin-top: 20px;">
+                    ➕ Добавить новый вкус
                 </button>
             </div>
-        </div>
 
-        <div id="labelModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-title">Редактирование этикетки</div>
-                    <button class="modal-close" onclick="closeLabelModal()">✕</button>
+            <!-- Шаг 2: выбор фасовки -->
+            <div id="batchStep2" class="hidden">
+                <button class="back-btn" onclick="batchBackToStep1()">← Назад к выбору вкуса</button>
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; font-weight: 600;">Фасовка и количество</div>
+                    <div id="batchVolumeRows"></div>
                 </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Дата производства</label>
-                    <input type="date" id="labelProductionDate">
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Срок годности</label>
-                    <input type="text" id="labelShelfLife" placeholder="Например: 6 месяцев">
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Условия хранения</label>
-                    <input type="text" id="labelStorageConditions" placeholder="Например: при температуре не выше -18°C">
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Масса нетто (кг)</label>
-                    <input type="number" id="labelNetWeight" step="0.01" placeholder="0.25">
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Масса тары (кг)</label>
-                    <input type="number" id="labelTareWeight" step="0.01" placeholder="0.01">
-                </div>
-
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Инициалы производителя</label>
-                    <input type="text" id="labelManufacturer" placeholder="М.А.">
-                </div>
-
-                <button class="full-width large success" onclick="saveLabel()">Сохранить этикетку</button>
+                <button id="batchConfirmBtn" class="action-btn primary" onclick="submitBatch()">Подтвердить</button>
+                <button class="action-btn secondary" onclick="closeBatchModal()">Отмена</button>
             </div>
         </div>
+    </div>
 
-        <div id="labelPreviewModal" class="modal">
-            <div class="modal-content" style="max-width: 800px;">
-                <div class="modal-header no-print">
-                    <div class="modal-title">Предпросмотр этикетки</div>
-                    <button class="modal-close" onclick="closeLabelPreview()">✕</button>
-                </div>
-
-                <div class="label-preview" id="labelPreviewContent">
-                </div>
-
-                <div class="no-print" style="display: flex; gap: 12px; margin-top: 20px;">
-                    <button class="full-width large success" onclick="printLabel()">🖨️ Печать</button>
-                    <button class="full-width large secondary" onclick="closeLabelPreview()">Закрыть</button>
-                </div>
+    <!-- ===== МОДАЛ ОТКРЫТИЯ БАНКИ ===== -->
+    <div id="openCanModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <div class="modal-title">🔓 Открыть банку</div>
+                <button class="modal-close" onclick="closeOpenCanModal()">✕</button>
             </div>
+            <div id="openCanFlavorInfo" style="margin-bottom: 20px;"></div>
+            <div class="form-group">
+                <label>Фасовка</label>
+                <select id="openCanVolume">
+                    <option value="1300">1300 г</option>
+                    <option value="500">500 г</option>
+                    <option value="250">250 г</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Количество</label>
+                <input type="number" id="openCanQuantity" value="1" min="1">
+            </div>
+            <button class="action-btn primary" onclick="submitOpenCan()">Открыть</button>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛ ЭТИКЕТКИ ===== -->
+    <div id="labelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Редактирование этикетки</div>
+                <button class="modal-close" onclick="closeLabelModal()">✕</button>
+            </div>
+            <div class="form-group"><label>Дата производства</label><input type="date" id="labelProductionDate"></div>
+            <div class="form-group"><label>Срок годности</label><input type="text" id="labelShelfLife" placeholder="Например: 6 месяцев"></div>
+            <div class="form-group"><label>Условия хранения</label><input type="text" id="labelStorageConditions" placeholder="Например: при температуре не выше -18°C"></div>
+            <div class="form-group"><label>Масса нетто (кг)</label><input type="number" id="labelNetWeight" step="0.01" placeholder="0.25"></div>
+            <div class="form-group"><label>Масса тары (кг)</label><input type="number" id="labelTareWeight" step="0.01" placeholder="0.01"></div>
+            <div class="form-group"><label>Инициалы производителя</label><input type="text" id="labelManufacturer" placeholder="М.А."></div>
+            <button class="action-btn primary" onclick="saveLabel()">Сохранить этикетку</button>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛ ПРЕДПРОСМОТРА ЭТИКЕТКИ ===== -->
+    <div id="labelPreviewModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header no-print">
+                <div class="modal-title">Предпросмотр этикетки</div>
+                <button class="modal-close" onclick="closeLabelPreview()">✕</button>
+            </div>
+            <div class="label-preview" id="labelPreviewContent"></div>
+            <div class="no-print" style="display: flex; gap: 12px; margin-top: 20px;">
+                <button class="action-btn primary" onclick="printLabel()">🖨️ Печать</button>
+                <button class="action-btn secondary" onclick="closeLabelPreview()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛ ДОБАВЛЕНИЯ ВКУСА ===== -->
+    <div id="addFlavorModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title">➕ Новый вкус</div>
+                <button class="modal-close" onclick="closeAddFlavorModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="newFlavorName" placeholder="Например: Базликовое">
+            </div>
+            <div class="form-group">
+                <label>Тип</label>
+                <select id="newFlavorType">
+                    <option value="icecream">🍦 Мороженое</option>
+                    <option value="sorbet">🍧 Сорбет</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Иконка (эмодзи)</label>
+                <input type="text" id="newFlavorIcon" placeholder="🍨" maxlength="4">
+            </div>
+            <div class="form-group">
+                <label>Ингредиенты (через запятую)</label>
+                <input type="text" id="newFlavorIngredients" placeholder="Молоко, сливки, сахар, базилик">
+            </div>
+            <button class="action-btn primary" onclick="submitAddFlavor()">Создать вкус</button>
+            <button class="action-btn secondary" onclick="closeAddFlavorModal()">Отмена</button>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
         import { 
-            getAuth, 
-            signInWithEmailAndPassword, 
-            signOut,
-            createUserWithEmailAndPassword,
-            onAuthStateChanged
+            getAuth, signInWithEmailAndPassword, signOut,
+            createUserWithEmailAndPassword, onAuthStateChanged
         } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
         import { 
-            getDatabase, 
-            ref, 
-            set, 
-            get, 
-            push, 
-            remove, 
-            update,
-            onValue
+            getDatabase, ref, set, get, push, remove, update, onValue
         } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
 
         const firebaseConfig = {
@@ -1345,26 +1280,31 @@
         let currentUser = null;
         let currentUserData = null;
         let currentFlavorId = null;
-        let currentTab = 'icecream';
-        let actionMode = 'add';
-        let actionCategory = 'icecream';
-        let selectedWeight = 250;
-        let allFlavors = [];
         let allFlavorsAll = [];
         let allCans = [];
-        let currentFlavorData = null;
+        let selectedLoginUser = null;
+
+        // Batch state
+        let batchMode = 'add';
+        let batchSelectedFlavorId = null;
+        let batchCounters = { 1300: 0, 500: 0, 250: 0 };
+
+        // Иконки по умолчанию
+        const DEFAULT_ICONS = {
+            icecream: '🍨',
+            sorbet: '🍧'
+        };
 
         // ==================== ЛОГИРОВАНИЕ ====================
 
         function logAction(action, details) {
             if (!currentUser) return;
-            
             const logRef = push(ref(db, 'logs'));
             set(logRef, {
                 userId: currentUser.uid,
                 userEmail: currentUser.email,
-                action: action,
-                details: details,
+                userName: currentUserData?.name || currentUser.email,
+                action, details,
                 timestamp: new Date().toISOString(),
                 createdAt: Date.now()
             }).catch(err => console.error('Ошибка записи лога:', err));
@@ -1372,83 +1312,122 @@
 
         function cleanupOldLogs() {
             const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
-            
             get(ref(db, 'logs')).then((snapshot) => {
                 const logs = snapshot.val() || {};
                 const toDelete = [];
-                
                 Object.entries(logs).forEach(([id, log]) => {
-                    if (log.createdAt && log.createdAt < thirtyDaysAgo) {
-                        toDelete.push(id);
-                    }
+                    if (log.createdAt && log.createdAt < thirtyDaysAgo) toDelete.push(id);
                 });
-                
                 if (toDelete.length > 0) {
                     const updates = {};
-                    toDelete.forEach(id => {
-                        updates['logs/' + id] = null;
-                    });
+                    toDelete.forEach(id => { updates['logs/' + id] = null; });
                     update(ref(db), updates).catch(err => console.error('Ошибка очистки логов:', err));
-                    console.log(`Очищено старых логов: ${toDelete.length}`);
                 }
-            }).catch(err => console.error('Ошибка чтения логов для очистки:', err));
+            }).catch(err => console.error('Ошибка чтения логов:', err));
         }
+
+        // ==================== ВХОД ====================
+
+        function getInitials(name, email) {
+            if (name) return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            return (email || '?')[0].toUpperCase();
+        }
+
+        async function loadUserTiles() {
+            const container = document.getElementById('userTiles');
+            container.innerHTML = '<div class="loading">Загрузка пользователей...</div>';
+            try {
+                const snapshot = await get(ref(db, 'users'));
+                const usersData = snapshot.val() || {};
+                const users = Object.entries(usersData).map(([uid, data]) => ({ uid, ...data }));
+                if (users.length === 0) {
+                    container.innerHTML = '<div class="loading">Нет пользователей. Обратитесь к администратору.</div>';
+                    return;
+                }
+                container.innerHTML = users.map(u => {
+                    const initials = getInitials(u.name, u.email);
+                    const displayName = u.name || u.email?.split('@')[0] || 'Пользователь';
+                    return `
+                        <div class="user-tile" onclick="selectUserForLogin('${u.uid}', '${(u.name || '').replace(/'/g, "\\'")}', '${u.email}', '${u.role || 'user'}')">
+                            <div class="user-tile-avatar">${initials}</div>
+                            <div class="user-tile-name">${displayName}</div>
+                            <div class="user-tile-email">${u.email || ''}</div>
+                            <div class="user-tile-role">${u.role === 'admin' ? 'Админ' : 'Пользователь'}</div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Ошибка загрузки пользователей:', error);
+                container.innerHTML = `<div class="flash error">Ошибка загрузки: ${error.message}</div>`;
+            }
+        }
+
+        window.selectUserForLogin = function(uid, name, email, role) {
+            selectedLoginUser = { uid, name, email, role };
+            document.getElementById('selectedUserAvatar').textContent = getInitials(name, email);
+            document.getElementById('selectedUserName').textContent = name || email?.split('@')[0] || 'Пользователь';
+            document.getElementById('selectedUserEmail').textContent = email;
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('passwordModal').classList.add('active');
+            setTimeout(() => document.getElementById('loginPassword').focus(), 100);
+        };
+
+        window.closePasswordModal = function() {
+            document.getElementById('passwordModal').classList.remove('active');
+            selectedLoginUser = null;
+        };
+
+        window.submitLogin = async function() {
+            if (!selectedLoginUser) return;
+            const password = document.getElementById('loginPassword').value;
+            if (!password) {
+                showFlash('loginFlash', 'Введите пароль', 'error');
+                return;
+            }
+            try {
+                await signInWithEmailAndPassword(auth, selectedLoginUser.email, password);
+                logAction('login', `Вход: ${selectedLoginUser.name || selectedLoginUser.email}`);
+                closePasswordModal();
+            } catch (error) {
+                let message = 'Неверный пароль';
+                if (error.code === 'auth/user-not-found') message = 'Пользователь не найден';
+                else if (error.code === 'auth/wrong-password') message = 'Неверный пароль';
+                showFlash('loginFlash', message, 'error');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const pw = document.getElementById('loginPassword');
+            if (pw) pw.addEventListener('keypress', e => { if (e.key === 'Enter') submitLogin(); });
+        });
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUser = user;
                 try {
-                    const userRef = ref(db, 'users/' + user.uid);
-                    const snapshot = await get(userRef);
+                    const snapshot = await get(ref(db, 'users/' + user.uid));
                     if (snapshot.exists()) {
                         currentUserData = snapshot.val();
                         showMainScreen();
                     } else {
-                        alert('Пользователь не найден в базе данных. Обратитесь к администратору.');
+                        alert('Пользователь не найден в БД.');
                         logout();
                     }
                 } catch (error) {
-                    console.error('Ошибка загрузки данных пользователя:', error);
-                    alert('Ошибка загрузки данных: ' + error.message);
+                    alert('Ошибка: ' + error.message);
                     logout();
                 }
             } else {
                 document.getElementById('loginScreen').classList.remove('hidden');
                 document.getElementById('mainScreen').classList.add('hidden');
+                document.getElementById('passwordModal').classList.remove('active');
+                loadUserTiles();
             }
         });
 
-        window.login = async function() {
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            
-            if (!email || !password) {
-                showFlash('loginFlash', 'Заполните все поля', 'error');
-                return;
-            }
-            
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-                logAction('login', `Вход в систему: ${email}`);
-            } catch (error) {
-                console.error('Ошибка входа:', error);
-                let message = 'Неверный email или пароль';
-                if (error.code === 'auth/user-not-found') {
-                    message = 'Пользователь не найден';
-                } else if (error.code === 'auth/wrong-password') {
-                    message = 'Неверный пароль';
-                } else if (error.code === 'auth/invalid-email') {
-                    message = 'Неверный формат email';
-                }
-                showFlash('loginFlash', message, 'error');
-            }
-        };
-
         window.logout = async function() {
             try {
-                if (currentUser) {
-                    logAction('logout', `Выход из системы: ${currentUser.email}`);
-                }
+                if (currentUser) logAction('logout', `Выход: ${currentUserData?.name || currentUser.email}`);
                 await signOut(auth);
                 currentUser = null;
                 currentUserData = null;
@@ -1464,861 +1443,500 @@
         function showMainScreen() {
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('mainScreen').classList.remove('hidden');
-            document.getElementById('userInfo').textContent = currentUser.email;
+            document.getElementById('userInfo').textContent = currentUserData?.name || currentUser.email;
             document.getElementById('adminLink').classList.toggle('hidden', !isAdmin());
-            showFlavorList();
+            document.getElementById('navReports').classList.toggle('hidden', !isAdmin());
+            showView('availability');
         }
 
-        window.switchTab = function(tab) {
-            currentTab = tab;
-            document.getElementById('tabIcecream').classList.toggle('active', tab === 'icecream');
-            document.getElementById('tabSorbet').classList.toggle('active', tab === 'sorbet');
-            renderFlavors();
+        // ==================== НАВИГАЦИЯ VIEW ====================
+
+        window.showView = function(view) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            ['availabilityView', 'reportsView', 'printView', 'adminView'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            if (view === 'availability') {
+                document.getElementById('navAvailability').classList.add('active');
+                document.getElementById('availabilityView').classList.remove('hidden');
+                renderMainGrid();
+            } else if (view === 'reports') {
+                if (!isAdmin()) return;
+                document.getElementById('navReports').classList.add('active');
+                document.getElementById('reportsView').classList.remove('hidden');
+                loadLogUsers();
+                renderLogs();
+            } else if (view === 'print') {
+                document.getElementById('navPrint').classList.add('active');
+                document.getElementById('printView').classList.remove('hidden');
+                renderMenuPreview();
+            } else if (view === 'admin') {
+                if (!isAdmin()) return;
+                document.getElementById('adminView').classList.remove('hidden');
+                renderUsers();
+                cleanupOldLogs();
+            }
         };
 
-        window.renderFlavors = function() {
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            
-            onValue(ref(db, 'flavors'), (snapshot) => {
-                const flavorsData = snapshot.val() || {};
-                const all = Object.entries(flavorsData)
-                    .map(([id, data]) => ({ id, ...data }));
-                allFlavorsAll = all;
-                allFlavors = all.filter(f => f.type === currentTab);
-                
-                let filteredFlavors = allFlavors;
-                if (search) {
-                    filteredFlavors = filteredFlavors.filter(f => f.name.toLowerCase().includes(search));
+        // ==================== ГЛАВНАЯ СЕТКА ====================
+
+        function getFlavorStats(flavorId) {
+            const cans = allCans.filter(c => c.flavorId === flavorId);
+            let total = 0, opened = 0;
+            const byVolume = { 1300: { total: 0, opened: 0 }, 500: { total: 0, opened: 0 }, 250: { total: 0, opened: 0 } };
+            cans.forEach(c => {
+                total++;
+                if (c.isOpened) opened++;
+                if (byVolume[c.volume]) {
+                    byVolume[c.volume].total++;
+                    if (c.isOpened) byVolume[c.volume].opened++;
                 }
-                
-                const grid = document.getElementById('flavorGrid');
-                if (filteredFlavors.length === 0) {
-                    grid.innerHTML = `
-                        <div class="empty-tile">
-                            <div class="empty-tile-icon">${currentTab === 'icecream' ? '🍨' : '🍧'}</div>
-                            <div>Ничего не найдено</div>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                onValue(ref(db, 'cans'), (cansSnapshot) => {
-                    const allCansData = cansSnapshot.val() || {};
-                    allCans = Object.entries(allCansData).map(([id, c]) => ({ id, ...c }));
-                    
-                    grid.innerHTML = filteredFlavors.map(f => {
-                        const cans = allCans.filter(c => c.flavorId === f.id);
-                        
-                        const openedByWeight = {};
-                        const closedByWeight = {};
-                        
-                        cans.forEach(can => {
-                            const weight = can.volume;
-                            if (can.isOpened) {
-                                openedByWeight[weight] = (openedByWeight[weight] || 0) + 1;
-                            } else {
-                                closedByWeight[weight] = (closedByWeight[weight] || 0) + 1;
-                            }
-                        });
-                        
-                        const openedStr = Object.entries(openedByWeight)
-                            .map(([w, c]) => `${w} г: ${c}`)
-                            .join(', ');
-                        const closedStr = Object.entries(closedByWeight)
-                            .map(([w, c]) => `${w} г-${c}`)
-                            .join(', ');
-                        
-                        const totalCans = cans.length;
-                        const closedCount = Object.values(closedByWeight).reduce((a, b) => a + b, 0);
-                        
-                        let statusBadge = '';
-                        if (totalCans === 0) {
-                            statusBadge = '<div class="status-badge unavailable">❌ Нет в наличии</div>';
-                        } else if (closedCount > 0) {
-                            statusBadge = '<div class="status-badge available">✅ Можно с собой</div>';
-                        } else {
-                            statusBadge = '<div class="status-badge cafe-only">☕ Только в кафе</div>';
-                        }
-                        
-                        const ingredients = f.ingredients || [];
-                        let ingredientsHtml = '';
-                        if (ingredients.length > 0) {
-                            const visible = ingredients.slice(0, 3);
-                            const extra = ingredients.length - 3;
-                            ingredientsHtml = `
-                                <div class="ingredients-preview">
-                                    <div class="ingredients-preview-label">Состав</div>
-                                    <div class="ingredients-tags">
-                                        ${visible.map(i => `<span class="ingredient-tag">${i}</span>`).join('')}
-                                        ${extra > 0 ? `<span class="ingredient-tag">+${extra}</span>` : ''}
-                                    </div>
-                                </div>
-                            `;
-                        } else {
-                            ingredientsHtml = `
-                                <div class="ingredients-preview">
-                                    <div class="ingredients-preview-label">Состав</div>
-                                    <div style="color: var(--text-secondary); font-size: 12px;">Не указан</div>
-                                </div>
-                            `;
-                        }
-                        
-                        return `
-                            <div class="flavor-tile" onclick="openFlavorModal('${f.id}')">
-                                ${statusBadge}
-                                <div class="flavor-tile-name">${f.name}</div>
-                                <div class="flavor-tile-stats">
-                                    <div class="stat-row">
-                                        <span class="stat-label">Банок:</span>
-                                        <span class="stat-value">${totalCans}</span>
-                                    </div>
-                                    ${openedStr ? `
-                                        <div class="stat-row">
-                                            <span class="stat-label">Вскрыто:</span>
-                                            <span class="stat-value">${openedStr}</span>
-                                        </div>
-                                    ` : ''}
-                                    ${closedStr ? `
-                                        <div class="stat-row">
-                                            <span class="stat-label">Целые:</span>
-                                            <span class="stat-value">${closedStr}</span>
-                                        </div>
-                                    ` : ''}
-                                </div>
-                                ${ingredientsHtml}
-                            </div>
-                        `;
-                    }).join('');
-                }, { onlyOnce: true });
             });
-        };
-
-        window.showFlavorList = function() {
-            document.getElementById('flavorListView').classList.remove('hidden');
-            document.getElementById('adminView').classList.add('hidden');
-            renderFlavors();
-        };
-
-        window.openActionModal = function(mode) {
-            actionMode = mode;
-            actionCategory = currentTab;
-            selectedWeight = 250;
-            
-            const productWord = actionCategory === 'sorbet' ? 'сорбет' : 'мороженое';
-            const titles = {
-                'add': `➕ Добавить ${productWord}`,
-                'open': '🔓 Вскрыть банки',
-                'remove': `➖ Удалить ${productWord}`
-            };
-            const btnTexts = {
-                'add': 'Добавить',
-                'open': 'Вскрыть',
-                'remove': 'Удалить'
-            };
-            const btnClasses = {
-                'add': 'full-width large success',
-                'open': 'full-width large warning',
-                'remove': 'full-width large danger'
-            };
-            
-            document.getElementById('actionModalTitle').textContent = titles[mode];
-            
-            const submitBtn = document.getElementById('actionSubmitBtn');
-            submitBtn.textContent = btnTexts[mode];
-            submitBtn.className = btnClasses[mode];
-            
-            document.getElementById('flavorSearchInput').value = '';
-            document.getElementById('selectedFlavorId').value = '';
-            document.getElementById('actionQuantity').value = 1;
-            
-            document.getElementById('actionTabIcecream').classList.toggle('active', actionCategory === 'icecream');
-            document.getElementById('actionTabSorbet').classList.toggle('active', actionCategory === 'sorbet');
-            
-            document.querySelectorAll('.weight-btn').forEach(btn => {
-                btn.classList.toggle('active', parseInt(btn.dataset.weight) === 250);
-            });
-            
-            document.getElementById('actionModal').classList.add('active');
-            filterFlavorOptions();
-        };
-
-        window.closeActionModal = function() {
-            document.getElementById('actionModal').classList.remove('active');
-            document.getElementById('flavorDropdown').classList.remove('active');
-        };
-
-        window.selectActionCategory = function(category) {
-            actionCategory = category;
-            document.getElementById('actionTabIcecream').classList.toggle('active', category === 'icecream');
-            document.getElementById('actionTabSorbet').classList.toggle('active', category === 'sorbet');
-            document.getElementById('flavorSearchInput').value = '';
-            document.getElementById('selectedFlavorId').value = '';
-            filterFlavorOptions();
-        };
-
-        window.selectWeight = function(weight) {
-            selectedWeight = weight;
-            document.querySelectorAll('.weight-btn').forEach(btn => {
-                btn.classList.toggle('active', parseInt(btn.dataset.weight) === weight);
-            });
-        };
-
-        window.showFlavorDropdown = function() {
-            filterFlavorOptions();
-        };
-
-        function capitalize(str) {
-            if (!str) return '';
-            return str.charAt(0).toUpperCase() + str.slice(1);
+            return { total, opened, byVolume };
         }
 
-        window.filterFlavorOptions = function() {
-            const search = document.getElementById('flavorSearchInput').value.toLowerCase().trim();
-            const dropdown = document.getElementById('flavorDropdown');
-            
-            let filtered = allFlavors.filter(f => f.type === actionCategory);
-            if (search) {
-                filtered = filtered.filter(f => f.name.toLowerCase().includes(search));
-            }
-            
-            let html = '';
-            
-            if (filtered.length === 0 && search) {
-                const capitalizedName = capitalize(search);
-                html += `<div class="custom-select-option add-new" onclick="createNewFlavor('${capitalizedName.replace(/'/g, "\\'")}')">
-                    ➕ Добавить "${capitalizedName}"
-                </div>`;
-            }
-            
-            filtered.forEach(f => {
-                html += `<div class="custom-select-option" onclick="selectFlavor('${f.id}', '${f.name.replace(/'/g, "\\'")}')">
-                    ${f.name}
-                </div>`;
+        function renderMainGrid() {
+            const icecreamGrid = document.getElementById('icecreamGrid');
+            const sorbetGrid = document.getElementById('sorbetGrid');
+
+            const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
+            const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
+
+            // Сортировка по количеству (убывание)
+            const sortByStock = (arr) => arr.slice().sort((a, b) => {
+                const statsA = getFlavorStats(a.id);
+                const statsB = getFlavorStats(b.id);
+                return statsB.total - statsA.total;
             });
-            
-            if (filtered.length === 0 && !search) {
-                html = '<div class="custom-select-option" style="color: var(--text-secondary);">Нет вкусов в этой категории</div>';
-            }
-            
-            dropdown.innerHTML = html;
-            dropdown.classList.add('active');
-        };
 
-        window.selectFlavor = function(id, name) {
-            document.getElementById('flavorSearchInput').value = name;
-            document.getElementById('selectedFlavorId').value = id;
-            document.getElementById('flavorDropdown').classList.remove('active');
-        };
+            const sortedIcecream = sortByStock(icecream);
+            const sortedSorbet = sortByStock(sorbet);
 
-        window.createNewFlavor = async function(name) {
-            const capitalizedName = capitalize(name);
-            
-            try {
-                const newFlavorRef = push(ref(db, 'flavors'));
-                await set(newFlavorRef, {
-                    name: capitalizedName,
-                    type: actionCategory,
-                    ingredients: [],
-                    createdBy: currentUser.uid,
-                    createdAt: new Date().toISOString()
-                });
-                
-                document.getElementById('flavorSearchInput').value = capitalizedName;
-                document.getElementById('selectedFlavorId').value = newFlavorRef.key;
-                document.getElementById('flavorDropdown').classList.remove('active');
-                
-                showFlash('mainFlash', `Вкус "${capitalizedName}" создан`, 'success');
-                logAction('create_flavor', `Создан вкус "${capitalizedName}" (${actionCategory})`);
-            } catch (error) {
-                console.error('Ошибка создания вкуса:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
+            icecreamGrid.innerHTML = sortedIcecream.length ? sortedIcecream.map(f => renderFlavorTile(f)).join('') : '<div class="empty-section">Нет вкусов</div>';
+            sorbetGrid.innerHTML = sortedSorbet.length ? sortedSorbet.map(f => renderFlavorTile(f)).join('') : '<div class="empty-section">Нет вкусов</div>';
 
-        window.submitAction = async function() {
-            const flavorId = document.getElementById('selectedFlavorId').value;
-            const quantity = parseInt(document.getElementById('actionQuantity').value) || 1;
-            
-            if (!flavorId) {
-                showFlash('mainFlash', 'Выберите вкус', 'error');
-                return;
-            }
-            
-            if (quantity < 1) {
-                showFlash('mainFlash', 'Количество должно быть больше 0', 'error');
-                return;
-            }
-            
-            try {
-                if (actionMode === 'add') {
-                    for (let i = 0; i < quantity; i++) {
-                        const newCanRef = push(ref(db, 'cans'));
-                        await set(newCanRef, {
-                            flavorId: flavorId,
-                            volume: selectedWeight,
-                            isOpened: false,
-                            createdBy: currentUser.uid,
-                            createdAt: new Date().toISOString()
-                        });
-                    }
-                    showFlash('mainFlash', `Добавлено ${quantity} шт. по ${selectedWeight} г`, 'success');
-                    logAction('add_cans', `Добавлено ${quantity} банок по ${selectedWeight} г`);
-                    
-                } else if (actionMode === 'open') {
-                    const closedCans = allCans
-                        .filter(c => c.flavorId === flavorId && c.volume === selectedWeight && !c.isOpened)
-                        .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-                    
-                    const toOpen = closedCans.slice(0, quantity);
-                    
-                    if (toOpen.length === 0) {
-                        showFlash('mainFlash', `Нет целых банок ${selectedWeight} г для вскрытия`, 'error');
-                        return;
-                    }
-                    
-                    if (toOpen.length < quantity) {
-                        showFlash('mainFlash', `Вскрыто ${toOpen.length} из ${quantity} (больше целых нет)`, 'warning');
-                    } else {
-                        showFlash('mainFlash', `Вскрыто ${toOpen.length} шт. по ${selectedWeight} г`, 'success');
-                    }
-                    
-                    for (const can of toOpen) {
-                        await update(ref(db, 'cans/' + can.id), { isOpened: true });
-                    }
-                    logAction('open_cans', `Вскрыто ${toOpen.length} банок по ${selectedWeight} г`);
-                    
-                } else if (actionMode === 'remove') {
-                    const flavorCans = allCans
-                        .filter(c => c.flavorId === flavorId && c.volume === selectedWeight)
-                        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-                    
-                    const toRemove = flavorCans.slice(0, quantity);
-                    
-                    if (toRemove.length === 0) {
-                        showFlash('mainFlash', `Нет банок ${selectedWeight} г для удаления`, 'error');
-                        return;
-                    }
-                    
-                    if (toRemove.length < quantity) {
-                        showFlash('mainFlash', `Удалено только ${toRemove.length} из ${quantity} (больше нет)`, 'warning');
-                    } else {
-                        showFlash('mainFlash', `Удалено ${toRemove.length} шт. по ${selectedWeight} г`, 'success');
-                    }
-                    
-                    for (const can of toRemove) {
-                        await remove(ref(db, 'cans/' + can.id));
-                    }
-                    logAction('remove_cans', `Удалено ${toRemove.length} банок по ${selectedWeight} г`);
-                }
-                
-                closeActionModal();
-                renderFlavors();
-            } catch (error) {
-                console.error('Ошибка действия:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
+            // Статистика
+            let totalCans = 0, totalOpened = 0, flavorsInStock = 0;
+            allFlavorsAll.forEach(f => {
+                const stats = getFlavorStats(f.id);
+                totalCans += stats.total;
+                totalOpened += stats.opened;
+                if (stats.total > 0) flavorsInStock++;
+            });
+            document.getElementById('statTotalCans').textContent = totalCans;
+            document.getElementById('statOpenedCans').textContent = totalOpened;
+            document.getElementById('statFlavorsInStock').textContent = flavorsInStock;
+        }
 
-        document.addEventListener('click', function(e) {
-            const wrapper = document.querySelector('.custom-select-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                document.getElementById('flavorDropdown').classList.remove('active');
-            }
-        });
+        function renderFlavorTile(f) {
+            const stats = getFlavorStats(f.id);
+            const icon = f.icon || DEFAULT_ICONS[f.type] || '🍨';
+            const closed = stats.total - stats.opened; // незакрытые (запечатанные) банки
 
-        window.openFlavorModal = function(id) {
-            currentFlavorId = id;
-            document.getElementById('flavorModal').classList.add('active');
-            
-            const adminElements = document.querySelectorAll('.admin-only');
-            const adminFlexElements = document.querySelectorAll('.admin-only-flex');
-            const viewOnlyNotice = document.getElementById('viewOnlyNotice');
-            
-            if (isAdmin()) {
-                adminElements.forEach(el => el.classList.add('visible'));
-                adminFlexElements.forEach(el => el.classList.add('visible'));
-                viewOnlyNotice.classList.add('hidden');
+            let countHtml, badgeHtml;
+
+            if (stats.total === 0) {
+                // Банок нет вообще
+                countHtml = '<div class="flavor-tile-count">—</div>';
+                badgeHtml = '<div class="flavor-tile-badge out">Нет в наличии</div>';
             } else {
-                adminElements.forEach(el => el.classList.remove('visible'));
-                adminFlexElements.forEach(el => el.classList.remove('visible'));
-                viewOnlyNotice.classList.remove('hidden');
-            }
-            
-            renderModalContent();
-        };
-
-        window.closeModal = function() {
-            document.getElementById('flavorModal').classList.remove('active');
-            currentFlavorId = null;
-            currentFlavorData = null;
-            renderFlavors();
-        };
-
-        function renderModalContent() {
-            onValue(ref(db, 'flavors/' + currentFlavorId), (snapshot) => {
-                const flavor = snapshot.val();
-                if (!flavor) {
-                    closeModal();
-                    return;
+                // Всего банок + сколько вскрыто
+                countHtml = `
+                    <div class="flavor-tile-counts">
+                        <span class="flavor-tile-count has-stock">Всего: ${stats.total}</span>
+                        <span class="flavor-tile-opened">Вскрыто: ${stats.opened}</span>
+                    </div>`;
+                // Метка способа продажи
+                if (closed >= 1) {
+                    badgeHtml = '<div class="flavor-tile-badge togo">🛍 С собой</div>';
+                } else {
+                    badgeHtml = '<div class="flavor-tile-badge cafe">☕ Только в кафе</div>';
                 }
-                
-                currentFlavorData = flavor;
-                document.getElementById('modalTitle').textContent = flavor.name;
-                
-                renderIngredients(flavor.ingredients || []);
-                
-                if (isAdmin()) {
-                    onValue(ref(db, 'cans'), (cansSnapshot) => {
-                        const allCansData = cansSnapshot.val() || {};
-                        const cans = Object.entries(allCansData)
-                            .filter(([_, c]) => c.flavorId === currentFlavorId)
-                            .map(([id, c]) => ({ id, ...c }));
-                        
-                        const cansList = document.getElementById('cansList');
-                        if (cans.length === 0) {
-                            cansList.innerHTML = '<div class="loading">Пока нет банок</div>';
-                            return;
-                        }
-                        
-                        cansList.innerHTML = cans.map(can => `
-                            <div class="can-item">
-                                <div class="can-info">
-                                    <span class="badge ${can.isOpened ? 'opened' : 'closed'}">
-                                        ${can.isOpened ? 'Вскрыта' : 'Целая'}
-                                    </span>
-                                    <span>${can.volume} г</span>
-                                </div>
-                                <div class="can-actions">
-                                    <button class="small" onclick="toggleCan('${can.id}')">
-                                        ${can.isOpened ? 'Закрыть' : 'Вскрыть'}
-                                    </button>
-                                    <button class="small danger" onclick="deleteCan('${can.id}')">Удалить</button>
-                                </div>
-                            </div>
-                        `).join('');
-                    });
-                }
-            });
-        }
-
-        function renderIngredients(ingredients) {
-            const list = document.getElementById('ingredientsList');
-            if (ingredients.length === 0) {
-                list.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 12px;">Состав не указан</div>';
-                return;
             }
-            
-            list.innerHTML = ingredients.map((ing, index) => `
-                <div class="ingredient-item">
-                    <span class="ingredient-name">${ing}</span>
-                    ${isAdmin() ? `<button class="small danger" onclick="removeIngredient(${index})">✕</button>` : ''}
+
+            return `
+                <div class="flavor-tile" onclick="openFlavorDetail('${f.id}')">
+                    <div class="flavor-tile-icon">${icon}</div>
+                    <div class="flavor-tile-name">${f.name}</div>
+                    ${countHtml}
+                    ${badgeHtml}
                 </div>
-            `).join('');
+            `;
         }
 
-        window.addIngredient = async function() {
-            const input = document.getElementById('newIngredientInput');
-            const name = input.value.trim();
-            
-            if (!name) {
-                showFlash('mainFlash', 'Введите название ингредиента', 'error');
+        // ==================== МОДАЛ ПЛИТКИ ====================
+
+        window.openFlavorDetail = function(id) {
+            currentFlavorId = id;
+            const flavor = allFlavorsAll.find(f => f.id === id);
+            if (!flavor) return;
+
+            const stats = getFlavorStats(id);
+            const icon = flavor.icon || DEFAULT_ICONS[flavor.type] || '🍨';
+            const categoryName = flavor.type === 'sorbet' ? 'Сорбетты' : 'Мороженое';
+
+            document.getElementById('detailIcon').textContent = icon;
+            document.getElementById('detailName').textContent = flavor.name;
+            document.getElementById('detailCategory').textContent = categoryName;
+
+            document.getElementById('detailVolumeCards').innerHTML = `
+                <div class="volume-card">
+                    <div class="volume-card-title">1300 г</div>
+                    <div class="volume-stat"><span class="volume-stat-label">Запеч.</span><span class="volume-stat-value">${stats.byVolume[1300].total - stats.byVolume[1300].opened}</span></div>
+                    <div class="volume-stat"><span class="volume-stat-label">Откр.</span><span class="volume-stat-value">${stats.byVolume[1300].opened}</span></div>
+                </div>
+                <div class="volume-card">
+                    <div class="volume-card-title">500 г</div>
+                    <div class="volume-stat"><span class="volume-stat-label">Запеч.</span><span class="volume-stat-value">${stats.byVolume[500].total - stats.byVolume[500].opened}</span></div>
+                    <div class="volume-stat"><span class="volume-stat-label">Откр.</span><span class="volume-stat-value">${stats.byVolume[500].opened}</span></div>
+                </div>
+                <div class="volume-card">
+                    <div class="volume-card-title">250 г</div>
+                    <div class="volume-stat"><span class="volume-stat-label">Запеч.</span><span class="volume-stat-value">${stats.byVolume[250].total - stats.byVolume[250].opened}</span></div>
+                    <div class="volume-stat"><span class="volume-stat-label">Откр.</span><span class="volume-stat-value">${stats.byVolume[250].opened}</span></div>
+                </div>
+            `;
+
+            // Админ-кнопки
+            const adminSection = document.getElementById('detailAdminSection');
+            if (isAdmin()) {
+                adminSection.classList.remove('hidden');
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+            } else {
+                adminSection.classList.add('hidden');
+            }
+
+            document.getElementById('flavorDetailModal').classList.add('active');
+        };
+
+        window.closeFlavorDetail = function() {
+            document.getElementById('flavorDetailModal').classList.remove('active');
+            currentFlavorId = null;
+        };
+
+        // ==================== ОТКРЫТИЕ БАНКИ ====================
+
+        window.openCanFromFlavor = function() {
+            if (!currentFlavorId) return;
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+            const stats = getFlavorStats(currentFlavorId);
+            const icon = flavor.icon || DEFAULT_ICONS[flavor.type];
+
+            document.getElementById('openCanFlavorInfo').innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <span style="font-size: 32px;">${icon}</span>
+                    <div>
+                        <div style="font-size: 18px; font-weight: 600;">${flavor.name}</div>
+                        <div style="font-size: 13px; color: var(--text-secondary);">Всего закрытых: ${stats.total - stats.opened}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('openCanModal').classList.add('active');
+        };
+
+        window.closeOpenCanModal = function() {
+            document.getElementById('openCanModal').classList.remove('active');
+        };
+
+        window.submitOpenCan = async function() {
+            const volume = parseInt(document.getElementById('openCanVolume').value);
+            const quantity = parseInt(document.getElementById('openCanQuantity').value) || 1;
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+
+            const closedCans = allCans
+                .filter(c => c.flavorId === currentFlavorId && c.volume === volume && !c.isOpened)
+                .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+            const toOpen = closedCans.slice(0, quantity);
+            if (toOpen.length === 0) {
+                showFlash('mainFlash', `Нет закрытых банок ${volume} г`, 'error');
                 return;
             }
-            
-            if (!isAdmin()) {
-                showFlash('mainFlash', 'Только администратор может редактировать состав', 'error');
-                return;
+
+            for (const can of toOpen) {
+                await update(ref(db, 'cans/' + can.id), { isOpened: true });
             }
-            
-            try {
-                const currentIngredients = currentFlavorData.ingredients || [];
-                
-                if (currentIngredients.some(i => i.toLowerCase() === name.toLowerCase())) {
-                    showFlash('mainFlash', 'Такой ингредиент уже есть', 'error');
-                    return;
-                }
-                
-                const newIngredients = [...currentIngredients, name];
-                await update(ref(db, 'flavors/' + currentFlavorId), { ingredients: newIngredients });
-                
-                input.value = '';
-                showFlash('mainFlash', `Ингредиент "${name}" добавлен`, 'success');
-                logAction('add_ingredient', `Добавлен ингредиент "${name}" к вкусу "${currentFlavorData.name}"`);
-            } catch (error) {
-                console.error('Ошибка добавления ингредиента:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
+
+            logAction('open_can', `Открыто ${toOpen.length} банок ${volume} г, вкус "${flavor.name}"`);
+            showFlash('mainFlash', `Открыто ${toOpen.length} банок`, 'success');
+            closeOpenCanModal();
+            closeFlavorDetail();
+            await refreshData();
         };
 
-        window.removeIngredient = async function(index) {
-            if (!isAdmin()) {
-                showFlash('mainFlash', 'Только администратор может редактировать состав', 'error');
-                return;
-            }
-            
-            if (!confirm('Удалить ингредиент?')) return;
-            
-            try {
-                const currentIngredients = currentFlavorData.ingredients || [];
-                const newIngredients = currentIngredients.filter((_, i) => i !== index);
-                await update(ref(db, 'flavors/' + currentFlavorId), { ingredients: newIngredients });
-                
-                showFlash('mainFlash', 'Ингредиент удалён', 'success');
-                logAction('remove_ingredient', `Удален ингредиент из вкуса "${currentFlavorData.name}"`);
-            } catch (error) {
-                console.error('Ошибка удаления ингредиента:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        window.addCan = async function() {
-            const volume = parseInt(document.getElementById('canVolume').value);
-            const quantity = parseInt(document.getElementById('canQuantity').value) || 1;
-            
-            try {
-                for (let i = 0; i < quantity; i++) {
-                    const newCanRef = push(ref(db, 'cans'));
-                    await set(newCanRef, {
-                        flavorId: currentFlavorId,
-                        volume: volume,
-                        isOpened: false,
-                        createdBy: currentUser.uid,
-                        createdAt: new Date().toISOString()
-                    });
-                }
-                
-                document.getElementById('canQuantity').value = 1;
-                renderModalContent();
-                logAction('add_can', `Добавлено ${quantity} банок по ${volume} г к вкусу "${currentFlavorData.name}"`);
-            } catch (error) {
-                console.error('Ошибка добавления банок:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        window.toggleCan = async function(canId) {
-            try {
-                const canRef = ref(db, 'cans/' + canId);
-                const snapshot = await get(canRef);
-                const can = snapshot.val();
-                const newStatus = !can.isOpened;
-                await update(canRef, { isOpened: newStatus });
-                logAction('toggle_can', `${newStatus ? 'Вскрыта' : 'Закрыта'} банка ${can.volume} г, вкус "${currentFlavorData.name}"`);
-            } catch (error) {
-                console.error('Ошибка изменения статуса:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        window.deleteCan = async function(canId) {
-            if (!confirm('Удалить банку?')) return;
-            try {
-                const canRef = ref(db, 'cans/' + canId);
-                const snapshot = await get(canRef);
-                const can = snapshot.val();
-                await remove(canRef);
-                logAction('delete_can', `Удалена банка ${can.volume} г, вкус "${currentFlavorData.name}"`);
-            } catch (error) {
-                console.error('Ошибка удаления банки:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        window.deleteFlavor = async function() {
-            if (!isAdmin()) {
-                showFlash('mainFlash', 'Только администратор может удалять вкусы', 'error');
-                return;
-            }
-            
-            if (!confirm('Удалить вкус со всеми банками?')) return;
-            
-            try {
-                const cansSnapshot = await get(ref(db, 'cans'));
-                const allCansData = cansSnapshot.val() || {};
-                
-                for (const [canId, can] of Object.entries(allCansData)) {
-                    if (can.flavorId === currentFlavorId) {
-                        await remove(ref(db, 'cans/' + canId));
-                    }
-                }
-                
-                await remove(ref(db, 'flavors/' + currentFlavorId));
-                logAction('delete_flavor', `Удален вкус "${currentFlavorData.name}" со всеми банками`);
-                closeModal();
-                showFlavorList();
-            } catch (error) {
-                console.error('Ошибка удаления вкуса:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        // ==================== МАССОВАЯ ПОСТАВКА / ПРОДАЖА ====================
-
-        let batchMode = 'add';
-        let batchItems = [];
-        let batchCreatingFlavorIndex = -1;
-        let batchNewFlavorName = '';
-        const BATCH_VOLUMES = [250, 500, 1300];
+        // ==================== ПОСТАВКА / ПРОДАЖА / СПИСАНИЕ ====================
 
         window.openBatchModal = function(mode) {
-            batchMode = mode || 'add';
-            batchItems = [];
-            batchCreatingFlavorIndex = -1;
-            batchNewFlavorName = '';
-            addBatchRow();
-            renderBatchModal();
+            batchMode = mode;
+            batchSelectedFlavorId = null;
+            batchCounters = { 1300: 0, 500: 0, 250: 0 };
+
+            const titles = {
+                'add': '📦 Поставка',
+                'remove': '💰 Продажа',
+                'writeoff': '🗑️ Списание'
+            };
+            const subtitles = {
+                'add': 'Выберите вкус для поставки',
+                'remove': 'Выберите вкус для продажи',
+                'writeoff': 'Выберите вкус для списания'
+            };
+
+            document.getElementById('batchModalTitle').textContent = titles[mode];
+            document.getElementById('batchModalSubtitle').textContent = subtitles[mode];
+
+            const btn = document.getElementById('batchConfirmBtn');
+            if (mode === 'add') { btn.textContent = 'Добавить на склад'; btn.className = 'action-btn primary'; }
+            else if (mode === 'remove') { btn.textContent = 'Продать'; btn.className = 'action-btn primary'; }
+            else { btn.textContent = 'Списать'; btn.className = 'action-btn danger'; }
+
+            renderBatchStep1();
+            document.getElementById('batchStep1').classList.remove('hidden');
+            document.getElementById('batchStep2').classList.add('hidden');
             document.getElementById('batchModal').classList.add('active');
+        };
+
+        window.openBatchForFlavor = function(mode) {
+            closeFlavorDetail();
+            openBatchModal(mode);
+            // Сразу переходим ко второму шагу с выбранным вкусом
+            setTimeout(() => {
+                batchSelectedFlavorId = currentFlavorId;
+                batchCounters = { 1300: 0, 500: 0, 250: 0 };
+                renderBatchStep2();
+            }, 100);
+        };
+
+        function renderBatchStep1() {
+            const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
+            const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
+
+            const renderTile = (f) => {
+                const stats = getFlavorStats(f.id);
+                const icon = f.icon || DEFAULT_ICONS[f.type];
+                const closed = stats.total - stats.opened;
+                const badge = stats.total === 0
+                    ? '<div class="flavor-tile-badge out">Нет</div>'
+                    : (closed >= 1
+                        ? '<div class="flavor-tile-badge togo">С собой</div>'
+                        : '<div class="flavor-tile-badge cafe">В кафе</div>');
+                return `
+                    <div class="flavor-tile" onclick="batchSelectFlavor('${f.id}')">
+                        <div class="flavor-tile-icon">${icon}</div>
+                        <div class="flavor-tile-name">${f.name}</div>
+                        <div class="flavor-tile-counts">
+                            <span class="flavor-tile-count ${stats.total > 0 ? 'has-stock' : ''}">Всего: ${stats.total}</span>
+                            <span class="flavor-tile-opened">Вскрыто: ${stats.opened}</span>
+                        </div>
+                        ${badge}
+                    </div>
+                `;
+            };
+
+            document.getElementById('batchIcecreamGrid').innerHTML = icecream.length ? icecream.map(renderTile).join('') : '<div class="empty-section">Нет</div>';
+            document.getElementById('batchSorbetGrid').innerHTML = sorbet.length ? sorbet.map(renderTile).join('') : '<div class="empty-section">Нет</div>';
+        }
+
+        window.batchSelectFlavor = function(id) {
+            batchSelectedFlavorId = id;
+            batchCounters = { 1300: 0, 500: 0, 250: 0 };
+            renderBatchStep2();
+        };
+
+        function renderBatchStep2() {
+            const flavor = allFlavorsAll.find(f => f.id === batchSelectedFlavorId);
+            if (!flavor) return;
+
+            const icon = flavor.icon || DEFAULT_ICONS[flavor.type];
+            document.getElementById('batchModalSubtitle').textContent = `${icon} ${flavor.name} — укажите количество по каждой фасовке`;
+
+            const volumes = [1300, 500, 250];
+            document.getElementById('batchVolumeRows').innerHTML = volumes.map(v => `
+                <div class="volume-row">
+                    <div class="volume-row-info">
+                        <h4>${v} г</h4>
+                        <p>Новая поставка</p>
+                    </div>
+                    <div class="counter">
+                        <button class="counter-btn" onclick="batchDec(${v})">−</button>
+                        <input type="number" class="counter-value" id="batchCounter${v}" value="0" min="0" onchange="batchSetCounter(${v}, this.value)">
+                        <button class="counter-btn" onclick="batchInc(${v})">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('batchStep1').classList.add('hidden');
+            document.getElementById('batchStep2').classList.remove('hidden');
+        }
+
+        window.batchBackToStep1 = function() {
+            document.getElementById('batchStep1').classList.remove('hidden');
+            document.getElementById('batchStep2').classList.add('hidden');
+            batchSelectedFlavorId = null;
+        };
+
+        window.batchInc = function(v) {
+            batchCounters[v]++;
+            document.getElementById('batchCounter' + v).value = batchCounters[v];
+        };
+
+        window.batchDec = function(v) {
+            if (batchCounters[v] > 0) {
+                batchCounters[v]--;
+                document.getElementById('batchCounter' + v).value = batchCounters[v];
+            }
+        };
+
+        window.batchSetCounter = function(v, val) {
+            batchCounters[v] = Math.max(0, parseInt(val) || 0);
         };
 
         window.closeBatchModal = function() {
             document.getElementById('batchModal').classList.remove('active');
+            batchSelectedFlavorId = null;
         };
-
-        window.switchBatchMode = function(mode) {
-            batchMode = mode;
-            renderBatchModal();
-        };
-
-        function renderBatchModal() {
-            document.getElementById('batchTabAdd').classList.toggle('active', batchMode === 'add');
-            document.getElementById('batchTabRemove').classList.toggle('active', batchMode === 'remove');
-            document.getElementById('batchModalTitle').textContent =
-                batchMode === 'add' ? '📦 Поставка' : '💰 Продажа';
-
-            const btn = document.getElementById('batchSubmitBtn');
-            if (batchMode === 'add') {
-                btn.textContent = 'Подтвердить поставку';
-                btn.className = 'full-width large success';
-            } else {
-                btn.textContent = 'Подтвердить продажу';
-                btn.className = 'full-width large danger';
-            }
-
-            renderBatchRows();
-        }
-
-        window.addBatchRow = function() {
-            batchItems.push({
-                category: currentTab,
-                flavorId: '',
-                volume: 250,
-                quantity: 1
-            });
-            renderBatchRows();
-        };
-
-        window.removeBatchRow = function(index) {
-            batchItems.splice(index, 1);
-            renderBatchRows();
-        };
-
-        window.batchSetCategory = function(index, value) {
-            batchItems[index].category = value;
-            batchItems[index].flavorId = '';
-            renderBatchRows();
-        };
-
-        window.batchSetFlavor = function(index, value) {
-            batchItems[index].flavorId = value;
-            updateBatchTotal();
-        };
-
-        window.batchSetVolume = function(index, value) {
-            batchItems[index].volume = parseInt(value);
-        };
-
-        window.batchSetQuantity = function(index, value) {
-            batchItems[index].quantity = Math.max(1, parseInt(value) || 1);
-            updateBatchTotal();
-        };
-
-        window.startBatchCreateFlavor = function(index) {
-            batchCreatingFlavorIndex = index;
-            batchNewFlavorName = '';
-            renderBatchRows();
-        };
-
-        window.cancelBatchCreateFlavor = function() {
-            batchCreatingFlavorIndex = -1;
-            batchNewFlavorName = '';
-            renderBatchRows();
-        };
-
-        window.batchSetNewFlavorName = function(value) {
-            batchNewFlavorName = value;
-        };
-
-        window.submitBatchCreateFlavor = async function() {
-            const name = batchNewFlavorName.trim();
-            if (!name) {
-                showFlash('mainFlash', 'Введите название вкуса', 'error');
-                return;
-            }
-
-            const capitalizedName = capitalize(name);
-            const category = batchItems[batchCreatingFlavorIndex].category;
-
-            try {
-                const newFlavorRef = push(ref(db, 'flavors'));
-                await set(newFlavorRef, {
-                    name: capitalizedName,
-                    type: category,
-                    ingredients: [],
-                    createdBy: currentUser.uid,
-                    createdAt: new Date().toISOString()
-                });
-
-                batchItems[batchCreatingFlavorIndex].flavorId = newFlavorRef.key;
-                batchCreatingFlavorIndex = -1;
-                batchNewFlavorName = '';
-                
-                showFlash('mainFlash', `Вкус "${capitalizedName}" создан`, 'success');
-                logAction('create_flavor', `Создан вкус "${capitalizedName}" (${category}) через поставку/продажу`);
-                renderBatchRows();
-            } catch (error) {
-                console.error('Ошибка создания вкуса:', error);
-                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
-            }
-        };
-
-        function renderBatchRows() {
-            const container = document.getElementById('batchRows');
-
-            if (batchItems.length === 0) {
-                container.innerHTML = '<div class="loading">Добавьте хотя бы одну строку</div>';
-                updateBatchTotal();
-                return;
-            }
-
-            container.innerHTML = batchItems.map((item, i) => {
-                const flavors = allFlavorsAll.filter(f => f.type === item.category);
-                
-                let flavorCell = '';
-                if (batchCreatingFlavorIndex === i) {
-                    flavorCell = `
-                        <div class="batch-create-input">
-                            <input type="text" 
-                                   value="${batchNewFlavorName}" 
-                                   oninput="batchSetNewFlavorName(this.value)"
-                                   placeholder="Название вкуса"
-                                   onkeypress="if(event.key==='Enter') submitBatchCreateFlavor()">
-                            <button class="success small" onclick="submitBatchCreateFlavor()">✓</button>
-                            <button class="secondary small" onclick="cancelBatchCreateFlavor()">✕</button>
-                        </div>
-                    `;
-                } else {
-                    flavorCell = `
-                        <select onchange="batchSetFlavor(${i}, this.value)">
-                            <option value="">— выберите вкус —</option>
-                            ${flavors.map(f => `
-                                <option value="${f.id}" ${item.flavorId === f.id ? 'selected' : ''}>${f.name}</option>
-                            `).join('')}
-                        </select>
-                        <button class="secondary small" onclick="startBatchCreateFlavor(${i})" title="Создать новый вкус">+</button>
-                    `;
-                }
-
-                return `
-                    <div class="batch-row">
-                        <select onchange="batchSetCategory(${i}, this.value)">
-                            <option value="icecream" ${item.category === 'icecream' ? 'selected' : ''}>🍨 Мороженое</option>
-                            <option value="sorbet" ${item.category === 'sorbet' ? 'selected' : ''}>🍧 Сорбет</option>
-                        </select>
-                        <div style="display: flex; gap: 6px;">
-                            ${flavorCell}
-                        </div>
-                        <select onchange="batchSetVolume(${i}, this.value)">
-                            ${BATCH_VOLUMES.map(v => `
-                                <option value="${v}" ${item.volume === v ? 'selected' : ''}>${v} г</option>
-                            `).join('')}
-                        </select>
-                        <input type="number" min="1" value="${item.quantity}"
-                               oninput="batchSetQuantity(${i}, this.value)">
-                        <button class="small danger" onclick="removeBatchRow(${i})">✕</button>
-                    </div>
-                `;
-            }).join('');
-
-            updateBatchTotal();
-        }
-
-        function updateBatchTotal() {
-            const total = batchItems.reduce((sum, item) => sum + (item.quantity || 0), 0);
-            document.getElementById('batchTotal').textContent = total;
-        }
 
         window.submitBatch = async function() {
-            if (batchItems.length === 0) {
-                showFlash('mainFlash', 'Добавьте хотя бы одну строку', 'error');
-                return;
-            }
+            if (!batchSelectedFlavorId) return;
+            const flavor = allFlavorsAll.find(f => f.id === batchSelectedFlavorId);
+            const total = batchCounters[1300] + batchCounters[500] + batchCounters[250];
 
-            const invalid = batchItems.some(item => !item.flavorId);
-            if (invalid) {
-                showFlash('mainFlash', 'В каждой строке нужно выбрать вкус', 'error');
+            if (total === 0) {
+                showFlash('mainFlash', 'Укажите количество хотя бы для одной фасовки', 'error');
                 return;
             }
 
             try {
                 if (batchMode === 'add') {
-                    let created = 0;
-                    const details = [];
-                    for (const item of batchItems) {
-                        for (let q = 0; q < item.quantity; q++) {
+                    for (const [vol, qty] of Object.entries(batchCounters)) {
+                        for (let i = 0; i < qty; i++) {
                             const newCanRef = push(ref(db, 'cans'));
                             await set(newCanRef, {
-                                flavorId: item.flavorId,
-                                volume: item.volume,
+                                flavorId: batchSelectedFlavorId,
+                                volume: parseInt(vol),
                                 isOpened: false,
                                 createdBy: currentUser.uid,
                                 createdAt: new Date().toISOString()
                             });
-                            created++;
                         }
-                        const flavor = allFlavorsAll.find(f => f.id === item.flavorId);
-                        details.push(`${flavor ? flavor.name : '?'} ${item.volume}г × ${item.quantity}`);
                     }
-                    showFlash('mainFlash', `Поставка принята: добавлено ${created} банок`, 'success');
-                    logAction('batch_supply', `Поставка: добавлено ${created} банок (${details.join(', ')})`);
+                    const details = Object.entries(batchCounters).filter(([_, q]) => q > 0).map(([v, q]) => `${v}г × ${q}`).join(', ');
+                    logAction('batch_supply', `Поставка: ${flavor.name} — ${details}`);
+                    showFlash('mainFlash', `Поставка принята: ${total} банок "${flavor.name}"`, 'success');
 
-                } else {
-                    const cansSnapshot = await get(ref(db, 'cans'));
-                    const allCansData = cansSnapshot.val() || {};
-                    const cans = Object.entries(allCansData).map(([id, c]) => ({ id, ...c }));
-
-                    let removedTotal = 0;
-                    let missingTotal = 0;
+                } else if (batchMode === 'remove') {
+                    let removed = 0, missing = 0;
                     const details = [];
-
-                    for (const item of batchItems) {
-                        const flavorCans = cans
-                            .filter(c => c.flavorId === item.flavorId && c.volume === item.volume)
+                    for (const [vol, qty] of Object.entries(batchCounters)) {
+                        if (qty === 0) continue;
+                        const v = parseInt(vol);
+                        const available = allCans
+                            .filter(c => c.flavorId === batchSelectedFlavorId && c.volume === v)
                             .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-                        const toRemove = flavorCans.slice(0, item.quantity);
-                        missingTotal += item.quantity - toRemove.length;
-
+                        const toRemove = available.slice(0, qty);
+                        missing += qty - toRemove.length;
                         for (const can of toRemove) {
                             await remove(ref(db, 'cans/' + can.id));
-                            removedTotal++;
+                            removed++;
                         }
-                        const flavor = allFlavorsAll.find(f => f.id === item.flavorId);
-                        details.push(`${flavor ? flavor.name : '?'} ${item.volume}г × ${item.quantity}`);
+                        details.push(`${v}г × ${qty}`);
+                    }
+                    const detailStr = details.join(', ');
+                    if (missing > 0) {
+                        logAction('batch_sale', `Продажа: ${flavor.name} — ${detailStr}. Не хватило: ${missing}`);
+                        showFlash('mainFlash', `Продано ${removed}. Не хватило: ${missing}`, 'warning');
+                    } else {
+                        logAction('batch_sale', `Продажа: ${flavor.name} — ${detailStr}`);
+                        showFlash('mainFlash', `Продано ${removed} банок "${flavor.name}"`, 'success');
                     }
 
-                    if (missingTotal > 0) {
-                        showFlash('mainFlash',
-                            `Продано ${removedTotal} банок. Не хватило на складе: ${missingTotal} шт.`, 'warning');
-                    } else {
-                        showFlash('mainFlash', `Продажа проведена: ${removedTotal} банок`, 'success');
+                } else if (batchMode === 'writeoff') {
+                    let removed = 0, missing = 0;
+                    const details = [];
+                    for (const [vol, qty] of Object.entries(batchCounters)) {
+                        if (qty === 0) continue;
+                        const v = parseInt(vol);
+                        const available = allCans
+                            .filter(c => c.flavorId === batchSelectedFlavorId && c.volume === v)
+                            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                        const toRemove = available.slice(0, qty);
+                        missing += qty - toRemove.length;
+                        for (const can of toRemove) {
+                            await remove(ref(db, 'cans/' + can.id));
+                            removed++;
+                        }
+                        details.push(`${v}г × ${qty}`);
                     }
-                    logAction('batch_sale', `Продажа: ${removedTotal} банок (${details.join(', ')})${missingTotal > 0 ? `. Не хватило: ${missingTotal}` : ''}`);
+                    const detailStr = details.join(', ');
+                    if (missing > 0) {
+                        logAction('batch_writeoff', `Списание: ${flavor.name} — ${detailStr}. Не хватило: ${missing}`);
+                        showFlash('mainFlash', `Списано ${removed}. Не хватило: ${missing}`, 'warning');
+                    } else {
+                        logAction('batch_writeoff', `Списание: ${flavor.name} — ${detailStr}`);
+                        showFlash('mainFlash', `Списано ${removed} банок "${flavor.name}"`, 'success');
+                    }
                 }
 
                 closeBatchModal();
-                renderFlavors();
+                await refreshData();
             } catch (error) {
-                console.error('Ошибка batch-действия:', error);
+                console.error('Ошибка batch:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        // ==================== ДАННЫЕ ====================
+
+        async function refreshData() {
+            const [flavorsSnap, cansSnap] = await Promise.all([
+                get(ref(db, 'flavors')),
+                get(ref(db, 'cans'))
+            ]);
+            const flavorsData = flavorsSnap.val() || {};
+            allFlavorsAll = Object.entries(flavorsData).map(([id, data]) => ({ id, ...data }));
+            const cansData = cansSnap.val() || {};
+            allCans = Object.entries(cansData).map(([id, c]) => ({ id, ...c }));
+            renderMainGrid();
+        }
+
+        // Подписка на изменения
+        onValue(ref(db, 'flavors'), (snapshot) => {
+            const flavorsData = snapshot.val() || {};
+            allFlavorsAll = Object.entries(flavorsData).map(([id, data]) => ({ id, ...data }));
+            if (document.getElementById('availabilityView') && !document.getElementById('availabilityView').classList.contains('hidden')) {
+                renderMainGrid();
+            }
+        });
+
+        onValue(ref(db, 'cans'), (snapshot) => {
+            const cansData = snapshot.val() || {};
+            allCans = Object.entries(cansData).map(([id, c]) => ({ id, ...c }));
+            if (document.getElementById('availabilityView') && !document.getElementById('availabilityView').classList.contains('hidden')) {
+                renderMainGrid();
+            }
+        });
+
+        // ==================== УДАЛЕНИЕ ВКУСА ====================
+
+        window.deleteFlavor = async function() {
+            if (!isAdmin()) return;
+            if (!currentFlavorId) return;
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+            if (!confirm(`Удалить вкус "${flavor.name}" со всеми банками?`)) return;
+
+            try {
+                const cansSnap = await get(ref(db, 'cans'));
+                const allCansData = cansSnap.val() || {};
+                for (const [canId, can] of Object.entries(allCansData)) {
+                    if (can.flavorId === currentFlavorId) await remove(ref(db, 'cans/' + canId));
+                }
+                await remove(ref(db, 'flavors/' + currentFlavorId));
+                logAction('delete_flavor', `Удален вкус "${flavor.name}"`);
+                closeFlavorDetail();
+                showFlash('mainFlash', 'Вкус удалён', 'success');
+            } catch (error) {
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
             }
         };
@@ -2326,17 +1944,15 @@
         // ==================== ЭТИКЕТКИ ====================
 
         window.openLabelModal = function() {
-            if (!isAdmin()) return;
-            
-            const label = currentFlavorData.label || {};
-            
+            if (!isAdmin() || !currentFlavorId) return;
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+            const label = flavor?.label || {};
             document.getElementById('labelProductionDate').value = label.productionDate || '';
             document.getElementById('labelShelfLife').value = label.shelfLife || '';
             document.getElementById('labelStorageConditions').value = label.storageConditions || '';
             document.getElementById('labelNetWeight').value = label.netWeight || '';
             document.getElementById('labelTareWeight').value = label.tareWeight || '';
             document.getElementById('labelManufacturer').value = label.manufacturer || '';
-            
             document.getElementById('labelModal').classList.add('active');
         };
 
@@ -2345,8 +1961,7 @@
         };
 
         window.saveLabel = async function() {
-            if (!isAdmin()) return;
-            
+            if (!isAdmin() || !currentFlavorId) return;
             const labelData = {
                 productionDate: document.getElementById('labelProductionDate').value,
                 shelfLife: document.getElementById('labelShelfLife').value,
@@ -2355,67 +1970,45 @@
                 tareWeight: document.getElementById('labelTareWeight').value,
                 manufacturer: document.getElementById('labelManufacturer').value
             };
-            
             try {
                 await update(ref(db, 'flavors/' + currentFlavorId), { label: labelData });
+                logAction('save_label', `Сохранена этикетка для вкуса`);
                 showFlash('mainFlash', 'Этикетка сохранена', 'success');
-                logAction('save_label', `Сохранена этикетка для вкуса "${currentFlavorData.name}"`);
                 closeLabelModal();
                 showLabelPreview();
             } catch (error) {
-                console.error('Ошибка сохранения этикетки:', error);
                 showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
             }
         };
 
         window.showLabelPreview = function() {
-            const label = currentFlavorData.label || {};
-            const ingredients = currentFlavorData.ingredients || [];
-            const typeName = currentFlavorData.type === 'sorbet' ? 'Сорбет' : 'Мороженое';
+            const flavor = allFlavorsAll.find(f => f.id === currentFlavorId);
+            if (!flavor) return;
+            const label = flavor.label || {};
+            const ingredients = flavor.ingredients || [];
+            const typeName = flavor.type === 'sorbet' ? 'Сорбет' : 'Мороженое';
+            const productionDate = label.productionDate ? new Date(label.productionDate).toLocaleDateString('ru-RU') : 'Не указана';
 
-            const productionDate = label.productionDate 
-                ? new Date(label.productionDate).toLocaleDateString('ru-RU') 
-                : 'Не указана';
-            
-            const html = `
+            document.getElementById('labelPreviewContent').innerHTML = `
                 <div class="label-header">
-                    <div class="label-title">${typeName}<br>${currentFlavorData.name}</div>
+                    <div class="label-title">${typeName}<br>${flavor.name}</div>
                     <div class="label-production-date">
                         <div class="label-production-date-label">Дата пр-ва:</div>
                         <div class="label-production-date-value">${productionDate}</div>
                     </div>
                 </div>
-                
-                <div class="label-ingredients">
-                    <span class="label-ingredients-label">Состав:</span> ${ingredients.join(', ')}.
-                </div>
-                
-                <div class="label-storage">
-                    Срок годности ${label.shelfLife || 'не указан'} при соблюдении условий хранения.
-                </div>
-                <div class="label-storage">
-                    Хранить ${label.storageConditions || 'в соответствии с требованиями'}.
-                </div>
-                
+                <div class="label-ingredients"><span class="label-ingredients-label">Состав:</span> ${ingredients.join(', ') || 'не указан'}.</div>
+                <div class="label-storage">Срок годности ${label.shelfLife || 'не указан'} при соблюдении условий хранения.</div>
+                <div class="label-storage">Хранить ${label.storageConditions || 'в соответствии с требованиями'}.</div>
                 <div class="label-bottom">
                     <div class="label-manufacturer">${label.manufacturer || ''}</div>
-                    <div style="text-align: right;">
-                        <div class="label-eac">EAC</div>
-                    </div>
+                    <div style="text-align: right;"><div class="label-eac">EAC</div></div>
                     <div class="label-weights">
-                        <div class="label-weight-item">
-                            <div class="label-weight-label">Масса нетто:</div>
-                            <div class="label-weight-value">${label.netWeight || '0'} кг.</div>
-                        </div>
-                        <div class="label-weight-item">
-                            <div class="label-weight-label">Масса тары:</div>
-                            <div class="label-weight-value">${label.tareWeight || '0'} кг.</div>
-                        </div>
+                        <div class="label-weight-item"><div class="label-weight-label">Масса нетто:</div><div class="label-weight-value">${label.netWeight || '0'} кг.</div></div>
+                        <div class="label-weight-item"><div class="label-weight-label">Масса тары:</div><div class="label-weight-value">${label.tareWeight || '0'} кг.</div></div>
                     </div>
                 </div>
             `;
-            
-            document.getElementById('labelPreviewContent').innerHTML = html;
             document.getElementById('labelPreviewModal').classList.add('active');
         };
 
@@ -2423,89 +2016,98 @@
             document.getElementById('labelPreviewModal').classList.remove('active');
         };
 
-        window.printLabel = function() {
-            window.print();
+        window.printLabel = function() { window.print(); };
+
+        // ==================== ПЕЧАТЬ МЕНЮ ====================
+
+        function renderMenuPreview() {
+            const container = document.getElementById('menuPreview');
+            const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
+            const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
+
+            const renderSection = (title, items) => {
+                if (items.length === 0) return '';
+                return `
+                    <h3 style="margin: 16px 0 12px; font-size: 18px;">${title}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;">
+                        ${items.map(f => {
+                            const icon = f.icon || DEFAULT_ICONS[f.type];
+                            const stats = getFlavorStats(f.id);
+                            return `
+                                <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; text-align: center;">
+                                    <div style="font-size: 28px;">${icon}</div>
+                                    <div style="font-size: 13px; font-weight: 500; margin-top: 4px;">${f.name}</div>
+                                    ${stats.total > 0 ? `<div style="font-size: 11px; color: #666;">В наличии</div>` : `<div style="font-size: 11px; color: #999;">Нет в наличии</div>`}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                <h2 style="text-align: center; margin-bottom: 20px;">Меню мороженого</h2>
+                ${renderSection('🍦 Мороженое', icecream)}
+                ${renderSection('🍧 Сорбетты', sorbet)}
+            `;
+        }
+
+        window.printMenu = function() {
+            const content = document.getElementById('menuPreview').innerHTML;
+            const w = window.open('', '_blank');
+            w.document.write(`
+                <html><head><title>Меню</title>
+                <style>body{font-family: Arial, sans-serif; padding: 20px;} h2{text-align:center;} h3{margin-top:20px;} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;} .item{border:1px solid #ddd;border-radius:8px;padding:12px;text-align:center;}</style>
+                </head><body>${content}</body></html>
+            `);
+            w.document.close();
+            w.print();
         };
 
         // ==================== ЛОГИ ====================
 
         window.renderLogs = async function() {
             const container = document.getElementById('logsList');
-            
-            if (!isAdmin()) {
-                container.innerHTML = '<div class="log-error">⛔ Доступ запрещён. Только для администраторов.</div>';
-                return;
-            }
-
             const filterUser = document.getElementById('logFilterUser').value;
             const filterAction = document.getElementById('logFilterAction').value;
 
-            console.log('renderLogs вызван, isAdmin:', isAdmin());
-            console.log('filterUser:', filterUser, 'filterAction:', filterAction);
-
             try {
                 const snapshot = await get(ref(db, 'logs'));
-                console.log('snapshot получен, exists:', snapshot.exists());
-                
                 const logsData = snapshot.val() || {};
-                console.log('logsData:', logsData);
-                
                 let logs = Object.entries(logsData)
                     .map(([id, data]) => ({ id, ...data }))
                     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                
-                console.log('Всего логов:', logs.length);
-                
-                if (filterUser) {
-                    logs = logs.filter(l => l.userId === filterUser);
-                }
-                
-                if (filterAction) {
-                    logs = logs.filter(l => l.action === filterAction);
-                }
-                
-                console.log('После фильтрации:', logs.length);
-                
+
+                if (filterUser) logs = logs.filter(l => l.userId === filterUser);
+                if (filterAction) logs = logs.filter(l => l.action === filterAction);
+
                 if (logs.length === 0) {
                     container.innerHTML = '<div class="loading">Логи не найдены</div>';
                     return;
                 }
-                
+
                 const actionLabels = {
-                    'login': '🔑 Вход в систему',
-                    'logout': '🚪 Выход из системы',
-                    'add_cans': '➕ Добавление банок',
-                    'open_cans': '🔓 Вскрытие банок',
-                    'remove_cans': '➖ Удаление банок',
-                    'create_flavor': '✨ Создание вкуса',
-                    'delete_flavor': '🗑️ Удаление вкуса',
-                    'add_ingredient': '📝 Добавление ингредиента',
-                    'remove_ingredient': '❌ Удаление ингредиента',
-                    'save_label': '🏷️ Сохранение этикетки',
-                    'batch_supply': '📦 Поставка',
-                    'batch_sale': '💰 Продажа',
-                    'toggle_can': '🔄 Вскрытие/закрытие банки',
-                    'delete_can': '🗑️ Удаление банки',
-                    'add_can': '➕ Добавление банки',
-                    'create_user': '👤 Создание пользователя',
-                    'delete_user': '🗑️ Удаление пользователя'
+                    'login': '🔑 Вход', 'logout': '🚪 Выход',
+                    'batch_supply': '📦 Поставка', 'batch_sale': '💰 Продажа', 'batch_writeoff': '🗑️ Списание',
+                    'open_can': '🔓 Открытие банки',
+                    'create_flavor': '✨ Создание вкуса', 'delete_flavor': '🗑️ Удаление вкуса',
+                    'add_ingredient': '📝 Ингредиент добавлен', 'remove_ingredient': '❌ Ингредиент удалён',
+                    'save_label': '🏷️ Этикетка сохранена',
+                    'create_user': '👤 Пользователь создан', 'delete_user': '🗑️ Пользователь удалён'
                 };
-                
-                container.innerHTML = logs.map(log => {
+
+                container.innerHTML = logs.slice(0, 200).map(log => {
                     const date = log.timestamp ? new Date(log.timestamp).toLocaleString('ru-RU') : '—';
                     return `
                         <div class="log-item">
                             <div class="log-action">${actionLabels[log.action] || log.action}</div>
                             <div class="log-details">${log.details || ''}</div>
-                            <div class="log-meta">
-                                ${log.userEmail || '—'} • ${date}
-                            </div>
+                            <div class="log-meta">${log.userName || log.userEmail || '—'} • ${date}</div>
                         </div>
                     `;
                 }).join('');
             } catch (error) {
-                console.error('Ошибка загрузки логов:', error);
-                container.innerHTML = `<div class="log-error">❌ Ошибка загрузки логов: ${error.message}<br><br>Проверьте правила безопасности Firebase Realtime Database.</div>`;
+                container.innerHTML = `<div class="flash error">Ошибка: ${error.message}</div>`;
             }
         };
 
@@ -2514,101 +2116,127 @@
                 const snapshot = await get(ref(db, 'users'));
                 const usersData = snapshot.val() || {};
                 const users = Object.entries(usersData).map(([uid, data]) => ({ uid, ...data }));
-                
                 const select = document.getElementById('logFilterUser');
                 select.innerHTML = '<option value="">Все пользователи</option>';
-                
                 users.forEach(u => {
-                    select.innerHTML += `<option value="${u.uid}">${u.email}</option>`;
+                    select.innerHTML += `<option value="${u.uid}">${u.name || u.email}</option>`;
                 });
             } catch (error) {
-                console.error('Ошибка загрузки пользователей для фильтра:', error);
+                console.error('Ошибка загрузки пользователей:', error);
             }
         };
 
-        window.showAdmin = function() {
-            document.getElementById('flavorListView').classList.add('hidden');
-            document.getElementById('adminView').classList.remove('hidden');
-            renderUsers();
-            loadLogUsers();
-            renderLogs();
-            cleanupOldLogs();
-        };
+        // ==================== АДМИНКА: ПОЛЬЗОВАТЕЛИ ====================
 
         function renderUsers() {
             onValue(ref(db, 'users'), (snapshot) => {
                 const usersData = snapshot.val() || {};
                 const users = Object.entries(usersData).map(([uid, data]) => ({ uid, ...data }));
-                
-                const tbody = document.getElementById('userTableBody');
-                tbody.innerHTML = users.map(u => `
+                document.getElementById('userTableBody').innerHTML = users.map(u => `
                     <tr>
-                        <td style="padding: 12px; border-bottom: 1px solid var(--border);">${u.email}</td>
-                        <td style="padding: 12px; border-bottom: 1px solid var(--border);">${u.role}</td>
-                        <td style="padding: 12px; border-bottom: 1px solid var(--border);">
-                            ${u.uid !== currentUser.uid 
-                                ? `<button class="small danger" onclick="deleteUser('${u.uid}')">Удалить</button>`
-                                : '<em style="color: var(--text-secondary);">это вы</em>'}
-                        </td>
+                        <td>${u.name || '—'}</td>
+                        <td>${u.email}</td>
+                        <td>${u.role}</td>
+                        <td>${u.uid !== currentUser.uid ? `<button class="action-btn danger" style="padding: 6px 12px; font-size: 12px; margin: 0;" onclick="deleteUser('${u.uid}')">Удалить</button>` : '<em style="color: var(--text-secondary);">вы</em>'}</td>
                     </tr>
                 `).join('');
             });
         }
 
         window.addUser = async function() {
+            const name = document.getElementById('newName').value.trim();
             const email = document.getElementById('newEmail').value.trim();
             const password = document.getElementById('newPassword').value;
             const role = document.getElementById('newRole').value;
-            
-            if (!email || !password) {
-                alert('Заполните все поля');
-                return;
-            }
-            
-            if (!isAdmin()) {
-                alert('Только администратор может добавлять пользователей');
-                return;
-            }
-            
+
+            if (!name || !email || !password) { alert('Заполните все поля'); return; }
+            if (!isAdmin()) { alert('Только админ'); return; }
+
             try {
-                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-                const uid = userCredential.user.uid;
-                
-                await set(ref(db, 'users/' + uid), {
-                    email: email,
-                    role: role,
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await set(ref(db, 'users/' + cred.user.uid), {
+                    name, email, role,
                     createdAt: new Date().toISOString()
                 });
-                
+                document.getElementById('newName').value = '';
                 document.getElementById('newEmail').value = '';
                 document.getElementById('newPassword').value = '';
                 alert('Пользователь создан');
-                logAction('create_user', `Создан пользователь ${email} с ролью ${role}`);
+                logAction('create_user', `Создан ${name} (${email}), роль: ${role}`);
             } catch (error) {
-                console.error('Ошибка создания пользователя:', error);
-                let message = 'Ошибка: ' + error.message;
-                if (error.code === 'auth/email-already-in-use') {
-                    message = 'Этот email уже используется';
-                } else if (error.code === 'auth/weak-password') {
-                    message = 'Пароль слишком слабый (минимум 6 символов)';
-                }
-                alert(message);
+                let msg = error.message;
+                if (error.code === 'auth/email-already-in-use') msg = 'Email уже используется';
+                else if (error.code === 'auth/weak-password') msg = 'Пароль мин. 6 символов';
+                alert(msg);
             }
         };
 
         window.deleteUser = async function(uid) {
             if (!confirm('Удалить пользователя?')) return;
             try {
-                const userRef = ref(db, 'users/' + uid);
-                const snapshot = await get(userRef);
-                const userData = snapshot.val();
-                await remove(userRef);
-                logAction('delete_user', `Удален пользователь ${userData.email} (роль: ${userData.role})`);
+                const snap = await get(ref(db, 'users/' + uid));
+                const u = snap.val();
+                await remove(ref(db, 'users/' + uid));
+                logAction('delete_user', `Удалён ${u.name || u.email}`);
             } catch (error) {
-                console.error('Ошибка удаления пользователя:', error);
                 alert('Ошибка: ' + error.message);
             }
         };
+
+        // ==================== ДОБАВЛЕНИЕ ВКУСА ====================
+
+        window.openAddFlavorModal = function() {
+            document.getElementById('newFlavorName').value = '';
+            document.getElementById('newFlavorType').value = 'icecream';
+            document.getElementById('newFlavorIcon').value = '';
+            document.getElementById('newFlavorIngredients').value = '';
+            document.getElementById('addFlavorModal').classList.add('active');
+            setTimeout(() => document.getElementById('newFlavorName').focus(), 100);
+        };
+
+        window.closeAddFlavorModal = function() {
+            document.getElementById('addFlavorModal').classList.remove('active');
+        };
+
+        window.submitAddFlavor = async function() {
+            const name = document.getElementById('newFlavorName').value.trim();
+            const type = document.getElementById('newFlavorType').value;
+            const icon = document.getElementById('newFlavorIcon').value.trim() || DEFAULT_ICONS[type];
+            const ingredientsStr = document.getElementById('newFlavorIngredients').value.trim();
+            
+            if (!name) {
+                showFlash('mainFlash', 'Введите название вкуса', 'error');
+                return;
+            }
+            
+            const ingredients = ingredientsStr ? ingredientsStr.split(',').map(s => s.trim()).filter(s => s) : [];
+            
+            try {
+                const newFlavorRef = push(ref(db, 'flavors'));
+                await set(newFlavorRef, {
+                    name,
+                    type,
+                    icon,
+                    ingredients,
+                    createdBy: currentUser.uid,
+                    createdAt: new Date().toISOString()
+                });
+                
+                logAction('create_flavor', `Создан вкус "${name}" (${type === 'icecream' ? 'Мороженое' : 'Сорбет'})`);
+                showFlash('mainFlash', `Вкус "${name}" создан`, 'success');
+                closeAddFlavorModal();
+                
+                // Если модалка поставки открыта - обновить список
+                if (document.getElementById('batchModal').classList.contains('active')) {
+                    renderBatchStep1();
+                }
+            } catch (error) {
+                console.error('Ошибка создания вкуса:', error);
+                showFlash('mainFlash', 'Ошибка: ' + error.message, 'error');
+            }
+        };
+
+        // ==================== УТИЛИТЫ ====================
 
         function showFlash(elementId, message, type) {
             const el = document.getElementById(elementId);
@@ -2616,35 +2244,28 @@
             setTimeout(() => { el.innerHTML = ''; }, 3000);
         }
 
-        document.getElementById('flavorModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
+        // Закрытие модалок по клику на фон
+        ['flavorDetailModal', 'batchModal', 'openCanModal', 'labelModal', 'labelPreviewModal', 'passwordModal', 'addFlavorModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', function(e) {
+                if (e.target === this) {
+                    if (id === 'flavorDetailModal') closeFlavorDetail();
+                    else if (id === 'batchModal') closeBatchModal();
+                    else if (id === 'openCanModal') closeOpenCanModal();
+                    else if (id === 'labelModal') closeLabelModal();
+                    else if (id === 'labelPreviewModal') closeLabelPreview();
+                    else if (id === 'passwordModal') closePasswordModal();
+                    else if (id === 'addFlavorModal') closeAddFlavorModal();
+                }
+            });
         });
 
-        document.getElementById('actionModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeActionModal();
-            }
+        // Enter для быстрого создания вкуса
+        document.getElementById('newFlavorName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') submitAddFlavor();
         });
 
-        document.getElementById('batchModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeBatchModal();
-            }
-        });
-
-        document.getElementById('labelModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeLabelModal();
-            }
-        });
-
-        document.getElementById('labelPreviewModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeLabelPreview();
-            }
-        });
+        // Начальная загрузка
+        loadUserTiles();
     </script>
 </body>
 </html>

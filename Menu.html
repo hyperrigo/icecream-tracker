@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF6EC">
+<title>Витрина — меню мороженого</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+        --cream: #FFF6EC;
+        --cream-deep: #F7E8D8;
+        --surface: #FFFFFF;
+        --choco: #33221A;
+        --choco-soft: #6E584C;
+        --line: #EBD9C6;
+        --strawberry: #F2568C;
+        --strawberry-deep: #D6437E;
+        --strawberry-dark: #B03A6E;
+        --pistachio: #6FA854;
+        --pistachio-deep: #4C8038;
+        --caramel: #E9A13B;
+        --caramel-deep: #B97717;
+        --blueberry: #4C6FE0;
+        --vanilla: #FFE9C7;
+        --success: #3E8E5A;
+        --warning: #C77E1F;
+        --danger: #D64545;
+        --shadow: 0 6px 24px rgba(80, 45, 20, 0.08);
+        --shadow-lift: 0 14px 34px rgba(80, 45, 20, 0.16);
+        --display: 'Unbounded', 'Manrope', system-ui, sans-serif;
+        --body: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: var(--body);
+        background: var(--cream);
+        color: var(--choco);
+        line-height: 1.5;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* многослойный фон:.mesh-градиенты */
+    body::before {
+        content: '';
+        position: fixed; inset: 0; z-index: 0;
+        background:
+            radial-gradient(52rem 30rem at 8% -6%, rgba(242, 86, 140, 0.14), transparent 60%),
+            radial-gradient(46rem 28rem at 96% 12%, rgba(111, 168, 84, 0.16), transparent 62%),
+            radial-gradient(40rem 26rem at 50% 108%, rgba(233, 161, 59, 0.16), transparent 60%),
+            radial-gradient(30rem 20rem at 82% 78%, rgba(76, 111, 224, 0.08), transparent 60%);
+        pointer-events: none;
+    }
+
+    /* зерно */
+    body::after {
+        content: '';
+        position: fixed; inset: 0; z-index: 40;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+        opacity: 0.05;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+    }
+
+    /* дрейфующая посыпка */
+    .sprinkles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .sprinkle {
+        position: absolute; top: -6vh;
+        width: 9px; height: 16px; border-radius: 6px;
+        opacity: 0.4;
+        animation: drift linear infinite;
+    }
+    .sprinkle.round { width: 10px; height: 10px; border-radius: 50%; }
+    @keyframes drift {
+        0%   { transform: translate3d(0, -6vh, 0) rotate(0deg); }
+        100% { transform: translate3d(6vw, 112vh, 0) rotate(300deg); }
+    }
+
+    /* свой скроллбар */
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: var(--cream-deep); }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--strawberry), var(--strawberry-dark));
+        border-radius: 8px; border: 3px solid var(--cream-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--strawberry-deep); }
+    * { scrollbar-width: thin; scrollbar-color: var(--strawberry-deep) var(--cream-deep); }
+
+    /* ===== верхняя панель ===== */
+    .topbar {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+        height: 64px;
+        display: flex; align-items: center; gap: 18px;
+        padding: 0 clamp(14px, 4vw, 36px);
+        background: rgba(255, 246, 236, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+    }
+    .brand {
+        font-family: var(--display);
+        font-weight: 800; font-size: 17px;
+        display: flex; align-items: center; gap: 9px;
+        color: var(--choco); text-decoration: none;
+        letter-spacing: 0.2px;
+    }
+    .brand span { font-size: 22px; }
+    .topnav { display: flex; gap: 4px; margin-left: 8px; }
+    .topnav a {
+        font-size: 13px; font-weight: 700;
+        color: var(--choco-soft); text-decoration: none;
+        padding: 8px 13px; border-radius: 999px;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+    }
+    .topnav a:hover { color: var(--strawberry-dark); background: rgba(242, 86, 140, 0.09); }
+    .topnav a.active {
+        color: var(--strawberry-dark);
+        background: rgba(242, 86, 140, 0.12);
+        border-color: rgba(214, 67, 126, 0.35);
+    }
+    .topnav a.hidden { display: none; }
+    .status {
+        margin-left: auto;
+        display: flex; align-items: center; gap: 8px;
+        font-size: 12px; font-weight: 700; color: var(--choco-soft);
+        white-space: nowrap;
+    }
+    .dot {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 0 rgba(62, 142, 90, 0.5);
+        animation: pulse 2s infinite;
+    }
+    .dot.off { background: var(--caramel-deep); animation: none; box-shadow: none; }
+    @keyframes pulse {
+        0%   { box-shadow: 0 0 0 0 rgba(62, 142, 90, 0.45); }
+        70%  { box-shadow: 0 0 0 9px rgba(62, 142, 90, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(62, 142, 90, 0); }
+    }
+
+    .page { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 88px clamp(14px, 4vw, 32px) 70px; }
+
+    /* ===== hero с «потёками» ===== */
+    .hero {
+        position: relative;
+        border-radius: 30px 30px 0 0;
+        background: linear-gradient(180deg, #F76A9C 0%, var(--strawberry-deep) 78%, var(--strawberry-deep) 100%);
+        color: var(--cream);
+        padding: clamp(28px, 5vw, 54px) clamp(22px, 5vw, 56px) clamp(30px, 4vw, 46px);
+        display: flex; align-items: center; gap: 28px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+    .hero::before {
+        content: '';
+        position: absolute; inset: 0;
+        background:
+            radial-gradient(26rem 16rem at 88% 0%, rgba(255, 233, 199, 0.35), transparent 60%),
+            radial-gradient(20rem 14rem at 0% 100%, rgba(176, 58, 110, 0.55), transparent 65%);
+        pointer-events: none;
+    }
+    .hero-copy { position: relative; flex: 1; min-width: 0; }
+    .hero-kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+        background: rgba(255, 246, 236, 0.16);
+        border: 1px solid rgba(255, 246, 236, 0.4);
+        padding: 6px 13px; border-radius: 999px;
+        margin-bottom: 16px;
+    }
+    .hero h1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(28px, 5.4vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px;
+        text-wrap: balance;
+    }
+    .hero p { font-size: clamp(13px, 1.6vw, 16px); font-weight: 600; color: rgba(255, 246, 236, 0.9); max-width: 46ch; }
+    .hero-cone { position: relative; flex: 0 0 auto; width: clamp(110px, 18vw, 200px); animation: bob 5.5s ease-in-out infinite; filter: drop-shadow(0 16px 22px rgba(90, 20, 50, 0.35)); }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+    .drip { display: block; width: 100%; height: auto; margin-top: -1px; filter: drop-shadow(0 10px 14px rgba(80, 45, 20, 0.10)); }
+
+    /* ===== секции ===== */
+    .section { margin-top: clamp(34px, 5vw, 54px); scroll-margin-top: 84px; }
+    .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .section-head h2 {
+        font-family: var(--display);
+        font-size: clamp(19px, 2.6vw, 26px);
+        font-weight: 700; letter-spacing: -0.3px;
+        display: flex; align-items: center; gap: 10px;
+    }
+    .section-head .rule { flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--strawberry), var(--caramel), var(--pistachio), transparent); opacity: 0.55; }
+    .section-head .count { font-size: 12px; font-weight: 800; color: var(--choco-soft); background: var(--cream-deep); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 16px; }
+
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 20px 14px 16px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s;
+        animation: rise 0.45s ease both;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: rgba(214, 67, 126, 0.35); }
+    .card:hover .card-icon { transform: rotate(-8deg) scale(1.08); }
+    .card-icon {
+        width: 64px; height: 64px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 32px; line-height: 1;
+        transition: transform 0.25s ease;
+        border: 1px solid rgba(51, 34, 26, 0.06);
+    }
+    .card-name { font-size: 15px; font-weight: 800; line-height: 1.28; min-height: 38px; display: flex; align-items: center; justify-content: center; }
+    .card-vols { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 24px; }
+    .vol {
+        font-size: 11px; font-weight: 800; letter-spacing: 0.3px;
+        color: var(--pistachio-deep);
+        background: rgba(111, 168, 84, 0.14);
+        border: 1px solid rgba(76, 128, 56, 0.3);
+        padding: 3px 9px; border-radius: 999px;
+    }
+    .badge {
+        margin-top: auto;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.2px;
+        padding: 6px 13px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 6px;
+    }
+    .badge.togo { color: var(--success); background: rgba(62, 142, 90, 0.12); border: 1px solid rgba(62, 142, 90, 0.35); }
+    .badge.cafe { color: var(--warning); background: rgba(199, 126, 31, 0.12); border: 1px solid rgba(199, 126, 31, 0.38); }
+
+    /* ===== состояния ===== */
+    .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 16px; margin-top: 40px; }
+    .skel { height: 190px; border-radius: 20px; background: linear-gradient(100deg, var(--cream-deep) 40%, #fff 50%, var(--cream-deep) 60%); background-size: 220% 100%; animation: shimmer 1.3s linear infinite; border: 1px solid var(--line); }
+    @keyframes shimmer { to { background-position: -120% 0; } }
+
+    .state-panel {
+        margin-top: 44px; text-align: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        padding: 48px 24px; box-shadow: var(--shadow);
+    }
+    .state-panel svg { width: 110px; height: auto; margin-bottom: 14px; }
+    .state-panel h3 { font-family: var(--display); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .state-panel p { font-size: 14px; color: var(--choco-soft); font-weight: 600; }
+    .retry {
+        margin-top: 18px; cursor: pointer;
+        font-family: var(--body); font-size: 14px; font-weight: 800;
+        color: var(--cream); background: linear-gradient(135deg, var(--strawberry), var(--strawberry-dark));
+        border: none; border-radius: 999px; padding: 12px 26px;
+        box-shadow: 0 8px 18px rgba(214, 67, 126, 0.35);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .retry:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(214, 67, 126, 0.45); }
+
+    /* ===== подвал ===== */
+    .footer { margin-top: clamp(40px, 6vw, 64px); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .legend .badge { margin: 0; }
+    .footer small { font-size: 12px; font-weight: 600; color: var(--choco-soft); }
+
+    @media (max-width: 640px) {
+        .topnav { display: none; }
+        .hero { flex-direction: column-reverse; text-align: center; gap: 10px; }
+        .hero p { margin: 0 auto; }
+        .hero-cone { width: 120px; }
+        .grid, .skeleton-grid { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 11px; }
+        .card { padding: 16px 10px 14px; }
+        .card-icon { width: 54px; height: 54px; font-size: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        html { scroll-behavior: auto; }
+    }
+</style>
+</head>
+<body>
+
+<div class="sprinkles" aria-hidden="true">
+    <span class="sprinkle"       style="left:6%;  background:#F2568C; animation-duration:19s; animation-delay:-3s;"></span>
+    <span class="sprinkle round" style="left:14%; background:#6FA854; animation-duration:23s; animation-delay:-11s;"></span>
+    <span class="sprinkle"       style="left:24%; background:#E9A13B; animation-duration:17s; animation-delay:-7s; transform:rotate(40deg);"></span>
+    <span class="sprinkle round" style="left:33%; background:#4C6FE0; animation-duration:26s; animation-delay:-16s;"></span>
+    <span class="sprinkle"       style="left:43%; background:#D6437E; animation-duration:21s; animation-delay:-2s;"></span>
+    <span class="sprinkle round" style="left:52%; background:#FFE9C7; animation-duration:24s; animation-delay:-13s;"></span>
+    <span class="sprinkle"       style="left:61%; background:#6FA854; animation-duration:18s; animation-delay:-9s;"></span>
+    <span class="sprinkle round" style="left:70%; background:#F2568C; animation-duration:25s; animation-delay:-5s;"></span>
+    <span class="sprinkle"       style="left:79%; background:#4C6FE0; animation-duration:20s; animation-delay:-14s;"></span>
+    <span class="sprinkle round" style="left:87%; background:#E9A13B; animation-duration:22s; animation-delay:-1s;"></span>
+    <span class="sprinkle"       style="left:94%; background:#D6437E; animation-duration:16s; animation-delay:-10s;"></span>
+</div>
+
+<header class="topbar">
+    <a class="brand" href="#top"><span>🍦</span>Витрина</a>
+    <nav class="topnav">
+        <a href="#icecream" id="navIcecream">Мороженое</a>
+        <a href="#sorbet" id="navSorbet">Сорбетты</a>
+    </nav>
+    <div class="status"><span class="dot" id="liveDot"></span><span id="statusText">подключаемся…</span></div>
+</header>
+
+<main class="page" id="top">
+
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="hero-kicker">✦ свежая партия каждый день</div>
+            <h1>Меню мороженого</h1>
+            <p>Только то, что есть в витрине прямо сейчас. Зелёная пометка — можно взять с собой, янтарная — подаём только в кафе.</p>
+        </div>
+        <svg class="hero-cone" viewBox="0 0 200 260" aria-hidden="true">
+            <defs>
+                <linearGradient id="coneG" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#E9A13B"/><stop offset="1" stop-color="#B97717"/>
+                </linearGradient>
+                <linearGradient id="scoopP" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#9CCB7E"/><stop offset="1" stop-color="#6FA854"/>
+                </linearGradient>
+                <linearGradient id="scoopV" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF6EC"/><stop offset="1" stop-color="#FFE9C7"/>
+                </linearGradient>
+                <linearGradient id="scoopS" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FF8FB4"/><stop offset="1" stop-color="#F2568C"/>
+                </linearGradient>
+            </defs>
+            <path d="M60 150 L100 250 L140 150 Z" fill="url(#coneG)"/>
+            <g stroke="#8A5A10" stroke-width="2" opacity="0.5">
+                <path d="M70 165 L128 165 M78 185 L122 185 M86 205 L114 205 M94 225 L106 225"/>
+                <path d="M75 152 L112 236 M100 150 L124 208 M125 152 L96 220"/>
+            </g>
+            <circle cx="72" cy="128" r="34" fill="url(#scoopP)"/>
+            <circle cx="128" cy="128" r="34" fill="url(#scoopV)"/>
+            <circle cx="100" cy="92" r="38" fill="url(#scoopS)"/>
+            <path d="M64 118 q6 16 14 4 M96 128 q6 18 14 4 M126 116 q6 14 14 2" stroke="#B03A6E" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="100" cy="50" r="9" fill="#D64545"/>
+            <path d="M100 42 q4 -12 14 -16" stroke="#4C8038" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <g fill="#FFF6EC" opacity="0.85">
+                <rect x="84" y="76" width="4" height="9" rx="2" transform="rotate(24 86 80)"/>
+                <rect x="110" y="86" width="4" height="9" rx="2" transform="rotate(-30 112 90)"/>
+                <rect x="96" y="102" width="4" height="9" rx="2" transform="rotate(60 98 106)"/>
+            </g>
+        </svg>
+    </section>
+    <svg class="drip" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#D6437E">
+            <rect x="0" y="0" width="1440" height="26"/>
+            <circle cx="70" cy="26" r="16"/><ellipse cx="180" cy="26" rx="13" ry="34"/>
+            <circle cx="300" cy="26" r="12"/><ellipse cx="420" cy="26" rx="15" ry="46"/>
+            <circle cx="540" cy="26" r="18"/><circle cx="660" cy="26" r="11"/>
+            <ellipse cx="780" cy="26" rx="14" ry="38"/><circle cx="900" cy="26" r="16"/>
+            <ellipse cx="1020" cy="26" rx="12" ry="28"/><circle cx="1140" cy="26" r="19"/>
+            <ellipse cx="1260" cy="26" rx="14" ry="44"/><circle cx="1380" cy="26" r="13"/>
+        </g>
+    </svg>
+
+    <div id="content">
+        <div class="skeleton-grid" aria-label="Загрузка меню">
+            <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+            <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        </div>
+    </div>
+
+    <footer class="footer" id="footer" style="display:none;">
+        <div class="legend">
+            <span class="badge togo">🛍 Можно с собой</span>
+            <span class="badge cafe">☕ Только в кафе</span>
+        </div>
+        <small>Витрина обновляется автоматически · <span id="updatedAt">—</span></small>
+    </footer>
+</main>
+
+<noscript><div class="state-panel"><h3>Нужен JavaScript</h3><p>Включите JavaScript, чтобы увидеть актуальное меню.</p></div></noscript>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCEDrJKIkzJlV1_Cegt2e-2gqnK4pnKzdc",
+        authDomain: "icecream-tracker-7541f.firebaseapp.com",
+        databaseURL: "https://icecream-tracker-7541f-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "icecream-tracker-7541f",
+        storageBucket: "icecream-tracker-7541f.firebasestorage.app",
+        messagingSenderId: "695131085973",
+        appId: "1:695131085973:web:8033e468291bacd0730f9c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const DEFAULT_ICONS = { icecream: '🍨', sorbet: '🍧' };
+    const TINTS = [
+        { bg: 'rgba(242,86,140,0.14)',  bd: 'rgba(214,67,126,0.30)' },
+        { bg: 'rgba(111,168,84,0.16)',  bd: 'rgba(76,128,56,0.30)' },
+        { bg: 'rgba(233,161,59,0.18)',  bd: 'rgba(185,119,23,0.30)' },
+        { bg: 'rgba(76,111,224,0.13)',  bd: 'rgba(76,111,224,0.30)' },
+        { bg: 'rgba(255,233,199,0.75)', bd: 'rgba(185,119,23,0.25)' },
+        { bg: 'rgba(214,69,69,0.12)',   bd: 'rgba(214,69,69,0.28)' }
+    ];
+
+    const state = { flavors: [], cans: [], flavorsReady: false, cansReady: false, failed: false };
+
+    const content   = document.getElementById('content');
+    const footer    = document.getElementById('footer');
+    const updatedAt = document.getElementById('updatedAt');
+    const liveDot   = document.getElementById('liveDot');
+    const statusText= document.getElementById('statusText');
+    const navIce    = document.getElementById('navIcecream');
+    const navSor    = document.getElementById('navSorbet');
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const tintFor = name => { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return TINTS[h % TINTS.length]; };
+
+    function statsFor(flavorId) {
+        let total = 0, opened = 0;
+        const byVolume = {};
+        for (const c of state.cans) {
+            if (c.flavorId !== flavorId) continue;
+            total++; if (c.isOpened) opened++;
+            const v = Number(c.volume) || 0;
+            byVolume[v] = byVolume[v] || { total: 0, opened: 0 };
+            byVolume[v].total++; if (c.isOpened) byVolume[v].opened++;
+        }
+        const sealedVolumes = Object.keys(byVolume).map(Number)
+            .filter(v => byVolume[v].total - byVolume[v].opened > 0)
+            .sort((a, b) => b - a);
+        return { total, opened, sealedVolumes };
+    }
+
+    function cardHtml(f, i) {
+        const st = statsFor(f.id);
+        const tint = tintFor(f.name);
+        const icon = f.icon || DEFAULT_ICONS[f.type] || '🍨';
+        const vols = st.sealedVolumes.length
+            ? `<div class="card-vols">${st.sealedVolumes.map(v => `<span class="vol">${v} г</span>`).join('')}</div>`
+            : `<div class="card-vols"></div>`;
+        const badge = st.sealedVolumes.length
+            ? `<span class="badge togo">🛍 Можно с собой</span>`
+            : `<span class="badge cafe">☕ Только в кафе</span>`;
+        return `
+            <article class="card" style="animation-delay:${Math.min(i * 45, 400)}ms">
+                <div class="card-icon" style="background:${tint.bg}; border-color:${tint.bd};">${esc(icon)}</div>
+                <div class="card-name">${esc(f.name)}</div>
+                ${vols}
+                ${badge}
+            </article>`;
+    }
+
+    function sectionHtml(id, title, emoji, items) {
+        const inStock = items
+            .filter(f => statsFor(f.id).total > 0)
+            .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ru'));
+        if (!inStock.length) return '';
+        return `
+            <section class="section" id="${id}">
+                <div class="section-head">
+                    <h2>${emoji} ${title}</h2>
+                    <div class="rule"></div>
+                    <span class="count">${inStock.length}</span>
+                </div>
+                <div class="grid">${inStock.map((f, i) => cardHtml(f, i)).join('')}</div>
+            </section>`;
+    }
+
+    function render() {
+        if (state.failed || !state.flavorsReady || !state.cansReady) return;
+
+        const ice = state.flavors.filter(f => f.type !== 'sorbet');
+        const sor = state.flavors.filter(f => f.type === 'sorbet');
+        const html = sectionHtml('icecream', 'Мороженое', '🍦', ice) + sectionHtml('sorbet', 'Сорбетты', '🍧', sor);
+
+        navIce.classList.toggle('hidden', !html.includes('id="icecream"'));
+        navSor.classList.toggle('hidden', !html.includes('id="sorbet"'));
+
+        if (!html) {
+            content.innerHTML = `
+                <div class="state-panel">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <path d="M40 62 L60 112 L80 62 Z" fill="#E9A13B"/>
+                        <path d="M34 58 q10 18 20 6 q4 14 14 6 q6 12 18 2" stroke="#D6437E" stroke-width="7" fill="none" stroke-linecap="round"/>
+                        <circle cx="60" cy="40" r="24" fill="#F2568C" opacity="0.85"/>
+                        <path d="M46 60 q2 16 8 22 M62 62 q0 18 6 24 M74 58 q4 12 2 20" stroke="#F2568C" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                    <h3>Витрина пока пуста</h3>
+                    <p>Совсем скоро здесь появится свежая партия — загляните чуть позже.</p>
+                </div>`;
+            footer.style.display = 'none';
+        } else {
+            content.innerHTML = html;
+            footer.style.display = 'flex';
+        }
+        updatedAt.textContent = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        observeSections();
+    }
+
+    function showError() {
+        state.failed = true;
+        content.innerHTML = `
+            <div class="state-panel">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="44" fill="rgba(233,161,59,0.18)"/>
+                    <path d="M60 34 L60 70" stroke="#B97717" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="60" cy="86" r="6" fill="#B97717"/>
+                </svg>
+                <h3>Не удалось загрузить витрину</h3>
+                <p>Проверьте соединение и попробуйте ещё раз.</p>
+                <button class="retry" onclick="location.reload()">Обновить</button>
+            </div>`;
+        footer.style.display = 'none';
+        statusText.textContent = 'нет данных';
+        liveDot.classList.add('off');
+    }
+
+    /* подсветка текущей секции в навигации */
+    let io = null;
+    function observeSections() {
+        if (io) io.disconnect();
+        io = new IntersectionObserver(entries => {
+            for (const e of entries) {
+                if (!e.isIntersecting) continue;
+                navIce.classList.toggle('active', e.target.id === 'icecream');
+                navSor.classList.toggle('active', e.target.id === 'sorbet');
+            }
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        document.querySelectorAll('.section').forEach(s => io.observe(s));
+    }
+
+    /* две независимые подписки — без вложенных listeners */
+    onValue(ref(db, 'flavors'), snap => {
+        state.flavors = Object.entries(snap.val() || {}).map(([id, d]) => ({ id, ...d }));
+        state.flavorsReady = true;
+        render();
+    }, showError);
+
+    onValue(ref(db, 'cans'), snap => {
+        state.cans = Object.entries(snap.val() || {}).map(([id, d]) => ({ id, ...d }));
+        state.cansReady = true;
+        render();
+    }, showError);
+
+    onValue(ref(db, '.info/connected'), snap => {
+        const online = !!snap.val();
+        liveDot.classList.toggle('off', !online);
+        statusText.textContent = online
+            ? 'в наличии · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            : 'нет связи…';
+    });
+</script>
+</body>
+</html>

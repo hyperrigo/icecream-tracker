@@ -938,7 +938,7 @@
             <div id="printView" class="hidden">
                 <h2 style="margin: 24px 0 16px;">🖨️ Печать меню</h2>
                 <div class="admin-card">
-                    <p style="color: var(--text-secondary); margin-bottom: 16px;">Меню формируется на основе вкусов в наличии. У каждого вкуса показаны доступные (не вскрытые) фасовки; вскрытые помечены отдельно.</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 16px;">Меню формируется на основе вкусов в наличии. У каждого вкуса показаны доступные (не вскрытые) фасовки; если целых банок нет — вкус помечается «Только в кафе».</p>
                     <button onclick="printMenu()" class="action-btn primary">🖨️ Распечатать меню</button>
                 </div>
                 <div id="menuPreview" class="admin-card" style="background: white; color: black;"></div>
@@ -1112,7 +1112,7 @@
             </div>
             <div class="form-group">
                 <label>Название</label>
-                <input type="text" id="newFlavorName" placeholder="Например: Базликовое">
+                <input type="text" id="newFlavorName" placeholder="Например: Базиликовое">
             </div>
             <div class="form-group">
                 <label>Тип</label>
@@ -1158,12 +1158,18 @@
         const auth = getAuth(app);
         const db = getDatabase(app);
 
+        // Отдельный экземпляр Firebase для создания пользователей:
+        // createUserWithEmailAndPassword на основном auth подменял бы сессию админа.
+        const provisioningApp = initializeApp(firebaseConfig, 'userProvisioning');
+        const provisioningAuth = getAuth(provisioningApp);
+
         let currentUser = null;
         let currentUserData = null;
         let currentFlavorId = null;
         let allFlavorsAll = [];
         let allCans = [];
         let selectedLoginUser = null;
+        let usersSubscription = null;
 
         // Batch state
         let batchMode = 'add';
@@ -1299,6 +1305,8 @@
                     logout();
                 }
             } else {
+                currentUser = null;
+                currentUserData = null;
                 document.getElementById('loginScreen').classList.remove('hidden');
                 document.getElementById('mainScreen').classList.add('hidden');
                 document.getElementById('passwordModal').classList.remove('active');
@@ -1624,13 +1632,15 @@
         };
 
         window.openBatchForFlavor = function(mode) {
+            // запоминаем вкус ДО закрытия модалки (closeFlavorDetail обнуляет currentFlavorId)
+            const flavorId = currentFlavorId;
             closeFlavorDetail();
             openBatchModal(mode);
-            setTimeout(() => {
-                batchSelectedFlavorId = currentFlavorId;
+            if (flavorId) {
+                batchSelectedFlavorId = flavorId;
                 batchCounters = { 1300: 0, 500: 0, 250: 0 };
                 renderBatchStep2();
-            }, 100);
+            }
         };
 
         function renderBatchStep1() {
@@ -1673,23 +1683,29 @@
             const flavor = allFlavorsAll.find(f => f.id === batchSelectedFlavorId);
             if (!flavor) return;
 
+            const stats = getFlavorStats(flavor.id);
             const icon = flavor.icon || DEFAULT_ICONS[flavor.type];
             document.getElementById('batchModalSubtitle').textContent = `${icon} ${flavor.name} — укажите количество по каждой фасовке`;
 
             const volumes = [1300, 500, 250];
-            document.getElementById('batchVolumeRows').innerHTML = volumes.map(v => `
-                <div class="volume-row">
-                    <div class="volume-row-info">
-                        <h4>${v} г</h4>
-                        <p>Новая поставка</p>
+            document.getElementById('batchVolumeRows').innerHTML = volumes.map(v => {
+                const info = batchMode === 'add'
+                    ? 'Новая поставка'
+                    : `В наличии: ${stats.byVolume[v].total} шт. (запеч. ${stats.byVolume[v].total - stats.byVolume[v].opened})`;
+                return `
+                    <div class="volume-row">
+                        <div class="volume-row-info">
+                            <h4>${v} г</h4>
+                            <p>${info}</p>
+                        </div>
+                        <div class="counter">
+                            <button class="counter-btn" onclick="batchDec(${v})">−</button>
+                            <input type="number" class="counter-value" id="batchCounter${v}" value="0" min="0" onchange="batchSetCounter(${v}, this.value)">
+                            <button class="counter-btn" onclick="batchInc(${v})">+</button>
+                        </div>
                     </div>
-                    <div class="counter">
-                        <button class="counter-btn" onclick="batchDec(${v})">−</button>
-                        <input type="number" class="counter-value" id="batchCounter${v}" value="0" min="0" onchange="batchSetCounter(${v}, this.value)">
-                        <button class="counter-btn" onclick="batchInc(${v})">+</button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
             document.getElementById('batchStep1').classList.add('hidden');
             document.getElementById('batchStep2').classList.remove('hidden');
@@ -1715,6 +1731,8 @@
 
         window.batchSetCounter = function(v, val) {
             batchCounters[v] = Math.max(0, parseInt(val) || 0);
+            const input = document.getElementById('batchCounter' + v);
+            if (input) input.value = batchCounters[v];
         };
 
         window.closeBatchModal = function() {
@@ -1866,53 +1884,53 @@
 
         // ==================== ПЕЧАТЬ МЕНЮ ====================
 
-		function renderMenuPreview() {
-			const container = document.getElementById('menuPreview');
-			const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
-			const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
+        function renderMenuPreview() {
+            const container = document.getElementById('menuPreview');
+            const icecream = allFlavorsAll.filter(f => f.type === 'icecream');
+            const sorbet = allFlavorsAll.filter(f => f.type === 'sorbet');
 
-			const renderSection = (title, items) => {
-				const inStock = items.filter(f => getFlavorStats(f.id).total > 0);
-				if (inStock.length === 0) return '';
+            const renderSection = (title, items) => {
+                const inStock = items.filter(f => getFlavorStats(f.id).total > 0);
+                if (inStock.length === 0) return '';
 
-				return `
-					<h3 style="margin: 16px 0 12px; font-size: 18px;">${title}</h3>
-					<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;">
-						${inStock.map(f => {
-							const icon = f.icon || DEFAULT_ICONS[f.type];
-							const stats = getFlavorStats(f.id);
-							const vols = [1300, 500, 250];
+                return `
+                    <h3 style="margin: 16px 0 12px; font-size: 18px;">${title}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;">
+                        ${inStock.map(f => {
+                            const icon = f.icon || DEFAULT_ICONS[f.type];
+                            const stats = getFlavorStats(f.id);
+                            const vols = [1300, 500, 250];
 
-							// Фасовки, где есть не вскрытые (запечатанные) банки
-							const sealed = vols.filter(v => (stats.byVolume[v].total - stats.byVolume[v].opened) > 0);
-							
-							let volHtml = '';
-							if (sealed.length) {
-								// Есть целые банки — показываем их граммовки
-								volHtml = `<div style="font-size: 12px; color: #2e7d32; font-weight: 600; margin-top: 4px;">${sealed.map(v => v + 'г').join(' · ')}</div>`;
-							} else {
-								// Нет целых банок — только в кафе
-								volHtml = `<div style="font-size: 11px; color: #f57c00; font-weight: 600; margin-top: 4px;">Только в кафе</div>`;
-							}
+                            // Фасовки, где есть не вскрытые (запечатанные) банки
+                            const sealed = vols.filter(v => (stats.byVolume[v].total - stats.byVolume[v].opened) > 0);
 
-							return `
-								<div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; text-align: center;">
-									<div style="font-size: 28px;">${icon}</div>
-									<div style="font-size: 13px; font-weight: 500; margin-top: 4px;">${f.name}</div>
-									${volHtml}
-								</div>
-							`;
-						}).join('')}
-					</div>
-				`;
-			};
+                            let volHtml = '';
+                            if (sealed.length) {
+                                // Есть целые банки — показываем их граммовки
+                                volHtml = `<div style="font-size: 12px; color: #2e7d32; font-weight: 600; margin-top: 4px;">${sealed.map(v => v + 'г').join(' · ')}</div>`;
+                            } else {
+                                // Нет целых банок — только в кафе
+                                volHtml = `<div style="font-size: 11px; color: #f57c00; font-weight: 600; margin-top: 4px;">Только в кафе</div>`;
+                            }
 
-			container.innerHTML = `
-				<h2 style="text-align: center; margin-bottom: 20px;">Меню мороженого</h2>
-				${renderSection('🍦 Мороженое', icecream)}
-				${renderSection('🍧 Сорбеты', sorbet)}
-			`;
-		}
+                            return `
+                                <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; text-align: center;">
+                                    <div style="font-size: 28px;">${icon}</div>
+                                    <div style="font-size: 13px; font-weight: 500; margin-top: 4px;">${f.name}</div>
+                                    ${volHtml}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                <h2 style="text-align: center; margin-bottom: 20px;">Меню мороженого</h2>
+                ${renderSection('🍦 Мороженое', icecream)}
+                ${renderSection('🍧 Сорбеты', sorbet)}
+            `;
+        }
 
         window.printMenu = function() {
             const content = document.getElementById('menuPreview').innerHTML;
@@ -1989,7 +2007,9 @@
         // ==================== АДМИНКА: ПОЛЬЗОВАТЕЛИ ====================
 
         function renderUsers() {
-            onValue(ref(db, 'users'), (snapshot) => {
+            // подписка создаётся один раз, иначе при каждом входе в админку плодятся слушатели
+            if (usersSubscription) return;
+            usersSubscription = onValue(ref(db, 'users'), (snapshot) => {
                 const usersData = snapshot.val() || {};
                 const users = Object.entries(usersData).map(([uid, data]) => ({ uid, ...data }));
                 document.getElementById('userTableBody').innerHTML = users.map(u => `
@@ -1997,7 +2017,7 @@
                         <td>${u.name || '—'}</td>
                         <td>${u.email}</td>
                         <td>${u.role}</td>
-                        <td>${u.uid !== currentUser.uid ? `<button class="action-btn danger" style="padding: 6px 12px; font-size: 12px; margin: 0;" onclick="deleteUser('${u.uid}')">Удалить</button>` : '<em style="color: var(--text-secondary);">вы</em>'}</td>
+                        <td>${currentUser && u.uid !== currentUser.uid ? `<button class="action-btn danger" style="padding: 6px 12px; font-size: 12px; margin: 0;" onclick="deleteUser('${u.uid}')">Удалить</button>` : '<em style="color: var(--text-secondary);">вы</em>'}</td>
                     </tr>
                 `).join('');
             });
@@ -2013,11 +2033,13 @@
             if (!isAdmin()) { alert('Только админ'); return; }
 
             try {
-                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                // создаём на отдельном экземпляре auth, чтобы не подменить сессию админа
+                const cred = await createUserWithEmailAndPassword(provisioningAuth, email, password);
                 await set(ref(db, 'users/' + cred.user.uid), {
                     name, email, role,
                     createdAt: new Date().toISOString()
                 });
+                await signOut(provisioningAuth).catch(() => {});
                 document.getElementById('newName').value = '';
                 document.getElementById('newEmail').value = '';
                 document.getElementById('newPassword').value = '';
@@ -2045,6 +2067,13 @@
 
         // ==================== ДОБАВЛЕНИЕ ВКУСА ====================
 
+        // Название всегда с большой буквы: trim + схлопывание пробелов + капитализация первой буквы
+        function normalizeFlavorName(raw) {
+            const clean = String(raw || '').trim().replace(/\s+/g, ' ');
+            if (!clean) return '';
+            return clean.charAt(0).toUpperCase() + clean.slice(1);
+        }
+
         window.openAddFlavorModal = function() {
             document.getElementById('newFlavorName').value = '';
             document.getElementById('newFlavorType').value = 'icecream';
@@ -2059,18 +2088,21 @@
         };
 
         window.submitAddFlavor = async function() {
-            const name = document.getElementById('newFlavorName').value.trim();
+            const name = normalizeFlavorName(document.getElementById('newFlavorName').value);
             const type = document.getElementById('newFlavorType').value;
             const icon = document.getElementById('newFlavorIcon').value.trim() || DEFAULT_ICONS[type];
             const ingredientsStr = document.getElementById('newFlavorIngredients').value.trim();
-            
+
             if (!name) {
                 showFlash('mainFlash', 'Введите название вкуса', 'error');
                 return;
             }
-            
+
+            // показываем итоговое написание в поле
+            document.getElementById('newFlavorName').value = name;
+
             const ingredients = ingredientsStr ? ingredientsStr.split(',').map(s => s.trim()).filter(s => s) : [];
-            
+
             try {
                 const newFlavorRef = push(ref(db, 'flavors'));
                 await set(newFlavorRef, {
@@ -2081,11 +2113,11 @@
                     createdBy: currentUser.uid,
                     createdAt: new Date().toISOString()
                 });
-                
+
                 logAction('create_flavor', `Создан вкус "${name}" (${type === 'icecream' ? 'Мороженое' : 'Сорбет'})`);
                 showFlash('mainFlash', `Вкус "${name}" создан`, 'success');
                 closeAddFlavorModal();
-                
+
                 if (document.getElementById('batchModal').classList.contains('active')) {
                     renderBatchStep1();
                 }
@@ -2120,6 +2152,11 @@
         // Enter для быстрого создания вкуса
         document.getElementById('newFlavorName').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') submitAddFlavor();
+        });
+
+        // Автокапитализация названия при уходе фокуса с поля
+        document.getElementById('newFlavorName').addEventListener('blur', function() {
+            this.value = normalizeFlavorName(this.value);
         });
 
         // Начальная загрузка

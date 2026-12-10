@@ -308,7 +308,7 @@
     <a class="brand" href="#top"><span>🍦</span>Витрина</a>
     <nav class="topnav">
         <a href="#icecream" id="navIcecream">Мороженое</a>
-        <a href="#sorbet" id="navSorbet">Сорбетты</a>
+        <a href="#sorbet" id="navSorbet">Сорбеты</a>
     </nav>
     <div class="status"><span class="dot" id="liveDot"></span><span id="statusText">подключаемся…</span></div>
 </header>
@@ -480,7 +480,7 @@
 
         const ice = state.flavors.filter(f => f.type !== 'sorbet');
         const sor = state.flavors.filter(f => f.type === 'sorbet');
-        const html = sectionHtml('icecream', 'Мороженое', '🍦', ice) + sectionHtml('sorbet', 'Сорбетты', '🍧', sor);
+        const html = sectionHtml('icecream', 'Мороженое', '🍦', ice) + sectionHtml('sorbet', 'Сорбеты', '🍧', sor);
 
         navIce.classList.toggle('hidden', !html.includes('id="icecream"'));
         navSor.classList.toggle('hidden', !html.includes('id="sorbet"'));

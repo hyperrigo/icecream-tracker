@@ -42,7 +42,8 @@
         .flavor-tile-count { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
         .flavor-tile-count.has-stock { color: var(--accent); font-weight: 600; }
         .flavor-tile-counts { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .flavor-tile-opened { font-size: 11px; color: var(--text-secondary); }
+        .flavor-tile-opened { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+        .flavor-tile-opened.has-opened { color: var(--warning); font-weight: 700; }
         .flavor-tile-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px; letter-spacing: 0.3px; white-space: nowrap; margin-top: 2px; }
         .flavor-tile-badge.togo { background: rgba(74, 222, 128, 0.12); color: var(--success); border: 1px solid rgba(74, 222, 128, 0.35); }
         .flavor-tile-badge.cafe { background: rgba(251, 191, 36, 0.12); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.35); }
@@ -567,6 +568,7 @@
             });
             return { total, opened, reserved, byVolume };
         }
+        // «К продаже» = запечатанные минус зарезервированные под сайт
         const sealedAvail = s => s.total - s.opened - s.reserved;
         const visibleFlavors = () => allFlavorsAll.filter(f => TYPES.includes(f.type));
 
@@ -599,13 +601,14 @@
                 badgeHtml = '<div class="flavor-tile-badge out">Нет в наличии</div>';
             } else {
                 countHtml = `<div class="flavor-tile-counts">
-                    <span class="flavor-tile-count has-stock">Всего: ${stats.total}</span>
-                    <span class="flavor-tile-opened">Вскрыто: ${stats.opened}</span>
-                    ${stats.reserved ? `<span class="flavor-tile-opened" style="color:var(--info)">Сайт: ${stats.reserved}</span>` : ''}
+                    <span class="flavor-tile-count ${closed > 0 ? 'has-stock' : ''}">К продаже: ${closed}</span>
+                    <span class="flavor-tile-opened${stats.opened > 0 ? ' has-opened' : ''}">Вскрыто: ${stats.opened}</span>
                 </div>`;
+                // ровно один бейдж доступности: либо "С собой", либо "Только в кафе"
                 if (closed >= 1) badgeHtml = '<div class="flavor-tile-badge togo">🛍 С собой</div>';
                 else if (stats.opened >= 1) badgeHtml = '<div class="flavor-tile-badge cafe">☕ Только в кафе</div>';
                 else badgeHtml = '<div class="flavor-tile-badge out">Нет в наличии</div>';
+                // бейдж резерва сайта — отдельный
                 if (stats.reserved >= 1) badgeHtml += '<div class="flavor-tile-badge site">🌐 Куплено через сайт</div>';
             }
             return `<div class="flavor-tile" onclick="openFlavorDetail('${f.id}')">
@@ -627,8 +630,8 @@
                 const bv = stats.byVolume[v];
                 return `<div class="volume-card">
                     <div class="volume-card-title">${v} г</div>
-                    <div class="volume-stat"><span class="volume-stat-label">Запеч.</span><span class="volume-stat-value">${bv.total - bv.opened - bv.reserved}</span></div>
-                    <div class="volume-stat"><span class="volume-stat-label">Откр.</span><span class="volume-stat-value">${bv.opened}</span></div>
+                    <div class="volume-stat"><span class="volume-stat-label">К продаже</span><span class="volume-stat-value">${bv.total - bv.opened - bv.reserved}</span></div>
+                    <div class="volume-stat"><span class="volume-stat-label">Вскрыто</span><span class="volume-stat-value">${bv.opened}</span></div>
                     <div class="volume-stat"><span class="volume-stat-label">Сайт</span><span class="volume-stat-value site">${bv.reserved}</span></div>
                 </div>`;
             }).join('');
@@ -646,7 +649,7 @@
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
                     <span style="font-size:32px;">${flavor.icon || DEFAULT_ICONS[flavor.type]}</span>
                     <div><div style="font-size:18px;font-weight:600;">${flavor.name}</div>
-                    <div style="font-size:13px;color:var(--text-secondary);">Доступно закрытых: ${sealedAvail(stats)}</div></div>
+                    <div style="font-size:13px;color:var(--text-secondary);">К продаже: ${sealedAvail(stats)}</div></div>
                 </div>`;
             document.getElementById('openCanModal').classList.add('active');
         };
@@ -673,7 +676,7 @@
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
                     <span style="font-size:32px;">${flavor.icon || DEFAULT_ICONS[flavor.type]}</span>
                     <div><div style="font-size:18px;font-weight:600;">${flavor.name}</div>
-                    <div style="font-size:13px;color:var(--text-secondary);">Всего вскрытых: ${stats.opened}</div></div>
+                    <div style="font-size:13px;color:var(--text-secondary);">Вскрыто: ${stats.opened}</div></div>
                 </div>`;
             document.getElementById('closeCanModal').classList.add('active');
         };
@@ -730,9 +733,8 @@
                     <div class="flavor-tile-icon">${f.icon || DEFAULT_ICONS[f.type]}</div>
                     <div class="flavor-tile-name">${f.name}</div>
                     <div class="flavor-tile-counts">
-                        <span class="flavor-tile-count ${stats.total > 0 ? 'has-stock' : ''}">Всего: ${stats.total}</span>
-                        <span class="flavor-tile-opened">Вскрыто: ${stats.opened}</span>
-                        ${stats.reserved ? `<span class="flavor-tile-opened" style="color:var(--info)">Сайт: ${stats.reserved}</span>` : ''}
+                        <span class="flavor-tile-count ${closed > 0 ? 'has-stock' : ''}">К продаже: ${closed}</span>
+                        <span class="flavor-tile-opened${stats.opened > 0 ? ' has-opened' : ''}">Вскрыто: ${stats.opened}</span>
                     </div>${badge}</div>`;
             };
             const g = { icecream: [], sorbet: [] };
@@ -749,7 +751,7 @@
             document.getElementById('batchVolumeRows').innerHTML = [1300, 500, 250].map(v => {
                 const bv = stats.byVolume[v];
                 const info = batchMode === 'add' ? 'Новая поставка'
-                    : `Доступно: ${bv.total - bv.reserved} шт. (запеч. ${bv.total - bv.opened - bv.reserved})`;
+                    : `Доступно: ${bv.total - bv.reserved} шт. (к продаже ${bv.total - bv.opened - bv.reserved})`;
                 return `<div class="volume-row">
                     <div class="volume-row-info"><h4>${v} г</h4><p>${info}</p></div>
                     <div class="counter">
